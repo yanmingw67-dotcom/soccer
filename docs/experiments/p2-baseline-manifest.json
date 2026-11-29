@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "P2 EPL rolling feasibility",
+  "competition": "epl",
+  "season": "2024-25",
+  "namespace": "REAL",
+  "mode": "HISTORICAL_REPLAY",
+  "policies": ["p1-strict-v1", "p1-v1"],
+  "source_pin": "e6744429ee395bc86f247348c6184bb08d4eb361",
+  "receipt_catalog": "docs/sources/p2-public-push-receipts.json",
+  "label_as_of": "2026-11-29T10:50:00Z",
+  "cutoff_rule": "exact_utc_kickoff_prematch_schedule_matching_final_archive",
+  "training": "expanding_same_competition_visible_regulation_results_only",
+  "cohort": "all archived EPL fixtures in each window, with rejected cases retained",
+  "windows": [
+    {"id": "W1", "start": "2024-10-19", "end": "2024-11-03", "archive": 29, "p1_targets": 29},
+    {"id": "W2", "start": "2025-01-14", "end": "2025-01-26", "archive": 30, "p1_targets": 30},
+    {"id": "W3", "start": "2025-03-15", "end": "2025-04-06", "archive": 27, "p1_targets": 14}
+  ],
+  "window_role": "development_feasibility_previously_screened_for_evidence",
+  "families": ["B0", "B1", "B2"],
+  "parameter_version": "p2-baselines-v1",
+  "configuration": {
+    "prior_home": 1.45, "prior_away": 1.15, "prior_matches": 8, "half_life_days": 180,
+    "team_l2": 3, "league_l2": 1, "rho_l2": 10, "min_matches": 30, "min_team_matches": 4,
+    "min_rate": 0.01, "max_rate": 4.5, "rho_min": -0.20, "rho_max": 0.045,
+    "max_iterations": 200, "cold_start_shrink_matches": 6
+  },
+  "primary": "exact_score_nll",
+  "secondary": ["wdl_log_loss", "brier", "wdl_accuracy", "top1", "top3", "top5",
+    "home_mae", "away_mae", "total_mae", "calibration", "coverage", "cold_start", "fallback"],
+  "seed": 72189,
+  "bootstrap": {"unit": "local_iso_week", "replicates": 4000, "minimum_blocks": 8,
+    "interval": "percentile_95", "contrasts": ["B1-B0", "B2-B0", "B2-B1"]},
+  "missing": "record failure per item; B2 to B1 to B0 when applicable; score only regulation labels",
+  "formal_holdout": null
+}
