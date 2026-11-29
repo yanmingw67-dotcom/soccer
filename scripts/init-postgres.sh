@@ -17,3 +17,4 @@ CREATE SCHEMA fra AUTHORIZATION fra_migrator;
 COMMIT;
 SQL
 /opt/fra/provision-importer.sh
+/opt/fra/provision-p2.sh

@@ -1,0 +1,11 @@
+{
+  "source_key": "openfootball-p2",
+  "namespace": "REAL",
+  "name": "OpenFootball football.json P2",
+  "terms_status": "APPROVED",
+  "terms_ref": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md",
+  "verified_at": "2026-11-29T10:50:00Z",
+  "allowed_use": "Pinned CC0-1.0 historical regular-season research. Complete source bytes retained locally only.",
+  "coverage": "Allowlisted source artifact hashes and regular season identities in backend/app/ingest/p2-source-admission.json. No extended D+2 approvals.",
+  "enabled": true
+}

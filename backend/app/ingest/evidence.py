@@ -22,6 +22,7 @@ from backend.app.ingest.contracts import (
     json_hash,
     utc,
 )
+from backend.app.ingest.review_scope import EVIDENCE_SCOPES
 from backend.app.ingest.service import source_row
 
 APPROVAL = "fra-p1-d-plus-2-conditional-2026-11-29"
@@ -82,10 +83,14 @@ class EvidencePacket(Contract):
     @model_validator(mode="after")
     def validate_real(self) -> "EvidencePacket":
         if self.namespace == Namespace.REAL:
-            if self.competition != "epl" or any(
-                claim.season not in {"2023-24", "2024-25"} for claim in self.claims
+            scope = EVIDENCE_SCOPES.get((self.source_key, self.competition))
+            if scope is None or any(
+                claim.season not in scope.seasons
+                or isinstance(claim, ResultClaim)
+                and claim.season not in scope.d2_seasons
+                for claim in self.claims
             ):
-                raise ValueError("evidence outside the approved EPL seasons")
+                raise ValueError("evidence outside the approved source, competition and season")
             check_uri(self.terms_ref)
             for claim in self.claims:
                 check_uri(claim.ref)

@@ -10,7 +10,7 @@ from sqlalchemy import Engine, inspect, text
 
 from backend.app.config.settings import Settings
 from backend.app.db.connection import build_engine, transaction
-from backend.app.db.history import P1_HEAD
+from backend.app.db.history import SCHEMA_HEAD
 from backend.app.main import create_app
 
 
@@ -34,7 +34,7 @@ def test_upgrade_empty_database_to_current_head(
     monkeypatch.setenv("FRA_DB_PASSWORD", migration_settings.db_password.get_secret_value())
     config = Config("alembic.ini")
     head = ScriptDirectory.from_config(config).get_current_head()
-    assert head == P1_HEAD
+    assert head == SCHEMA_HEAD
 
     revision_query = text("SELECT version_num FROM fra.alembic_version")
     command.upgrade(config, "head")

@@ -1,0 +1,422 @@
+{
+  "algerian-ligue-1/2024-25": {
+    "csv_sha256": "994d4bc0cd338e7edbaaa9c74d60c0a36652365fd8b14e6293389b65c115456d",
+    "manifest_sha256": "877111c04f64e36db38951bf073f2a78b3de37553ce98d3d705494a8435a52fe",
+    "source_path": "2024-25/dz.1.json",
+    "upstream_sha256": "a1f8da02aff038f616d78fa5bf2d2f1a7cbeecc900245e6d20455c72a25e42e2"
+  },
+  "austrian-bundesliga/2021-22": {
+    "csv_sha256": "87c10e5e27c83146abbbaa9711cf03397ca33f7f3b97d6b1aac7d9d92c68d777",
+    "manifest_sha256": "a908549367830a35e4d30614d35df83c57c4a1efed36b638db46372ae5c446db",
+    "source_path": "2021-22/at.1.json",
+    "upstream_sha256": "a54cdb3978789df2bf9e3e24d75c2dbfc3ef33c11169935f09f708ced501e0bb"
+  },
+  "austrian-bundesliga/2022-23": {
+    "csv_sha256": "3cb450dd170e611f002c37ae9db21e77bb07fda3b7fb4c6665a71b23f2b670a7",
+    "manifest_sha256": "e8d23b384ef53e5b80bb33bd76094ed5bbaa7c29adcbdd613ffc143e60a286ac",
+    "source_path": "2022-23/at.1.json",
+    "upstream_sha256": "44eb4b1bf421001eadc6e0cfb1121b2f8462d633c2548ff7d844917ab01bc594"
+  },
+  "austrian-bundesliga/2023-24": {
+    "csv_sha256": "2e74ecec3dbf3a44a8c90b07c8a7fed2d542860e40eca683758bb1484e81ab60",
+    "manifest_sha256": "a256fc8d24eff6a6a9b387b0edd2a8d95f6933e9901ba574e337b7a5fcfb94f3",
+    "source_path": "2023-24/at.1.json",
+    "upstream_sha256": "11fc010ab0dae43300cae7067504e34219bdc733c11d8971dc48d8ebeaf15c27"
+  },
+  "austrian-bundesliga/2024-25": {
+    "csv_sha256": "1b471f6d2d9a7b83c2fec760d3a0d92915c358a9a95f42c11f4e1d116f696eee",
+    "manifest_sha256": "ecd674b5c204f5dfccebd4f57acfbe28cd1a9975a205e2301da2a4d50069136a",
+    "source_path": "2024-25/at.1.json",
+    "upstream_sha256": "70c384b64cb8d37890396255663021b44e87f5e38e0e64147dd4e093ae1325eb"
+  },
+  "austrian-bundesliga/2025-26": {
+    "csv_sha256": "80f241e69e28b5043d983842015a5618c4eeb07f57a90c9fba98f2190eb673c2",
+    "manifest_sha256": "bc78e92de32a44cbbae622f2a2b898f5adff6b8aa180a2446c49ca4547a74d0a",
+    "source_path": "2025-26/at.1.json",
+    "upstream_sha256": "ccaad0330bda2f682fee0246293363cdc85bcd27398a44c636e66225e7f50c5e"
+  },
+  "austrian-second/2024-25": {
+    "csv_sha256": "70053248c80dbc53ad82a4ef659b90f6aebc71c0a895c972629e6984b21016ee",
+    "manifest_sha256": "620afa76f01ccbc21008303f536b0613474be11dbcb183e6c88564206de7037f",
+    "source_path": "2024-25/at.2.json",
+    "upstream_sha256": "b72942e41b0b2dc5f29e67d26993a0d66f2d23ce41d53744441112c2026952a0"
+  },
+  "austrian-second/2025-26": {
+    "csv_sha256": "62a6b6c884874a6e721c939996edb17762372f33e31a698ffaf981dcdfa7d244",
+    "manifest_sha256": "ea102a3a537cc31e3c2af31a629e4de6032931bf92bea00dc4c74ed1f790593f",
+    "source_path": "2025-26/at.2.json",
+    "upstream_sha256": "3a0caf5b79fe110e6404dced4afe959c719263f15cd9efd7148ff9afdd9652c8"
+  },
+  "belgian-first/2024-25": {
+    "csv_sha256": "82d17ae92f26aae0ae80e5dea12e64b9d484a93629d5b277a907587f15aa853e",
+    "manifest_sha256": "b68185bea6588cb18861354297e646144dbcaa27c931b24decc20396e08fada8",
+    "source_path": "2024-25/be.1.json",
+    "upstream_sha256": "0b5dafcee9be61a256451d136cbb6e74051cc9ba5412eb1ba7a9961945ed37b2"
+  },
+  "belgian-first/2025-26": {
+    "csv_sha256": "7c59c3cfaa14f2704eee2a3cfd4bcf45001358836e9a60b0f25992fa1ee3f6dc",
+    "manifest_sha256": "51fd65b05b888e2c6593af907befcfa212d54b51c168e291dc4c80e9aed3745b",
+    "source_path": "2025-26/be.1.json",
+    "upstream_sha256": "12026263f17f5e34af3f618df2094734071d23e7460e97fdc8a5c948f0087ab5"
+  },
+  "botola/2024-25": {
+    "csv_sha256": "c1215cb7d01f47664b5e605545c3782496b1467715fb74e2a70dbf9a0637b549",
+    "manifest_sha256": "c6ae04e3caab9349411af06cad14f037022b22fda7cc44f06bc0c91edf109727",
+    "source_path": "2024-25/ma.1.json",
+    "upstream_sha256": "e874de6b4f5c9d00bc83c058aef45a2a5a2b5087db83c243605cd561fc41e1b0"
+  },
+  "brasileirao-a/2025": {
+    "csv_sha256": "379ad720f0cf42765278c3b400cf9a8e866a3c5cd189852ad77bc1b5d782a6f3",
+    "manifest_sha256": "244a40636d68c0e9b5c7076fb53b3c8b82a9ccd91da40b17d4f3a86353949099",
+    "source_path": "2025/br.1.json",
+    "upstream_sha256": "0fcc4647256b2e1f58b50f1372b751aeb7e6aacb5b8cd747579dd7ab71303fbb"
+  },
+  "brasileirao-b/2025": {
+    "csv_sha256": "cb36261d2c2d3726b99dc88c65e2e1b088035b7b7b1da14cd03c2a052835f7e5",
+    "manifest_sha256": "afeb38aea2c1e5a809e03475735292ea0367af8113aa98389ce337d2ad6f4910",
+    "source_path": "2025/br.2.json",
+    "upstream_sha256": "2e08bfe80749885fb5525e29ce79d503f4b883fa81ff2c8b44e358e2a84519c6"
+  },
+  "bundesliga-2/2021-22": {
+    "csv_sha256": "d4ca3e59f12d315661dff78031bd4e4ea9036b819f2838bff118b2e7656218f4",
+    "manifest_sha256": "db274dc0f15406cfb3c5ff3cef6fd49d6c442e1eb7ba4c45701089e990adf32a",
+    "source_path": "2021-22/de.2.json",
+    "upstream_sha256": "a73149da780709e97a962004b6093f82eb90bb44bdb2006fd5589a77b8521309"
+  },
+  "bundesliga-2/2022-23": {
+    "csv_sha256": "caf3a674d6943744cec51c4593b29d4e3a014dc01b8d4c969d3943a3f5be5f85",
+    "manifest_sha256": "4ac353c50f34ceb3f68b5ce8ebf7fd0ec8feb261a2b1c1c57b610786edb463d8",
+    "source_path": "2022-23/de.2.json",
+    "upstream_sha256": "9de885f874be68e34f702b44ca21fded5de9f0188a15777346dd17deeeb1575e"
+  },
+  "bundesliga-2/2023-24": {
+    "csv_sha256": "b668d36b1739a88c3e51ace5b81d9ebc09b334cdf59cb0b570907f95dab60ac8",
+    "manifest_sha256": "bd75edf5ad61eec0d428682b7d823fb11440aedf7c046345355c2b7bb653f307",
+    "source_path": "2023-24/de.2.json",
+    "upstream_sha256": "13b1e0ebf06228352667a47266dbb36b40d8af415b8b79768e9fd439181ef570"
+  },
+  "bundesliga-2/2024-25": {
+    "csv_sha256": "74d69af4b772245d42ab2b47abafa41a76cddc6bb91067d66f2a9c9175e2d218",
+    "manifest_sha256": "c45cecfcb500a41a5ac4cd94523ca553eb8ff7ed1c4504eeb5ac59189df29a77",
+    "source_path": "2024-25/de.2.json",
+    "upstream_sha256": "55f85f85c64b85e54a43f816098c4e3a11ef66d06e294e6c0176f6b7bae1f9ab"
+  },
+  "bundesliga-2/2025-26": {
+    "csv_sha256": "e3416c909505a37213981e34fe87aa1856435368fe5df721067b8f0664ef3061",
+    "manifest_sha256": "e9b42b87326145611e656212d1c68de55faca79132607f3db6098e7c1ea65d5f",
+    "source_path": "2025-26/de.2.json",
+    "upstream_sha256": "af223a755f2a0d5b7e17e4644e8918f54f2eae4c02825d1e90c7434f6f7a6c13"
+  },
+  "bundesliga/2021-22": {
+    "csv_sha256": "18afd9ea9ca27b9e39bdf740dd3de2f924b0360ab082c5d5e150fa4e331b5d96",
+    "manifest_sha256": "9471c64f767411424396ed80107128b9fde7535253473f1be3dcd337b1a2399e",
+    "source_path": "2021-22/de.1.json",
+    "upstream_sha256": "f1b9901cffb6b073f389e730213b5f8efe6a9a73b2f86058794f2d0f1dcc54dc"
+  },
+  "bundesliga/2022-23": {
+    "csv_sha256": "8e333fbf797d126d880ab52a6021bb042bce4c8a1446075544c48992df7ecbc5",
+    "manifest_sha256": "905219d4f65343a1fa61650ee1cdbe6c76a8b7f4f00f4cbfe62279bbcd51ed96",
+    "source_path": "2022-23/de.1.json",
+    "upstream_sha256": "b0c052dc75836dfc6b0d3781d35b828851db7377c9f6ccb39643dbbe1964f3bd"
+  },
+  "bundesliga/2023-24": {
+    "csv_sha256": "3802177494fdc6e6056a3ce92fd35aa4167d3f7dba347b74dba237a870575dd8",
+    "manifest_sha256": "3e6589b52ed407bb51343798720e9e4ff714b7bbc045de7a646dce592ea155dc",
+    "source_path": "2023-24/de.1.json",
+    "upstream_sha256": "d104edde48a5e254545eac3d3ed379a09801e1ebcef5c6480e28bc36fcfa202d"
+  },
+  "bundesliga/2024-25": {
+    "csv_sha256": "88106af13244fc004624f57cdd673684ac40823359912c0d8d03d13ce0a6228c",
+    "manifest_sha256": "769d6bf940ae70f0a4d92b6512ca5787bdbee23194568b4b8c2a3059108c3924",
+    "source_path": "2024-25/de.1.json",
+    "upstream_sha256": "f473d6595e6c29ebedc08b09177aed6a6b2ff0fa8378b82f51dea469139f44c3"
+  },
+  "bundesliga/2025-26": {
+    "csv_sha256": "619d747eee9c47a7cf430a77f222411c577680a0ef37f89de0d21860fcb50cff",
+    "manifest_sha256": "eeb380c841df21f1ee2ef0b090bbb24c4adb30ac092c7ed91bb84e0b1f33081c",
+    "source_path": "2025-26/de.1.json",
+    "upstream_sha256": "17d0999db6281e6365823acdbce41a4f01dd469eac63e1f897e4e47c02906672"
+  },
+  "championship/2021-22": {
+    "csv_sha256": "d947eb31cd3e78ed6257f7362bcfb2dcc881a511f130e3da9104948bdf194932",
+    "manifest_sha256": "081e38b3d27cf929d723428c3c55509e1eacaf43774aa4a41bcb825b4f2fcbf2",
+    "source_path": "2021-22/en.2.json",
+    "upstream_sha256": "3c62d852dcc78649744d06902b2681cfea20cb93d79ea00958f47f566bbaf3b9"
+  },
+  "championship/2022-23": {
+    "csv_sha256": "f5e28d2d50744afbc7bf6bbe68170f63207941738bd0c124c89e649c19aaaeb6",
+    "manifest_sha256": "166b4e942723a6c07374b27a1696e99bec64ac42acac94251c6d2a3526e228d8",
+    "source_path": "2022-23/en.2.json",
+    "upstream_sha256": "baa3c014bd0789b086a0bdfe69e3f20bf7d9ce57adbb32336f1a8eb6a63231d8"
+  },
+  "championship/2023-24": {
+    "csv_sha256": "4204d9d410fad1263b61e08ede713594b5b78e72ef54e416b69370a04ef69480",
+    "manifest_sha256": "4adbd4f7e80c87d6331ba64948bac29bec33aef9bdbc33e528f5a0007c7dbf5f",
+    "source_path": "2023-24/en.2.json",
+    "upstream_sha256": "630878e082701dc51e36dc48dfe07250c09bdd0a319bef299a278e9d651c55f6"
+  },
+  "championship/2024-25": {
+    "csv_sha256": "c2ae3a6c64a2feb262426680cb0263bd379c2864c62c4ac63f5ee266c79dca5f",
+    "manifest_sha256": "5e1496474c49d453626865b2bb96048cc2adc56f3d08ea5948b843aafe87a1cc",
+    "source_path": "2024-25/en.2.json",
+    "upstream_sha256": "65b13a9e769ac2ed78a3c3f628cb5d76e196d514d4eeb7e0f743a8dd332d8e4f"
+  },
+  "championship/2025-26": {
+    "csv_sha256": "55a6a51c0f74ff5e0a6f186b61db6daa5c9049c3d453ab29f4a86d6267307b3f",
+    "manifest_sha256": "c2f653c5c2f5c1732a9c7a231afce9228286db8844da337cc215d422dcfa0b0b",
+    "source_path": "2025-26/en.2.json",
+    "upstream_sha256": "492a2fad47b787d694a33f06c6a9828fcb91f6351e2466385550c9a2d98a44ae"
+  },
+  "epl/2021-22": {
+    "csv_sha256": "9f11871960209f7910a415bfd9dbe1e4034bab061b486037f2b94de02dfd8ae1",
+    "manifest_sha256": "87e33832cfa6c936778d54082a22fed45aca7e6131422515971356c13ed9fef6",
+    "source_path": "2021-22/en.1.json",
+    "upstream_sha256": "fbdfd426fa18fa2f8630b77de87c082734da495ac4668d6d72f29f76b73b9564"
+  },
+  "epl/2022-23": {
+    "csv_sha256": "67a552753dc46bebf016adf71a87d0413e6d40b97237bed027aac143704b50cc",
+    "manifest_sha256": "759a9e889056056ca9e50d69984c16b24aec58a917d76f754b2a368ae57e1138",
+    "source_path": "2022-23/en.1.json",
+    "upstream_sha256": "8d09f0f9846981626cdfec48903e1f21e7c79aabe6f92535c9e092e8e79b808b"
+  },
+  "epl/2025-26": {
+    "csv_sha256": "4cfc615f9f695828b2ca2a31b934901133b36538079194b9a5473f681835bbc8",
+    "manifest_sha256": "0761a92ac8f758440852f7ad0c2a426672ade779a0a6b64a996d12ba84c3c184",
+    "source_path": "2025-26/en.1.json",
+    "upstream_sha256": "d6070bdf731546ccf97767f062e8af4bd26dd309dee69f6092025bf9c78f43c1"
+  },
+  "eredivisie/2021-22": {
+    "csv_sha256": "eacc601cb893be774d9de601073042fef2a286db3267e6ba4ab2298baeb1047a",
+    "manifest_sha256": "4cfa410b623d707561ccd960afc1f3a87fa80a4046737ef38a80952a469b9153",
+    "source_path": "2021-22/nl.1.json",
+    "upstream_sha256": "6918998992aae77f498a1f39622f17032dde29649f0827822b9017699ee8212a"
+  },
+  "eredivisie/2022-23": {
+    "csv_sha256": "7828278eb90562a25c1fe9b364d0bc84ba96ba393677261e8744429e603b6581",
+    "manifest_sha256": "73506710b297b4be6a4b3b6552a168b5e39b6e1ea804f5501b846fa9093bb020",
+    "source_path": "2022-23/nl.1.json",
+    "upstream_sha256": "4c033f836ad98581c5055456d363a57d80d612a0e6605cf63c053ada1bfa19c1"
+  },
+  "eredivisie/2023-24": {
+    "csv_sha256": "7a595697b2f34216e66cc844a327663901a613a76671536fa243ffd0be8f8b45",
+    "manifest_sha256": "cccf86d875e5ddb7fc35dba16f3ac87a4020d89aad34105a9a8822b812a3eca7",
+    "source_path": "2023-24/nl.1.json",
+    "upstream_sha256": "7fca2acdd40027c59890e68cc5b8cba667eebed353c2e4870315ae02f3ef5380"
+  },
+  "eredivisie/2024-25": {
+    "csv_sha256": "d3b74a33763f2245ed6e95fec4968ce5b46d08075d90498fbb07ad0f1c0122b9",
+    "manifest_sha256": "453d994ccf9bc4f1d3609df434d5ce8a573cf1cff3d20968ff340bd740e0c18e",
+    "source_path": "2024-25/nl.1.json",
+    "upstream_sha256": "e6398379f3d68eb2863cc7dcac12c60219ab186614366bb86560039638b2f6c5"
+  },
+  "eredivisie/2025-26": {
+    "csv_sha256": "9cfb3c4179d3539bfd03209c58a8e92615a83c81279d5b81e7acf057e786f3d2",
+    "manifest_sha256": "3371ed3571b6ca3d5b946c5786f8a0d554ec52f2915c7c7a5657518fa5f923b3",
+    "source_path": "2025-26/nl.1.json",
+    "upstream_sha256": "67b38b62062641055946f99f0f393e44ac22a7df3021d4fc7ba1bb6adf94df30"
+  },
+  "greek-super/2024-25": {
+    "csv_sha256": "222cf7e375173f2ca2650f93a1bd4c51fc5520965f8dd076fe4f7b359cc5c289",
+    "manifest_sha256": "3729e48e7e735d1eb7b5c629f197103fe76e5fc0f9677f59d47c89a5d710070b",
+    "source_path": "2024-25/gr.1.json",
+    "upstream_sha256": "1348c90e2e0ac32bc3fcc588597fc1d63a0eda1a05a39750ba566ebc2cddc142"
+  },
+  "greek-super/2025-26": {
+    "csv_sha256": "950e021062e7feded731e6139f61c7cb7a119d1b1eef3bdebe834abbac730c1a",
+    "manifest_sha256": "fe75de5cc8a4f366a1d379fa049291fce8d0519c3f5cbba2f00c0b323de26699",
+    "source_path": "2025-26/gr.1.json",
+    "upstream_sha256": "efd9a83eb46ecaea5ba2acc719e7b724be57311cf96ff9587622209d475f7f62"
+  },
+  "j1/2025": {
+    "csv_sha256": "3b4deab427ea99df97bedf67fa26b56c10710b500d127b0982eaf3245d490881",
+    "manifest_sha256": "ed516cfc70eb5cf02a3a5c6de6902aaa7b6c94915e9220a142135e679d188974",
+    "source_path": "2025/jp.1.json",
+    "upstream_sha256": "8f912edcbb2f350557d687833e8dda0dddf4bcfadcdd3006552598ac609b4f7a"
+  },
+  "laliga/2021-22": {
+    "csv_sha256": "5213247160b04d2b862177d9332036f4c7b7e0c03a1920bab00897dfede4ac5e",
+    "manifest_sha256": "b3751dc387b9cdce47ff161d028cea8a641d491f5191b4fac6fafe6ccdbb46d1",
+    "source_path": "2021-22/es.1.json",
+    "upstream_sha256": "7beb67dd49d7132bf9f7baea540342439b97ed4a7b21ffb90d3231a402c54d02"
+  },
+  "laliga/2022-23": {
+    "csv_sha256": "1a27f4dfa7e2c77d162b5cfd2de1fe2cfe46bd7d685ec2cb380ed299a09ca371",
+    "manifest_sha256": "b0d70525e33295402f6db84bea7c0cba332e3ad2c7fde68ad8fe886d7979e53c",
+    "source_path": "2022-23/es.1.json",
+    "upstream_sha256": "0204c66c919c2cd5cc3d1ba26be4f68592e4e173843162a9e6755182ccf83778"
+  },
+  "laliga/2023-24": {
+    "csv_sha256": "7d88df470c67ca9be9a697aa838d32a9c28b02788dd87780fbcfc0819850f454",
+    "manifest_sha256": "48e2cc4c07fc6a2fc4daa8cfa435ce99f28d6ce233b2f1143f611f2a75f87909",
+    "source_path": "2023-24/es.1.json",
+    "upstream_sha256": "e4c1e1a958f224ba3c815c898982ab495b9577315cc58ee7a5e7b532960f738b"
+  },
+  "laliga/2024-25": {
+    "csv_sha256": "94d7a13eac2c948ee4b47c87c03815868658dce9c83e1cb4f2ecc959870eef15",
+    "manifest_sha256": "f9a21842b3feb20fb84cc7485df04d933bd893050b8c52cebe421a468c0f824d",
+    "source_path": "2024-25/es.1.json",
+    "upstream_sha256": "da5bfa1b3634e1039d9e71aec50bdc847f8761189e3de235a4e730e0dc64ca38"
+  },
+  "laliga/2025-26": {
+    "csv_sha256": "755838fa4e5fa214c6e17a3a182b06fb43167f1fdcce50e4aedaa089d8a4f276",
+    "manifest_sha256": "0932cead851a3f3bbbf72486b16d5c1d30cec60c4f6f80b20d1b2344825c1f60",
+    "source_path": "2025-26/es.1.json",
+    "upstream_sha256": "b40397d8e62c640138548d57a1a9f76150549213d2a07fcbbb90ed0eabc6ccea"
+  },
+  "league-one/2024-25": {
+    "csv_sha256": "3d159825371e82c0c9724a296dec3eb5ea2fca3ebef02fe60da5b63f7076b15b",
+    "manifest_sha256": "789332e4ad63bb38c8a67af5d8eb97c430cd892bcb1288c1f367e78a63592c80",
+    "source_path": "2024-25/en.3.json",
+    "upstream_sha256": "726b0f387ccf05c354948733504959ddf7ce2e143676ea98d3254c56987fd66e"
+  },
+  "league-one/2025-26": {
+    "csv_sha256": "645087eaf8fdac38e748eb90d3ab6948ffdb902a32899481123b69fbc9b7ab59",
+    "manifest_sha256": "6874b846a82e04124203a4452bab3d7031ddd4163c5ce7556e0b3e9a1fefc53f",
+    "source_path": "2025-26/en.3.json",
+    "upstream_sha256": "fb80409f0189328ae327f49af7dd06902dc4a4f92affb00abbf3d6d751f6d912"
+  },
+  "league-two/2024-25": {
+    "csv_sha256": "70cf8631e731e1b1a98637905538ad95722e2b32b555971eb16ddd6e94133eb9",
+    "manifest_sha256": "4cf01208a464965519921e9105a832218044345395da9f59f55ce4f43af14bd9",
+    "source_path": "2024-25/en.4.json",
+    "upstream_sha256": "a0c7a04814d15652d4b584f57b56c0993570025711e94cfcee29302c77f97029"
+  },
+  "ligue-1/2021-22": {
+    "csv_sha256": "57bb68c3ff7a5271802e592263629ae2cab63d140fc2f897f29e378e067b1973",
+    "manifest_sha256": "952655924a88992e85aa2029537ebd4daba2bbfee5a1a2b3fd1f2e6834ab90db",
+    "source_path": "2021-22/fr.1.json",
+    "upstream_sha256": "8abb493061d32faaf413c403b440c043723d9743a9e69d6472bf5410e2d4e039"
+  },
+  "ligue-1/2022-23": {
+    "csv_sha256": "0bf2ed0cc7cbb5899e0e5eb4140b398382157cd8bca3cb9a412cda7cd660b41d",
+    "manifest_sha256": "8642c42b120d24104cdb515f77ec2a619f3660770f80124c18547873e847b925",
+    "source_path": "2022-23/fr.1.json",
+    "upstream_sha256": "6301ac1ba1fa0f5b72345759711beac3b3be3c989725cc1c6ef9307ffef692c7"
+  },
+  "ligue-1/2023-24": {
+    "csv_sha256": "e0f3384ed783c746ed3551c530df89a25dbfd2af533db396edcb890bdc107a84",
+    "manifest_sha256": "001a32bbdf5c7f5f05f0260beedaccaf036db8a3c46d0ba4e5e1009716cb515d",
+    "source_path": "2023-24/fr.1.json",
+    "upstream_sha256": "fa328cecf4c12232ac77a5d477059eebe16b68b3712ec87800b89efda8ddfb70"
+  },
+  "ligue-1/2024-25": {
+    "csv_sha256": "f8b2be9ff5238d1d48612288ef46e5f59e2a575dd4735b60bce64db3a26d51e1",
+    "manifest_sha256": "92e9296dae2054e5899ada2d140bb144fcacc625ce837e7b70493d1b41b0d682",
+    "source_path": "2024-25/fr.1.json",
+    "upstream_sha256": "90e9974afe6597452622387ad218f6b0011a5f91f1b426f05152f5b9c105e355"
+  },
+  "ligue-1/2025-26": {
+    "csv_sha256": "789c67e49d9b6b3141c757f5a1b1e6f9f41ee736446fb8966d7cdc2871593184",
+    "manifest_sha256": "f8b83b7dd5650408065b519ba865071c3db6c07e04f31f423fb31438a27e8ef9",
+    "source_path": "2025-26/fr.1.json",
+    "upstream_sha256": "3e9403445dd96f4bb7f740de22d4ea7e3ea7d640777a12eab621ae4d4dbf3bc7"
+  },
+  "ligue-2/2024-25": {
+    "csv_sha256": "d9cc950b7cdeb4b27fa1dffc2b655c8b3705b861d1ede53f148721995ad3b1d6",
+    "manifest_sha256": "c2ea43620f28eb6a84b763c9f4060107517463466f5f970bdaeae4846a621bad",
+    "source_path": "2024-25/fr.2.json",
+    "upstream_sha256": "9504e1e26bb8c74042134869f4adfce874b692a1e668c68eca0244bb23ecdbe5"
+  },
+  "ligue-2/2025-26": {
+    "csv_sha256": "423ced456e668aa92477c7490d23d586874487a480d0cdc8aa8a9eecab778bca",
+    "manifest_sha256": "5b07dbb60400a1841ed4c0030b2ac50cbc7202b6d4bc674f3c3ea1c103db4f3b",
+    "source_path": "2025-26/fr.2.json",
+    "upstream_sha256": "bf9a5d2a3caee58d71dd0f9b399829c9e7878aa4cb65ae5563b484269fbf5cb0"
+  },
+  "primeira/2021-22": {
+    "csv_sha256": "c0431727673f534279dcb399162af200a19ec3b9df7e6b3cc0a344aa36741561",
+    "manifest_sha256": "b875e78fba280a14dabf7990252a14b756d36cc7faf9bb848884e677796d19bf",
+    "source_path": "2021-22/pt.1.json",
+    "upstream_sha256": "053899d21effad8bc15aa74852631324276819673ad29ea9c3ed74ac02af2a51"
+  },
+  "primeira/2022-23": {
+    "csv_sha256": "01429df5a125354c0587e702a4aa0d6b67fbee177ee9febdfdf7d2b7263066dc",
+    "manifest_sha256": "ea5f6177bf0f96276b02b6508913e31de29aad0a4f98943bf7a48becb8d2db53",
+    "source_path": "2022-23/pt.1.json",
+    "upstream_sha256": "fdec06d71d3fe491d8fac75a7680c1ea8dc0e952f5d071e4722cd1fa77f76a06"
+  },
+  "primeira/2023-24": {
+    "csv_sha256": "414c67b5fd1932e79a099c565c5cff514e3e167bff7b88f44b3723551b1adb03",
+    "manifest_sha256": "cc9affa4b238a5bc63dbb777397583c29f21aa416bbf5960c04866f426d3eef3",
+    "source_path": "2023-24/pt.1.json",
+    "upstream_sha256": "70ae548487e9c3afb38d4af97f5896f90ec268b6aea9cb95e0da4765af0cee75"
+  },
+  "primeira/2024-25": {
+    "csv_sha256": "f0fb8b304f717fea1b9305a1c9a61f4f709ae321385174be6f0f6c917c863800",
+    "manifest_sha256": "ee0c9bc154819358ed578d088b2db2f48f5be4962ec8b5513bf036a20b22e812",
+    "source_path": "2024-25/pt.1.json",
+    "upstream_sha256": "204a047e80abae556e9aed6afede82335d93866a49b479f585313ae5e7a9ecff"
+  },
+  "primeira/2025-26": {
+    "csv_sha256": "5e2aa504deb6db224a00e0ff46184b24fdbe080bbfa0edd1bd63addc769fdb5f",
+    "manifest_sha256": "b95a0535eefb5211f574096129a1b2f0b7e996b6acea8de78c16ff51e8b116aa",
+    "source_path": "2025-26/pt.1.json",
+    "upstream_sha256": "c35c7b249ce7f3eb21c543d89ca32a3654cb218ed79c22ce6a9765fead5334da"
+  },
+  "segunda/2024-25": {
+    "csv_sha256": "af19c8a0fba26b987ff7895aa85aa0f2c88795b2ac2b9435183afe1e61bdb859",
+    "manifest_sha256": "0468e7269bcc824d85dca329d32fa159775f78c9d8e797eb7275467b35897937",
+    "source_path": "2024-25/es.2.json",
+    "upstream_sha256": "c496e8e77adda92350ba6c0900b161fa1f87e2dd9d25af71e0c8de1421367962"
+  },
+  "segunda/2025-26": {
+    "csv_sha256": "f006916c4812e2258d4f32c5631d67bf2fd28e30c48c2b6ea85a2c149ca10ef8",
+    "manifest_sha256": "ca0623da49f301cd32e7248337faa8892a79498f56637ee0cf92f173e26c63eb",
+    "source_path": "2025-26/es.2.json",
+    "upstream_sha256": "1778a3813cddd6d20d1a9cd2c73c1c22ec007b550a2a559f91bfaf0b5734c648"
+  },
+  "serie-a/2021-22": {
+    "csv_sha256": "4a59c824a5ccbb3cfdf1b70ad12f88e90c5e7a5a7240de5085a47ff1fac3bb0b",
+    "manifest_sha256": "9c87784c57e4acf35ca3e04e8f4d39c2375cccbe899dea8fd511d8f8b13238b7",
+    "source_path": "2021-22/it.1.json",
+    "upstream_sha256": "a3e94b23cac768e4191e99312f4d48471c4000c5c2fe766b0325cee935754061"
+  },
+  "serie-a/2022-23": {
+    "csv_sha256": "de198b1733db9b704eea38260eb91b53009c4fbc46582e6d24d2a5ee248be75e",
+    "manifest_sha256": "59f5b90ac536076989012f906be3aa8b17d4b69f4680c335874f52161164db5c",
+    "source_path": "2022-23/it.1.json",
+    "upstream_sha256": "d775fdd375af6998233fbfcd5b33d176cb9d016a981682626c5ce2f95b0c2f88"
+  },
+  "serie-a/2023-24": {
+    "csv_sha256": "8972b289856aa4b76b590a5666496aaaf227edc2f50750c0229d5b4425923bca",
+    "manifest_sha256": "8de167dd109909bb0389a70f9dc704b9d787d8f831b104b9e21a99b69b2e7732",
+    "source_path": "2023-24/it.1.json",
+    "upstream_sha256": "47734fc8d2ec34c5529ca814c97d1c86ecddc4a2c8095506d9b12f29cb283308"
+  },
+  "serie-a/2024-25": {
+    "csv_sha256": "cd7614bfa3606959bc1fdd1dbbc8a6d08ae20ab5b8173a1ee49e1d4d3587d1f8",
+    "manifest_sha256": "b6e59437f6de4c653167ca9ff373a1e48c211f5c1c11941f6f2f90e8138ed87e",
+    "source_path": "2024-25/it.1.json",
+    "upstream_sha256": "7d9bb936de3ccaeec54d57371512a58a5eeb21277e7d5f0882911a834d22b659"
+  },
+  "serie-a/2025-26": {
+    "csv_sha256": "e6de0b7c8f1d8c09e84c5740373882924937cebc0dc9c26cea1a9b015275dc6b",
+    "manifest_sha256": "0d5f8776e0fd6227719826e1c8bd6af0cec2930ee316822ca435f1ba046d22f9",
+    "source_path": "2025-26/it.1.json",
+    "upstream_sha256": "28f7773dea86345aeb0cbb4aff2f90231033f7ed855219e70fdd1cf45d4d7e7f"
+  },
+  "serie-b/2024-25": {
+    "csv_sha256": "28688ec797504c2d68aaf2ddfd9ba8ab57b9b9968e53b76dd069ee222ba9007a",
+    "manifest_sha256": "03a93f61a6bbf1733deff397625a0c3dd3ca7f0d8ca3b9b3010cb1cbc406c53f",
+    "source_path": "2024-25/it.2.json",
+    "upstream_sha256": "7592d38014c83fa37477901fd288c9f7268e11cfb254f1dd9458e304970373b0"
+  },
+  "serie-b/2025-26": {
+    "csv_sha256": "7be77be7f90c6955c0dcdcdc56abb4837ad7ffedb81f32b98dd09746ee021afd",
+    "manifest_sha256": "4eea6b1ffae834dd2074bb670e64876cf7434f807a8bd7c8d496b36043f87e87",
+    "source_path": "2025-26/it.2.json",
+    "upstream_sha256": "74e38be319c2c30b82abcd9aabd5468a79d36408e7f6f2b066eb8bf7938a06b5"
+  },
+  "super-lig/2024-25": {
+    "csv_sha256": "222ec9904324ea3594dff316d952c331d81ebd213dc07516cccead22704c004f",
+    "manifest_sha256": "77c5e4bc515d9b4c856c1e6ca734670ae0f79b377eb99db91203aa56abbe2621",
+    "source_path": "2024-25/tr.1.json",
+    "upstream_sha256": "6bfa0c16f87ea59ab79c60873ad3d3c0288e3198e4d6d0f56a2ebcb117e708c4"
+  },
+  "super-lig/2025-26": {
+    "csv_sha256": "f3c4a4c07058d6c0b092d15ea955b6fbd986354a475a99c63aa16401c93889fd",
+    "manifest_sha256": "11fbe907c849fb1d5ad0ab550ececce65e63870c6ef7fa75be591060d01ea416",
+    "source_path": "2025-26/tr.1.json",
+    "upstream_sha256": "31236abf06ccb59fdcdd7105138810157e3312faa29070ec9fbebf6f87c29ea2"
+  }
+}

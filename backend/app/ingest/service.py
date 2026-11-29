@@ -27,6 +27,7 @@ from backend.app.ingest.contracts import (
 )
 from backend.app.ingest.csv_adapter import CsvAdapter, Fixture, ProviderAdapter, Record
 from backend.app.ingest.quality import summarize
+from backend.app.ingest.review_scope import require_p2_admission
 from backend.app.ingest.storage import RawStore
 
 logger = logging.getLogger(__name__)
@@ -528,6 +529,7 @@ def import_csv(
     upstream: bytes | None = None,
 ) -> dict[str, Any]:
     ns = manifest.dataset_kind
+    require_p2_admission(manifest)
     observed_at = utc(observed_at)
     fetched_at = utc(fetched_at) if fetched_at else None
     if observed_at > datetime.now(UTC) or fetched_at and fetched_at > observed_at:

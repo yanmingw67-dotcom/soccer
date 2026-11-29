@@ -1,4 +1,5 @@
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from datetime import datetime, timedelta
 from typing import Any, Literal
 from uuid import UUID
@@ -131,7 +132,12 @@ def team_summary(results: list[dict[str, Any]], team: UUID, count: int) -> dict[
     }
 
 
-def inspect_pit(engine: Engine, query: PitQuery) -> dict[str, Any]:
+def inspect_pit(
+    engine: Engine,
+    query: PitQuery,
+    *,
+    evidence_gate: Callable[[RowMapping], bool] | None = None,
+) -> dict[str, Any]:
     params = {
         "ns": query.namespace,
         "target": query.target_match_id,
@@ -143,29 +149,59 @@ def inspect_pit(engine: Engine, query: PitQuery) -> dict[str, Any]:
         and query.policy_version == POLICY_VERSION,
         "policy": query.policy_version,
     }
+    extended_refs = (
+        """
+        ,he.id AS evidence_id,he.payload_sha256 AS evidence_sha256,he.payload AS evidence_payload,
+        he.result_id AS anchored_result_id,he.schedule_id AS anchored_schedule_id,
+        src.terms_ref AS evidence_terms_ref, revoke.revision_id IS NOT NULL AS revoked
+    """
+        if evidence_gate
+        else ""
+    )
+    evidence_join = (
+        """
+        LEFT JOIN fra.historical_evidence he ON (he.namespace,he.id)=(v.namespace,v.id)
+        LEFT JOIN fra.p2_evidence_revocations revoke
+            ON (revoke.namespace,revoke.revision_id)=(v.namespace,v.id)
+    """
+        if evidence_gate
+        else ""
+    )
+    season_ref = ",sn.season_key" if evidence_gate else ""
+    season_join = (
+        "JOIN fra.seasons sn ON (sn.namespace,sn.id)=(m.namespace,m.season_id)"
+        if evidence_gate
+        else ""
+    )
     with engine.connect().execution_options(isolation_level="REPEATABLE READ") as conn:
         target = one(
             conn,
             """
-            SELECT id,home_id,away_id,competition_id,season_id FROM fra.matches
-            WHERE namespace=:ns AND id=:target
+            SELECT m.id,m.home_id,m.away_id,m.competition_id,m.season_id,
+                   c.competition_key,s.season_key
+            FROM fra.matches m
+            JOIN fra.competitions c ON (c.namespace,c.id)=(m.namespace,m.competition_id)
+            JOIN fra.seasons s ON (s.namespace,s.id)=(m.namespace,m.season_id)
+            WHERE m.namespace=:ns AND m.id=:target
         """,
             **params,
         )
         if target is None:
             raise InputError("PIT_UNKNOWN_TARGET")
         params["target_league"] = target["competition_id"]
-        schedule = select_visible(
-            rows(
-                conn,
-                f"""
-            SELECT v.*,{REFS} FROM ({SCHEDULE_VERSIONS}) v {PROVENANCE}
+        schedule_candidates = rows(
+            conn,
+            f"""
+            SELECT v.*,{REFS}{extended_refs} FROM ({SCHEDULE_VERSIONS}) v
+            {PROVENANCE} {evidence_join}
             WHERE v.namespace=:ns AND v.match_id=:target AND v.available_at<=:cutoff
               AND (NOT :live OR v.observed_at<=:cutoff)
             ORDER BY v.available_at DESC,v.id
         """,
-                **params,
-            ),
+            **params,
+        )
+        schedule = select_visible(
+            [r for r in schedule_candidates if evidence_gate is None or evidence_gate(r)],
             ("local_date", "source_timezone", "kickoff_utc", "status", "venue", "neutral"),
         )
         if schedule is None:
@@ -184,10 +220,11 @@ def inspect_pit(engine: Engine, query: PitQuery) -> dict[str, Any]:
         candidates = rows(
             conn,
             f"""
-            SELECT v.*,{REFS},m.home_id,m.away_id,m.competition_id
-            FROM ({RESULT_VERSIONS}) v {PROVENANCE}
+            SELECT v.*,{REFS},m.home_id,m.away_id,m.competition_id{extended_refs}{season_ref}
+            FROM ({RESULT_VERSIONS}) v {PROVENANCE} {evidence_join}
             JOIN fra.matches m ON (m.namespace,m.id)=(v.namespace,v.match_id)
             JOIN fra.competitions c ON (c.namespace,c.id)=(m.namespace,m.competition_id)
+            {season_join}
             WHERE v.namespace=:ns AND v.match_id<>:target
               AND v.available_at<=:cutoff AND (NOT :live OR v.observed_at<=:cutoff)
               AND (
@@ -205,6 +242,9 @@ def inspect_pit(engine: Engine, query: PitQuery) -> dict[str, Any]:
     grouped: defaultdict[UUID, list[RowMapping]] = defaultdict(list)
     excluded: Counter[str] = Counter()
     for row in candidates:
+        if evidence_gate is not None and not evidence_gate(row):
+            excluded["unverified_publication"] += 1
+            continue
         start = row["kickoff_utc"]
         if row["status"] == "FINISHED" and (
             (start is not None and start + timedelta(minutes=90) > row["available_at"])
@@ -220,6 +260,18 @@ def inspect_pit(engine: Engine, query: PitQuery) -> dict[str, Any]:
             continue
         grouped[row["match_id"]].append(row)
 
+    p2_fields = (
+        (
+            "evidence_id",
+            "evidence_sha256",
+            "evidence_payload",
+            "anchored_result_id",
+            "anchored_schedule_id",
+            "evidence_terms_ref",
+        )
+        if evidence_gate
+        else ()
+    )
     accepted: list[dict[str, Any]] = []
     for revisions in grouped.values():
         try:
@@ -242,7 +294,7 @@ def inspect_pit(engine: Engine, query: PitQuery) -> dict[str, Any]:
         if latest["status"] != "FINISHED":
             excluded["non_regulation_result"] += 1
             continue
-        accepted.append(projected(latest, RESULT_FIELDS))
+        accepted.append(projected(latest, RESULT_FIELDS + p2_fields))
 
     accepted.sort(
         key=lambda row: (
@@ -253,8 +305,14 @@ def inspect_pit(engine: Engine, query: PitQuery) -> dict[str, Any]:
     snapshot = {
         "query": query.model_dump(mode="json"),
         "target": {
-            **dict(target),
-            "schedule": projected(schedule, SCHEDULE_FIELDS),
+            **(
+                {
+                    k: v
+                    for k, v in target.items()
+                    if k not in {"competition_key", "season_key"} or evidence_gate
+                }
+            ),
+            "schedule": projected(schedule, SCHEDULE_FIELDS + p2_fields),
             "virtual_date_cutoff": kickoff is None,
         },
         "results": accepted,
