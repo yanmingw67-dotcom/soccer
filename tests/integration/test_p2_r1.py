@@ -148,6 +148,13 @@ def test_r02_postgresql_denies_queries_for_predictor(api_settings: Settings) -> 
                 conn.execute(text(f"SELECT * FROM fra.{relation} LIMIT 1"))
             assert getattr(blocked.value.orig, "sqlstate", None) == "42501"
 
+        # New snapshots can contain this target as a historical observation in other runs.
+        with pytest.raises(ProgrammingError) as blocked, engine.connect() as conn:
+            conn.execute(text("SELECT content FROM fra.feature_snapshots LIMIT 1"))
+        assert getattr(blocked.value.orig, "sqlstate", None) == "42501"
+        with engine.connect() as conn:
+            conn.execute(text("SELECT id, namespace, sha256 FROM fra.feature_snapshots LIMIT 1"))
+
 
 def test_r04_late_score_proof_cannot_override_confirmed_correction(
     p2_scenario: Scenario,
@@ -216,3 +223,27 @@ def test_r04_late_old_schedule_proof_cannot_override_published_reschedule(
     live = query.model_copy(update={"mode": "LIVE"})
     with pytest.raises(InputError, match="PIT_UNKNOWN_TARGET_SCHEDULE"):
         freeze_training(s.engine, live, s.manifest.competition_key, CATALOG)
+
+
+def test_r04_contradictory_visible_revision_order_is_quarantined(p2_scenario: Scenario) -> None:
+    s = p2_scenario
+    original = score_row("history", "Alpha", "Gamma")
+    s.ingest(fixture_row(), original)
+    outcome = s.ingest(
+        original
+        | {
+            "FTHG": "3",
+            "FTR": "H",
+            "ResultAvailableAt": "2024-02-08T13:59:00Z",
+            "RevisionEvidence": "conflicting effective chronology",
+        }
+    )
+    assert outcome["counts"]["rejected"] == 0
+    query = PitQuery(
+        target_match_id=s.data("target")["id"],
+        cutoff=stamp("2024-02-10T18:00:00Z"),
+        namespace=TEST,
+    )
+    snapshot = freeze_training(s.engine, query, s.manifest.competition_key, CATALOG)
+    assert not snapshot.observations()
+    assert snapshot.envelope.audit.visible_exclusions == {"unresolved_revision_order": 1}

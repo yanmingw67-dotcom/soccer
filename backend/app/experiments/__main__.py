@@ -82,15 +82,14 @@ def execute(args: argparse.Namespace, settings: Settings) -> dict[str, Any] | No
     command = args.command
     if hasattr(args, "code_commit") and not re.fullmatch("[0-9a-f]{40}", args.code_commit):
         raise InputError("INVALID_CODE_COMMIT")
-    role = (
-        ("fra_import" if ns == Namespace.TEST else "fra_api")
-        if command in READER
-        else "fra_modeltest"
-        if ns == Namespace.TEST
-        else "fra_model"
-        if command in MODEL
-        else "fra_eval"
-    )
+    if ns == Namespace.TEST:
+        role = (
+            "fra_import"
+            if command in {"prepare", "backtest-prepare", "data-coverage"}
+            else ("fra_modeltest")
+        )
+    else:
+        role = "fra_api" if command in READER else "fra_model" if command in MODEL else "fra_eval"
     if settings.db_user != role:
         raise InputError("RESEARCH_ROLE_MISMATCH")
     engine = build_engine(settings)

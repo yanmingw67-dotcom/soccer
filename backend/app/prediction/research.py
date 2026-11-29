@@ -12,7 +12,7 @@ from sqlalchemy import Engine
 from backend.app.features.training import TrainingSnapshot
 from backend.app.ingest.contracts import json_hash, json_text
 from backend.app.modeling.baselines import CONFIG, VERSION, Family, fit_forecast
-from backend.app.registry.research import write
+from backend.app.registry.research import write, write_training_snapshot
 
 
 def environment() -> dict[str, str]:
@@ -57,7 +57,7 @@ def predict(
     }
     with worker.begin() as conn:
         links = {"match_id": match, "cutoff": cutoff}
-        feature = write(conn, "feature_snapshots", ns, content, **links)
+        feature = write_training_snapshot(conn, ns, content, **links)
         model = write(
             conn,
             "model_versions",

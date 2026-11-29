@@ -60,9 +60,9 @@ def address(table: Table, ns: Namespace, envelope: dict[str, Any]) -> tuple[str,
     return sha, uuid5(NAMESPACE_URL, f"fra/p2/{ns}/{table}/{sha}")
 
 
-def write(
+def _insert(
     conn: Connection, table: Table, ns: Namespace, payload: dict[str, Any], **links: Any
-) -> UUID:
+) -> tuple[str, UUID]:
     keys = KEYS[table]
     if set(keys) != set(links):
         raise InputError("ARTIFACT_LINKS_INVALID")
@@ -76,7 +76,30 @@ def write(
     """),
         {"id": identifier, "ns": ns, "sha": sha, "content": json_text(envelope), **links},
     )
+    return sha, identifier
+
+
+def write(
+    conn: Connection, table: Table, ns: Namespace, payload: dict[str, Any], **links: Any
+) -> UUID:
+    _, identifier = _insert(conn, table, ns, payload, **links)
     read(conn, table, ns, identifier)
+    return identifier
+
+
+def write_training_snapshot(
+    conn: Connection, ns: Namespace, payload: dict[str, Any], **links: Any
+) -> UUID:
+    """The model login can verify the content address without reading stored inputs."""
+    sha, identifier = _insert(conn, "feature_snapshots", ns, payload, **links)
+    persisted = one(
+        conn,
+        "SELECT sha256 FROM fra.feature_snapshots WHERE namespace=:ns AND id=:id",
+        ns=ns,
+        id=identifier,
+    )
+    if persisted is None or persisted["sha256"] != sha:
+        raise InputError("ARTIFACT_HASH_MISMATCH")
     return identifier
 
 
