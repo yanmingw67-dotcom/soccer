@@ -1,4 +1,4 @@
-name: P0 CI
+name: P1 CI
 
 on:
   push:
@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.12.18"
@@ -27,4 +29,6 @@ jobs:
       - name: Offline unit tests
         run: uv run --offline --locked pytest tests/unit
       - name: PostgreSQL integration and Compose lifecycle
-        run: bash scripts/verify-p0-compose.sh
+        run: bash scripts/verify-p1-compose.sh
+      - name: Upgrade a P0 PostgreSQL volume in place
+        run: bash scripts/verify-p0-volume-upgrade.sh

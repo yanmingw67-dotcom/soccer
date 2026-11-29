@@ -5,6 +5,8 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
+from backend.app.db.history import API_READINESS, P1_HEAD
+
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
@@ -25,7 +27,10 @@ def mount_readiness(engine: Engine) -> APIRouter:
     def ready() -> dict[str, str] | JSONResponse:
         try:
             with engine.connect() as connection:
-                connection.execute(text("SELECT 1"))
+                ready = connection.execute(text(API_READINESS), {"head": P1_HEAD}).scalar()
+                if ready is not True:
+                    logger.warning("schema_not_ready")
+                    return JSONResponse(status_code=503, content={"status": "not_ready"})
         except SQLAlchemyError:
             logger.warning("database_unavailable")
             return JSONResponse(status_code=503, content={"status": "not_ready"})

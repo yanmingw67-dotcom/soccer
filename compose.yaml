@@ -30,6 +30,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
       FRA_MIGRATION_PASSWORD: ${FRA_MIGRATION_PASSWORD:?set FRA_MIGRATION_PASSWORD}
       FRA_DB_PASSWORD: ${FRA_DB_PASSWORD:?set FRA_DB_PASSWORD}
+      FRA_IMPORT_PASSWORD: ${FRA_IMPORT_PASSWORD:?set FRA_IMPORT_PASSWORD}
       TZ: UTC
     command: ["postgres", "-c", "timezone=UTC", "-c", "log_timezone=UTC"]
     healthcheck:
@@ -40,6 +41,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./scripts/init-postgres.sh:/docker-entrypoint-initdb.d/10-fra.sh:ro
+      - ./scripts/provision-importer.sh:/opt/fra/provision-importer.sh:ro
     restart: unless-stopped
     mem_limit: 1536m
     logging:
@@ -48,7 +50,7 @@ services:
 
   migrate:
     <<: *app-security
-    image: fra-p0-api:local
+    image: fra-p1-api:local
     build: {context: ., target: runtime}
     environment: *migration-env
     command: ["alembic", "upgrade", "head"]
@@ -58,7 +60,7 @@ services:
 
   api:
     <<: *app-security
-    image: fra-p0-api:local
+    image: fra-p1-api:local
     build: {context: ., target: runtime}
     environment: *app-env
     depends_on:
@@ -74,18 +76,46 @@ services:
     restart: unless-stopped
     mem_limit: 512m
 
+  importer:
+    <<: *app-security
+    profiles: [tools]
+    image: fra-p1-api:local
+    build: {context: ., target: runtime}
+    environment:
+      <<: *app-env
+      FRA_DB_USER: fra_import
+      FRA_DB_PASSWORD: ${FRA_IMPORT_PASSWORD:?set FRA_IMPORT_PASSWORD}
+      FRA_RAW_ROOT: /var/lib/fra/raw
+    entrypoint: ["python", "-m", "backend.app.ingest"]
+    volumes:
+      - raw_data:/var/lib/fra/raw
+      - type: bind
+        source: ${FRA_INPUT_DIR:-./data/p1}
+        target: /input
+        read_only: true
+        bind: {create_host_path: false}
+    depends_on:
+      postgres: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+    mem_limit: 512m
+
   verify:
     <<: *app-security
     profiles: [test]
-    image: fra-p0-verify:local
+    image: fra-p1-verify:local
     build: {context: ., target: verification}
     environment:
       <<: *app-env
       FRA_MIGRATION_PASSWORD: ${FRA_MIGRATION_PASSWORD:?set FRA_MIGRATION_PASSWORD}
+      FRA_IMPORT_PASSWORD: ${FRA_IMPORT_PASSWORD:?set FRA_IMPORT_PASSWORD}
+      FRA_RAW_ROOT: /var/lib/fra/raw
       FRA_REQUIRE_POSTGRES: "1"
+    volumes:
+      - raw_data:/var/lib/fra/raw
     depends_on:
       postgres: {condition: service_healthy}
     mem_limit: 512m
 
 volumes:
   postgres_data:
+  raw_data:

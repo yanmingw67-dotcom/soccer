@@ -1,0 +1,11 @@
+{
+  "source_key": "openfootball",
+  "namespace": "REAL",
+  "name": "OpenFootball football.json",
+  "terms_status": "APPROVED",
+  "terms_ref": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md",
+  "verified_at": "2026-11-29T09:36:00Z",
+  "allowed_use": "CC0-1.0. Local historical research and limited audit evidence. FRA keeps full source files off GitHub.",
+  "coverage": "This FRA registration covers English Premier League 2023/24 and 2024/25 regular full-time results.",
+  "enabled": true
+}

@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from backend.app.api.health import mount_readiness, router
+from backend.app.api.history import mount_history
 from backend.app.config.settings import Settings
 from backend.app.db.connection import build_engine
 
@@ -21,4 +22,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="Football Research Agent", lifespan=lifespan)
     app.include_router(router)
     app.include_router(mount_readiness(engine))
+    app.include_router(mount_history(engine))
     return app

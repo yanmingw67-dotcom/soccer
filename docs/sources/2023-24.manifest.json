@@ -1,0 +1,221 @@
+{
+  "adapter": "openfootball-csv",
+  "mapping_version": "epl-openfootball-1",
+  "source_key": "openfootball",
+  "dataset_kind": "REAL",
+  "competition_key": "epl",
+  "country": "England",
+  "season_key": "2023-24",
+  "starts_on": "2023-08-01",
+  "ends_on": "2024-06-01",
+  "expected_matches": 380,
+  "provider_competition": "EPL",
+  "provider_season": "2023-24",
+  "source_timezone": "Europe/London",
+  "encoding": "utf-8",
+  "date_format": "%Y-%m-%d",
+  "time_precision": "MIXED",
+  "status_semantics": "EXPLICIT",
+  "identity": "DOUBLE_ROUND_ROBIN",
+  "identity_evidence": "https://www.premierleague.com/en/news/3537201",
+  "authorization_ref": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md",
+  "uri": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#fra-csv-v1",
+  "filename": "2023-24.csv",
+  "csv_sha256": "100e58f2c6c73ab8da5f6af6770b4054ad066b07f75838c51c07f0247670003a",
+  "upstream_sha256": "03e13eafbf78dfe00d7e89dd3bf6643986eb6e8fd86c7664aeb8c5bc0bed88d0",
+  "upstream_uri": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json",
+  "aliases": [
+    {
+      "alias": "AFC Bournemouth",
+      "team_key": "afc-bournemouth",
+      "name": "AFC Bournemouth",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Arsenal FC",
+      "team_key": "arsenal-fc",
+      "name": "Arsenal FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Aston Villa FC",
+      "team_key": "aston-villa-fc",
+      "name": "Aston Villa FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Brentford FC",
+      "team_key": "brentford-fc",
+      "name": "Brentford FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Brighton & Hove Albion FC",
+      "team_key": "brighton-hove-albion-fc",
+      "name": "Brighton & Hove Albion FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Burnley FC",
+      "team_key": "burnley-fc",
+      "name": "Burnley FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Chelsea FC",
+      "team_key": "chelsea-fc",
+      "name": "Chelsea FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Crystal Palace FC",
+      "team_key": "crystal-palace-fc",
+      "name": "Crystal Palace FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Everton FC",
+      "team_key": "everton-fc",
+      "name": "Everton FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Fulham FC",
+      "team_key": "fulham-fc",
+      "name": "Fulham FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Liverpool FC",
+      "team_key": "liverpool-fc",
+      "name": "Liverpool FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Luton Town FC",
+      "team_key": "luton-town-fc",
+      "name": "Luton Town FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Manchester City FC",
+      "team_key": "manchester-city-fc",
+      "name": "Manchester City FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Manchester United FC",
+      "team_key": "manchester-united-fc",
+      "name": "Manchester United FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Newcastle United FC",
+      "team_key": "newcastle-united-fc",
+      "name": "Newcastle United FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Nottingham Forest FC",
+      "team_key": "nottingham-forest-fc",
+      "name": "Nottingham Forest FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Sheffield United FC",
+      "team_key": "sheffield-united-fc",
+      "name": "Sheffield United FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Tottenham Hotspur FC",
+      "team_key": "tottenham-hotspur-fc",
+      "name": "Tottenham Hotspur FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "West Ham United FC",
+      "team_key": "west-ham-united-fc",
+      "name": "West Ham United FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    },
+    {
+      "alias": "Wolverhampton Wanderers FC",
+      "team_key": "wolverhampton-wanderers-fc",
+      "name": "Wolverhampton Wanderers FC",
+      "valid_from": "2023-08-01",
+      "valid_to": "2024-06-01",
+      "reviewed_by": "Codex",
+      "evidence": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json#exact-season-label"
+    }
+  ],
+  "conservative_approval": "FRA user approval 2026-11-29, reviewed matchweek 1 only",
+  "conservative_rows": [
+    "0900c8f86934d2ecc9fae91659331b71cb1803f9173ad155bad0a969ce7d7f4a",
+    "11ab9032a91c1a4efa2cde371c1b2ffa75aa83a84be1ca4cdab3e2beade518db",
+    "5c660f2a94f45e11b7885945fb9fad079fab17cfc494dbc4eebd945410f42760",
+    "a469112bc48faeb2588e1da7b5ba1efe0c1ad25c43747392da99cfd6bd88074d",
+    "af001b01aed8bbeebd843b228175d5656527f3ad4c7af3036ea01a292154935d",
+    "affa6bd0dfad6c525cb5653497a519c910791a5d871e080fc65d851ce80e3ca7",
+    "b1da350287a77ffd95779643d93711a9d38a095ec8e9329211080124a641945e",
+    "f061841931dafaca76d4b8c233a043c72cdc81b0915f3a49c9e299fd26226ac7",
+    "ffa6682cd7baa447387d46207bf9b8d9e4687774a906ce14c90afa7fdcb0af3c"
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "namespace": "REAL",
+  "database": "PostgreSQL 17.12",
+  "source": {
+    "source_key": "openfootball",
+    "namespace": "REAL",
+    "name": "OpenFootball football.json",
+    "terms_status": "APPROVED",
+    "terms_ref": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md",
+    "verified_at": "2026-11-29T09:36:00Z",
+    "allowed_use": "CC0-1.0. Local historical research and limited audit evidence. FRA keeps full source files off GitHub.",
+    "coverage": "This FRA registration covers English Premier League 2023/24 and 2024/25 regular full-time results.",
+    "enabled": true
+  },
+  "observed_at": "2026-11-29T09:39:41Z",
+  "seasons": [
+    {
+      "season": "2023-24",
+      "upstream": {
+        "uri": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2023-24/en.1.json",
+        "sha256": "03e13eafbf78dfe00d7e89dd3bf6643986eb6e8fd86c7664aeb8c5bc0bed88d0",
+        "bytes": 116669
+      },
+      "csv": {
+        "sha256": "100e58f2c6c73ab8da5f6af6770b4054ad066b07f75838c51c07f0247670003a",
+        "bytes": 27966,
+        "manifest": "docs/sources/2023-24.manifest.json"
+      },
+      "actual_goals": 1246,
+      "expected_official_goals": 1246,
+      "database_report": {
+        "batch_id": "b53b2856-fceb-476a-8820-0618994784da",
+        "competition": "epl",
+        "complete_pair_grid": true,
+        "counts": {
+          "created": 380,
+          "duplicate": 0,
+          "existing": 0,
+          "parsed": 380,
+          "raw_rows": 380,
+          "rejected": 0,
+          "revised": 0,
+          "source_rows": 380
+        },
+        "expected_matches": 380,
+        "first_local_date": "2023-08-11",
+        "issues": {},
+        "last_local_date": "2024-05-19",
+        "mapping_version": "epl-openfootball-1",
+        "missing_matches": 0,
+        "namespace": "REAL",
+        "parser_version": "1",
+        "pit_availability_bases": {
+          "CONSERVATIVE_ASSUMPTION": 9
+        },
+        "pit_exclusions": {
+          "non_regulation_or_missing_score": 0,
+          "unknown_result_availability": 371
+        },
+        "pit_results_with_availability": 9,
+        "raw_sha256": "100e58f2c6c73ab8da5f6af6770b4054ad066b07f75838c51c07f0247670003a",
+        "reused": false,
+        "runtime": {
+          "elapsed_seconds": 2.151774,
+          "peak_process_rss_kib": 72584
+        },
+        "score_complete": 380,
+        "score_coverage": 1.0,
+        "season": "2023-24",
+        "snapshot_sha256": "24c59d4e0d75ec8d024f35b9f0ce1cf56e094103ffdfa8a0c382ce3271a936d3",
+        "source_key": "openfootball",
+        "standard_matches": 380,
+        "status": {
+          "FINISHED": 380
+        },
+        "teams": 20,
+        "time_precision": {
+          "MINUTE": 380
+        },
+        "timezone": "Europe/London",
+        "version": 1
+      },
+      "repeat_reused": true,
+      "repeat_runtime": {
+        "elapsed_seconds": 0.227331,
+        "peak_process_rss_kib": 71804
+      },
+      "pit_probes": [
+        {
+          "cutoff": "2023-08-14T19:00:00Z",
+          "target_match_id": "446b1165-92e8-41f6-956b-b1ecd4ae7bde",
+          "policy": "p1-strict-v1",
+          "result_count": 0,
+          "input_sha256": "ab180d40c2273ee58c76de5a503e3cbde8f2d88c67ba3c44c34668bb044fcf45",
+          "runtime": {
+            "elapsed_seconds": 0.388426,
+            "peak_process_rss_kib": 71268
+          }
+        },
+        {
+          "cutoff": "2023-08-14T19:00:00Z",
+          "target_match_id": "446b1165-92e8-41f6-956b-b1ecd4ae7bde",
+          "policy": "p1-v1",
+          "result_count": 6,
+          "input_sha256": "0c7e12cf031da12e65c1ebc51817c73b7975ac917047cc7c8ded2f01f1cbfe23",
+          "runtime": {
+            "elapsed_seconds": 0.218289,
+            "peak_process_rss_kib": 71496
+          }
+        }
+      ]
+    },
+    {
+      "season": "2024-25",
+      "upstream": {
+        "uri": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2024-25/en.1.json",
+        "sha256": "c3d18f552d83382cd4b6b21127adbbfe38e7f8618ddc979fb5404f2df07d0a75",
+        "bytes": 110141
+      },
+      "csv": {
+        "sha256": "a0c328b6d480e00a179a9eb6ade247316c7e8716e6d70ace6b24c7f789839a26",
+        "bytes": 28188,
+        "manifest": "docs/sources/2024-25.manifest.json"
+      },
+      "actual_goals": 1115,
+      "expected_official_goals": 1115,
+      "database_report": {
+        "batch_id": "17d98513-40da-4d24-ba1f-e7e2f55953be",
+        "competition": "epl",
+        "complete_pair_grid": true,
+        "counts": {
+          "created": 380,
+          "duplicate": 0,
+          "existing": 0,
+          "parsed": 380,
+          "raw_rows": 380,
+          "rejected": 0,
+          "revised": 0,
+          "source_rows": 380
+        },
+        "expected_matches": 380,
+        "first_local_date": "2024-08-16",
+        "issues": {},
+        "last_local_date": "2025-05-25",
+        "mapping_version": "epl-openfootball-1",
+        "missing_matches": 0,
+        "namespace": "REAL",
+        "parser_version": "1",
+        "pit_availability_bases": {
+          "CONSERVATIVE_ASSUMPTION": 10
+        },
+        "pit_exclusions": {
+          "non_regulation_or_missing_score": 0,
+          "unknown_result_availability": 370
+        },
+        "pit_results_with_availability": 10,
+        "raw_sha256": "a0c328b6d480e00a179a9eb6ade247316c7e8716e6d70ace6b24c7f789839a26",
+        "reused": false,
+        "runtime": {
+          "elapsed_seconds": 3.14545,
+          "peak_process_rss_kib": 72704
+        },
+        "score_complete": 380,
+        "score_coverage": 1.0,
+        "season": "2024-25",
+        "snapshot_sha256": "e16ac3b59dc861add62add942c1a3cea7031a303f31b5153f3cf849b4948be60",
+        "source_key": "openfootball",
+        "standard_matches": 380,
+        "status": {
+          "FINISHED": 380
+        },
+        "teams": 20,
+        "time_precision": {
+          "MINUTE": 380
+        },
+        "timezone": "Europe/London",
+        "version": 1
+      },
+      "repeat_reused": true,
+      "repeat_runtime": {
+        "elapsed_seconds": 0.287945,
+        "peak_process_rss_kib": 71792
+      },
+      "pit_probes": [
+        {
+          "cutoff": "2024-08-19T19:00:00Z",
+          "target_match_id": "c84c8349-8c24-454a-83ec-907f391933af",
+          "policy": "p1-strict-v1",
+          "result_count": 0,
+          "input_sha256": "80f2f39f95633b1c5f2ba4bbdd91dc934e16946759336d3bea356fa3949fbaa9",
+          "runtime": {
+            "elapsed_seconds": 0.222617,
+            "peak_process_rss_kib": 71440
+          }
+        },
+        {
+          "cutoff": "2024-08-19T19:00:00Z",
+          "target_match_id": "c84c8349-8c24-454a-83ec-907f391933af",
+          "policy": "p1-v1",
+          "result_count": 16,
+          "input_sha256": "71aa95aecd56d5cbe4919298ad9f108f31c58dcd7a8d25e4fe293a8b68f2d9e0",
+          "runtime": {
+            "elapsed_seconds": 0.217549,
+            "peak_process_rss_kib": 71488
+          }
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "seed": 20261129,
+    "automatic_matches": 32,
+    "human_reviewed": 0,
+    "human_status": "BLOCKED"
+  },
+  "totals": {
+    "raw": 760,
+    "standard_results": 760,
+    "excluded": 0,
+    "strict_pit": 0,
+    "conservative_pit_candidates": 19
+  }
+}

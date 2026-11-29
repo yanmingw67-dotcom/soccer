@@ -1,0 +1,116 @@
++ env TZ=Asia/Shanghai date +%Y-%m-%d %H:%M:%S %Z
+2026-11-29 18:00:30 CST
+exit=0
+
++ uname -sm
+Darwin arm64
+exit=0
+
++ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
++ git rev-parse HEAD
+8b4618f85b7a883270f4fce698507e3fe106cae7
+exit=0
+
++ git branch --show-current
+p1-review
+exit=0
+
++ git hash-object docs/development-plan.md
+80b8d096eaf789968c68b0837b353319177dd7e5
+exit=0
+
++ cmp <P1_ATTACHMENT> docs/p1-development.md
+exit=0
+
++ git diff --exit-code HEAD -- docs/development-plan.md reports/P0_ACCEPTANCE.md reports/P0_HOST_OUTPUT.txt reports/P0_COMPOSE_OUTPUT.txt
+exit=0
+
++ git write-tree
+ce0c03e6ee8908dcf598a3aab3cacb677ba23c0b
+exit=0
+
++ git diff --cached --shortstat
+ 42 files changed, 4850 insertions(+), 147 deletions(-)
+exit=0
+
++ git diff --cached --check
+exit=0
+
++ git check-ignore .env data/p1/2023-24.json data/p1/2024-25.csv data/p1/runtime.env
+.env
+data/p1/2023-24.json
+data/p1/2024-25.csv
+data/p1/runtime.env
+exit=0
+
++ uv --version
+uv 0.12.18 (01cb90c1a 2026-09-22 aarch64-apple-darwin)
+exit=0
+
++ uv lock --check
+Resolved 40 packages in 24ms
+exit=0
+
++ uv sync --locked --python 3.12.14
+Resolved 40 packages in 6ms
+Checked 36 packages in 8ms
+exit=0
+
++ uv run --offline --locked python --version
+Python 3.12.14
+exit=0
+
++ uv run --offline --locked ruff check .
+All checks passed!
+exit=0
+
++ uv run --offline --locked ruff format --check backend tests scripts/p1_openfootball.py scripts/p1_audit.py
+43 files already formatted
+exit=0
+
++ uv run --offline --locked mypy
+Success: no issues found in 41 source files
+exit=0
+
++ uv run --offline --locked pytest -v tests/unit
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- <FRA_ROOT>/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: <FRA_ROOT>
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 12 items
+
+tests/unit/test_config.py::test_missing_database_configuration_prevents_startup PASSED [  8%]
+tests/unit/test_config.py::test_password_validation_and_safe_display[] PASSED [ 16%]
+tests/unit/test_config.py::test_password_validation_and_safe_display[test-only:@/% passed as a value] PASSED [ 25%]
+tests/unit/test_config.py::test_utc_and_shanghai_schedule_display PASSED [ 33%]
+tests/unit/test_health.py::test_liveness_does_not_require_opening_a_database_connection PASSED [ 41%]
+tests/unit/test_logging.py::test_structured_logs_exclude_untrusted_messages_and_exceptions PASSED [ 50%]
+tests/unit/test_logging.py::test_known_event_does_not_include_extra_fields PASSED [ 58%]
+tests/unit/test_p1_contracts.py::test_D08_unknown_dst_fold_or_gap_is_rejected[day0] PASSED [ 66%]
+tests/unit/test_p1_contracts.py::test_D08_unknown_dst_fold_or_gap_is_rejected[day1] PASSED [ 75%]
+tests/unit/test_p1_contracts.py::test_D08_utc_shanghai_and_conservative_bound_across_dst PASSED [ 83%]
+tests/unit/test_p1_contracts.py::test_D09_raw_hash_and_symlink_path_rejected PASSED [ 91%]
+tests/unit/test_p1_contracts.py::test_OPS02_allowlisted_import_log_fields_only PASSED [100%]
+
+============================== 12 passed in 2.11s ==============================
+exit=0
+
++ docker version --format {{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}
+29.6.1 linux/arm64
+exit=0
+
++ docker compose version
+Docker Compose version v5.3.0
+exit=0
+
++ docker info --format {{.NCPU}} CPU / {{.MemTotal}} bytes VM
+8 CPU / 8321798144 bytes VM
+exit=0

@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
 
@@ -17,6 +18,7 @@ class Settings(BaseSettings):
     db_name: NonEmpty
     db_user: NonEmpty
     db_password: SecretStr = Field(min_length=1, repr=False)
+    raw_root: Path = Path("data/raw")
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
 
     @property

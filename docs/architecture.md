@@ -15,3 +15,7 @@ FRA 采用 Python 3.12 模块化单体。FastAPI 提供健康接口，SQLAlchemy
 PostgreSQL 首次启动时，初始化账号创建数据库角色和 `fra` schema。迁移角色拥有 `fra`，API 角色只需要数据库连接权限来执行 `SELECT 1`。数据库健康检查仅在最终 PostgreSQL 服务开始监听 TCP 后通过。Compose 等待数据库健康和迁移成功后启动 API。API 与迁移使用 UID 10001，文件系统只读，丢弃 Linux capabilities。官方 PostgreSQL 镜像入口以 root 准备数据卷目录后降权，数据库进程以镜像内 `postgres` 用户运行。
 
 存储和比较统一 UTC。PostgreSQL 服务与连接会话均设为 UTC，业务时间戳应使用携带时区的类型。调度配置及界面展示统一 `Asia/Shanghai`，时区转换规则见 [数据契约](data-contract.md)。实施取舍见 [ADR-001](decisions/ADR-001.md)。
+
+## P1 历史数据层
+
+P1 在 PostgreSQL 增加按数据类别隔离的标准实体、原始证据、追加修订与质量报告。受控导入容器写入 RAW 命名卷并以专用数据库角色执行批次事务。API 的历史查询使用只读角色，RLS 限定为 REAL；PIT 服务在可重读事务中过滤时间与赛程。容器健康闸检查 Alembic head 和读权限。见 [P1 数据模型](p1-data-model.md)和 [来源许可](data-sources.md)。

@@ -16,3 +16,4 @@ REVOKE ALL ON SCHEMA public FROM PUBLIC;
 CREATE SCHEMA fra AUTHORIZATION fra_migrator;
 COMMIT;
 SQL
+/opt/fra/provision-importer.sh

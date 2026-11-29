@@ -10,6 +10,7 @@ from sqlalchemy import Engine, inspect, text
 
 from backend.app.config.settings import Settings
 from backend.app.db.connection import build_engine, transaction
+from backend.app.db.history import P1_HEAD
 from backend.app.main import create_app
 
 
@@ -23,14 +24,17 @@ def migration_engine(migration_settings: Settings) -> Iterator[Engine]:
 
 
 def test_upgrade_empty_database_to_current_head(
-    migration_engine: Engine, migration_settings: Settings, monkeypatch: pytest.MonkeyPatch
+    migration_engine: Engine,
+    migration_settings: Settings,
+    monkeypatch: pytest.MonkeyPatch,
+    api_settings: Settings,
 ) -> None:
     assert inspect(migration_engine).get_table_names(schema="fra") == []
     monkeypatch.setenv("FRA_DB_USER", migration_settings.db_user)
     monkeypatch.setenv("FRA_DB_PASSWORD", migration_settings.db_password.get_secret_value())
     config = Config("alembic.ini")
     head = ScriptDirectory.from_config(config).get_current_head()
-    assert head == "0001_p0_baseline"
+    assert head == P1_HEAD
 
     revision_query = text("SELECT version_num FROM fra.alembic_version")
     command.upgrade(config, "head")
@@ -42,6 +46,28 @@ def test_upgrade_empty_database_to_current_head(
         assert connection.execute(revision_query).first() is None
     with migration_engine.begin() as connection:
         connection.execute(text("DROP TABLE fra.alembic_version"))
+
+    # Upgrade an installed P0 schema in place and verify existing data survives.
+    command.upgrade(config, "0001_p0_baseline")
+    with migration_engine.begin() as connection:
+        connection.execute(text("CREATE TABLE fra.p0_upgrade_probe (id int PRIMARY KEY)"))
+        connection.execute(text("INSERT INTO fra.p0_upgrade_probe VALUES (17)"))
+    with TestClient(create_app(api_settings)) as client:
+        assert client.get("/health/live").status_code == 200
+        assert client.get("/health/ready").status_code == 503
+        command.upgrade(config, "head")
+        assert client.get("/health/ready").status_code == 200
+        with migration_engine.begin() as connection:
+            assert (
+                connection.execute(text("SELECT id FROM fra.p0_upgrade_probe")).scalar_one() == 17
+            )
+            connection.execute(text("DROP TABLE fra.p0_upgrade_probe"))
+            connection.execute(text("REVOKE SELECT ON fra.matches FROM fra_api"))
+        assert client.get("/health/live").status_code == 200
+        assert client.get("/health/ready").status_code == 503
+        with migration_engine.begin() as connection:
+            connection.execute(text("GRANT SELECT ON fra.matches TO fra_api"))
+        assert client.get("/health/ready").status_code == 200
 
 
 def test_real_postgresql_ready_utc_and_api_permissions(api_settings: Settings) -> None:
@@ -69,7 +95,16 @@ def test_real_postgresql_ready_utc_and_api_permissions(api_settings: Settings) -
                     "has_database_privilege(current_user, current_database(), 'TEMPORARY')"
                 )
             ).one()
-            assert tuple(privileges) == (False, False, False)
+            assert tuple(privileges) == (True, False, False)
+            assert not connection.execute(
+                text("SELECT has_table_privilege(current_user, 'fra.matches', 'INSERT')")
+            ).scalar_one()
+            assert not connection.execute(
+                text(
+                    "SELECT has_column_privilege(current_user, 'fra.raw_records', "
+                    "'cells', 'SELECT')"
+                )
+            ).scalar_one()
     finally:
         engine.dispose()
 
