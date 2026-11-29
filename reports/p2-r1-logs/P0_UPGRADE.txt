@@ -1,0 +1,161 @@
++ archive
+exit=0
++ p0_db up -d --wait --wait-timeout 60 postgres
+ Network fra-p1-legacy-cfb07c1668_default Creating
+ Network fra-p1-legacy-cfb07c1668_default Created
+ Volume fra-p1-legacy-cfb07c1668_postgres_data Creating
+ Volume fra-p1-legacy-cfb07c1668_postgres_data Created
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Creating
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Created
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Starting
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Started
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Waiting
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Healthy
+exit=0
++ dc build migrate
+ Image fra-p1-api:local Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 629B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.23kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 163B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 3.95kB done
+#6 DONE 0.0s
+
+#7 [base 1/5] FROM docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+#7 resolve docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e 0.0s done
+#7 DONE 0.0s
+
+#8 [uv-tools 1/1] FROM ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc
+#8 resolve ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc 0.0s done
+#8 DONE 0.0s
+
+#9 [base 5/5] COPY pyproject.toml uv.lock .python-version ./
+#9 CACHED
+
+#10 [base 3/5] WORKDIR /app
+#10 CACHED
+
+#11 [runtime 1/3] RUN uv sync --locked --no-dev
+#11 CACHED
+
+#12 [base 2/5] COPY --from=uv-tools /uv /usr/local/bin/uv
+#12 CACHED
+
+#13 [base 4/5] RUN groupadd --gid 10001 fra && useradd --uid 10001 --gid fra --no-create-home fra     && install -d -m 0700 -o fra -g fra /var/lib/fra/raw
+#13 CACHED
+
+#14 [runtime 2/3] COPY alembic.ini ./
+#14 CACHED
+
+#15 [runtime 3/3] COPY backend ./backend
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:261b24ce316cf583a72e66a34a78256784f232b88428bc96292958c8a5809961 done
+#16 exporting config sha256:b423b39f975e372115c04e8259746b1128bef55f4a56a9fc4e74d9dc4af001b8 done
+#16 exporting attestation manifest sha256:67fea2682b4188fa64ff34cdedc726326e7eadcc91f9e2c03820808025c92a0f 0.0s done
+#16 exporting manifest list sha256:751a98c318dece68b1ce0514a8f2b6191e25c2669a7bf24df4acd304e08e0f03 done
+#16 naming to docker.io/library/fra-p1-api:local done
+#16 unpacking to docker.io/library/fra-p1-api:local done
+#16 DONE 0.1s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image fra-p1-api:local Built
+exit=0
++ dc run --no-deps --rm -T migrate alembic upgrade 0001_p0_baseline
+ Network fra-p1-legacy-cfb07c1668_predictor_private Creating
+ Network fra-p1-legacy-cfb07c1668_predictor_private Created
+ Container fra-p1-legacy-cfb07c1668-migrate-run-dd11f2bb36e8 Creating
+ Container fra-p1-legacy-cfb07c1668-migrate-run-dd11f2bb36e8 Created
+{"timestamp": "2026-11-29T15:45:43.130480+00:00", "level": "INFO", "event": "migration_running"}
+{"timestamp": "2026-11-29T15:45:43.263963+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T15:45:43.264078+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T15:45:43.271474+00:00", "level": "INFO", "event": "log"}
+exit=0
++ db_query SELECT version_num FROM fra.alembic_version
+0001_p0_baseline
+exit=0
++ db_query CREATE TABLE fra.p0_volume_probe (id int PRIMARY KEY); INSERT INTO fra.p0_volume_probe VALUES (17);
+CREATE TABLE
+INSERT 0 1
+exit=0
++ p0_db stop postgres
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Stopping
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Stopped
+exit=0
++ dc up -d --wait --wait-timeout 60 postgres
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Recreate
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Recreated
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Starting
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Started
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Waiting
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Healthy
+exit=0
++ dc exec -T postgres sh /opt/fra/provision-importer.sh
+BEGIN
+CREATE ROLE
+GRANT
+COMMIT
+exit=0
++ dc exec -T postgres sh /opt/fra/provision-p2.sh
+BEGIN
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+ALTER ROLE
+NOTICE:  empty string is not a valid password, clearing password
+NOTICE:  empty string is not a valid password, clearing password
+ALTER ROLE
+NOTICE:  empty string is not a valid password, clearing password
+ALTER ROLE
+GRANT
+GRANT
+COMMIT
+exit=0
++ dc run --no-deps --rm -T migrate alembic upgrade head
+ Container fra-p1-legacy-cfb07c1668-migrate-run-012c425d95bc Creating
+ Container fra-p1-legacy-cfb07c1668-migrate-run-012c425d95bc Created
+{"timestamp": "2026-11-29T15:45:49.548815+00:00", "level": "INFO", "event": "migration_running"}
+{"timestamp": "2026-11-29T15:45:49.695575+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T15:45:49.695733+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T15:45:49.703602+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T15:45:49.765031+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T15:45:49.770622+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T15:45:49.805143+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T15:45:49.806361+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T15:45:49.812370+00:00", "level": "INFO", "event": "log"}
+exit=0
++ db_query SELECT version_num FROM fra.alembic_version; SELECT id FROM fra.p0_volume_probe;
+0007_p2_r1_snapshot_acl
+17
+exit=0
+P0 physical cluster preserved: 7713620121963192358
++ dc down --volumes --remove-orphans
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Stopping
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Stopped
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Removing
+ Container fra-p1-legacy-cfb07c1668-postgres-1 Removed
+ Network fra-p1-legacy-cfb07c1668_default Removing
+ Volume fra-p1-legacy-cfb07c1668_postgres_data Removing
+ Network fra-p1-legacy-cfb07c1668_predictor_private Removing
+ Volume fra-p1-legacy-cfb07c1668_postgres_data Removed
+ Network fra-p1-legacy-cfb07c1668_predictor_private Removed
+ Network fra-p1-legacy-cfb07c1668_default Removed
+exit=0

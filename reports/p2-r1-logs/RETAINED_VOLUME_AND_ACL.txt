@@ -1,0 +1,113 @@
+
+Original P2 physical database, before P2-R1
+0005_p2_test_roles
+7713531196781944869
+model_can_read_match_results|f
+model_can_read_evaluations|t
+model_can_read_backtest_items|t
+model_can_read_backtest_results|t
+old_snapshots_with_embedded_target_score|292
+
+Database after upgrade, P1 RAW fingerprints scoped to original source
+0007_p2_r1_snapshot_acl
+7713531196781944869
+raw_artifacts|2|e6780b6d29a2313f8e8d03ee3ee1dec61df0cf087a1027459f2fa3ae756a9da7
+raw_records|760|d6a04750747a5fdf682d2d1dbaedd947a55d4581f24c5b2cd291aba1c978e97f
+match_results|760|91373e5dbb1047bfd6f7ce8e659da68fba7e48f495b6b1116689079333fe9197
+match_revisions|779|5000f44b0aa2f750ac5a19ab2b67bf0456195b694453f113a03a092c15fc3bb5
+historical_evidence|1371|816fc45355b295bd8c43e952024f62c60251d5bba1cc86b7a67f60990a3417f4
+Frozen registry row hashes, pre-R1 set
+evaluations|1551|7d6c632650dd26cefaa4da94461619e1
+features|371|0f6a42288f5086a32b576149331ab01d
+models|1551|2cdd3dad2716bb479ed6af4a664336c1
+predictions|1551|fe886484906b9a0198e6dd82fd4fad63
+results|4|ba26543f33f7bd27bb026e458d0f4034
+Predictor environment
+ Container fra-p1-real-final-predictor-run-3f95792aa9c3 Creating
+ Container fra-p1-real-final-predictor-run-3f95792aa9c3 Created
+One model login; no evaluator or reader password variables.
+Actual DB reads rejected under fra_model
+SET
+ERROR:  permission denied for table match_results
+ERROR:  permission denied for table evaluations
+SET
+SET
+ERROR:  permission denied for table backtest_items
+ERROR:  permission denied for table backtest_results
+SET
+ERROR:  permission denied for table backtest_runs
+SET
+SET
+ERROR:  permission denied for table backtest_folds
+SET
+ERROR:  permission denied for table historical_evidence
+ERROR:  permission denied for table feature_snapshots
+SET
+Metadata-only lookup and v1 visibility
+SET
+0
+t|f
+Authorized original artifact read and independent versioned re-evaluation
+ Container fra-p1-real-final-research-run-82c4d8b53545 Creating
+ Container fra-p1-real-final-research-run-82c4d8b53545 Created
+ Container fra-p1-real-final-research-run-d55c7f9fe736 Creating
+ Container fra-p1-real-final-research-run-d55c7f9fe736 Created
+ Container fra-p1-real-final-evaluator-run-2601c6c3a3e8 Creating
+ Container fra-p1-real-final-evaluator-run-2601c6c3a3e8 Created
+{"legacy_snapshot_sha256": "b0c2160e9cd6eaad7522b3ee9c84ef4d7ed1f0b959cd8562bf5467cffddb8d7c", "legacy_evaluation_sha256": "83e5a32d22a46735e611cf3e3f769ef495d034c9b641f2ac1dd718a67e343745", "legacy_evaluation_id": "31320db0-42e1-5925-ac77-0fb7660b74a3", "legacy_scoring_version": "p2-score-v1", "new_evaluation_id": "e570d62c-39ec-5408-b99a-e8d9c8ea8d90", "new_scoring_version": "p2-score-frozen-v1", "new_scoring_code_commit": "4c2e01080954a7b09af05c2defb4fc3d433580b0", "distribution_sha256": "723b1c19b555df0cda7d29e3aad810e82bd8cf026b9abee314754f718aa8c663"}
+
+Live release predictor network and post-recreation cluster
+Release predictor network test
+ Container fra-p1-real-final-predictor-run-a0c12e28aee9 Creating
+ Container fra-p1-real-final-predictor-run-a0c12e28aee9 Created
+PostgreSQL is reachable.
+Historical API connection rejected.
+Historical API connection rejected.
+No reader or evaluator password is present.
+7713531196781944869
+0007_p2_r1_snapshot_acl
+
+Alembic 0006 append-only role boundary
+ Container fra-p1-real-final-migrate-run-74ec7139c2b2 Creating
+ Container fra-p1-real-final-migrate-run-74ec7139c2b2 Created
+{"timestamp": "2026-11-29T15:34:47.527127+00:00", "level": "INFO", "event": "migration_running"}
+{"timestamp": "2026-11-29T15:34:47.683929+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T15:34:47.684055+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T15:34:47.691020+00:00", "level": "INFO", "event": "log"}
+
+Alembic 0007 append-only snapshot ACL
+ Container fra-p1-real-final-migrate-run-804ed110f53b Creating
+ Container fra-p1-real-final-migrate-run-804ed110f53b Created
+{"timestamp": "2026-11-29T15:41:18.848188+00:00", "level": "INFO", "event": "migration_running"}
+{"timestamp": "2026-11-29T15:41:18.980081+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T15:41:18.980192+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T15:41:18.987451+00:00", "level": "INFO", "event": "log"}
+
+Release API health
+ Network fra-p1-real-final_predictor_private Creating
+ Network fra-p1-real-final_predictor_private Created
+ Container fra-p1-real-final-postgres-1 Recreate
+ Container fra-p1-real-final-postgres-1 Recreated
+ Container fra-p1-real-final-migrate-1 Recreate
+ Container fra-p1-real-final-migrate-1 Recreated
+ Container fra-p1-real-final-api-1 Recreate
+ Container fra-p1-real-final-api-1 Recreated
+ Container fra-p1-real-final-postgres-1 Starting
+ Container fra-p1-real-final-postgres-1 Started
+ Container fra-p1-real-final-postgres-1 Waiting
+ Container fra-p1-real-final-postgres-1 Healthy
+ Container fra-p1-real-final-migrate-1 Starting
+ Container fra-p1-real-final-migrate-1 Started
+ Container fra-p1-real-final-migrate-1 Waiting
+ Container fra-p1-real-final-postgres-1 Waiting
+ Container fra-p1-real-final-postgres-1 Healthy
+ Container fra-p1-real-final-migrate-1 Exited
+ Container fra-p1-real-final-api-1 Starting
+ Container fra-p1-real-final-api-1 Started
+ Container fra-p1-real-final-migrate-1 Waiting
+ Container fra-p1-real-final-postgres-1 Waiting
+ Container fra-p1-real-final-api-1 Waiting
+ Container fra-p1-real-final-migrate-1 Exited
+ Container fra-p1-real-final-postgres-1 Healthy
+ Container fra-p1-real-final-api-1 Healthy
+{"status":"ready"}

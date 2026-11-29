@@ -1,0 +1,60 @@
++ uv sync --locked --offline
+Resolved 42 packages in 18ms
+Checked 38 packages in 13ms
++ ruff check .
+All checks passed!
++ mypy
+Success: no issues found in 70 source files
++ pytest tests/unit -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/wangyanming/Desktop/coding/soccer/football-research-agent/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/wangyanming/Desktop/coding/soccer/football-research-agent
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 42 items
+
+tests/unit/test_config.py::test_missing_database_configuration_prevents_startup PASSED [  2%]
+tests/unit/test_config.py::test_password_validation_and_safe_display[] PASSED [  4%]
+tests/unit/test_config.py::test_password_validation_and_safe_display[test-only:@/% passed as a value] PASSED [  7%]
+tests/unit/test_config.py::test_utc_and_shanghai_schedule_display PASSED [  9%]
+tests/unit/test_health.py::test_liveness_does_not_require_opening_a_database_connection PASSED [ 11%]
+tests/unit/test_logging.py::test_structured_logs_exclude_untrusted_messages_and_exceptions PASSED [ 14%]
+tests/unit/test_logging.py::test_known_event_does_not_include_extra_fields PASSED [ 16%]
+tests/unit/test_p1_contracts.py::test_D08_unknown_dst_fold_or_gap_is_rejected[day0] PASSED [ 19%]
+tests/unit/test_p1_contracts.py::test_D08_unknown_dst_fold_or_gap_is_rejected[day1] PASSED [ 21%]
+tests/unit/test_p1_contracts.py::test_D08_utc_shanghai_and_conservative_bound_across_dst PASSED [ 23%]
+tests/unit/test_p1_contracts.py::test_D09_raw_hash_and_symlink_path_rejected PASSED [ 26%]
+tests/unit/test_p1_contracts.py::test_OPS02_allowlisted_import_log_fields_only PASSED [ 28%]
+tests/unit/test_p2_r1_contracts.py::test_r03_old_grid_and_tail_ignore_changed_generator PASSED [ 30%]
+tests/unit/test_p2_r1_contracts.py::test_r05_denominators_with_one_failure_fallback_and_unlabelled_items PASSED [ 33%]
+tests/unit/test_p2_r1_contracts.py::test_r05_preregistered_manifest_rejects_invalid_config[duplicate-BACKTEST_INVALID_WINDOW_ID] PASSED [ 35%]
+tests/unit/test_p2_r1_contracts.py::test_r05_preregistered_manifest_rejects_invalid_config[overlap-BACKTEST_OVERLAPPING_OR_UNORDERED_WINDOWS] PASSED [ 38%]
+tests/unit/test_p2_r1_contracts.py::test_r05_preregistered_manifest_rejects_invalid_config[asof-BACKTEST_AS_OF_BEFORE_WINDOWS] PASSED [ 40%]
+tests/unit/test_p2_r1_contracts.py::test_r05_preregistered_manifest_rejects_invalid_config[policy-BACKTEST_POLICY_NOT_APPROVED] PASSED [ 42%]
+tests/unit/test_p2_r1_contracts.py::test_r05_preregistered_manifest_rejects_invalid_config[seed-BACKTEST_CONFIG_NOT_PREREGISTERED] PASSED [ 45%]
+tests/unit/test_p2_r1_contracts.py::test_r05_preregistered_manifest_rejects_invalid_config[mode-BACKTEST_CONFIG_NOT_PREREGISTERED] PASSED [ 47%]
+tests/unit/test_p2_statistics.py::test_m01_poisson_exact_cells PASSED    [ 50%]
+tests/unit/test_p2_statistics.py::test_m02_dc_reduction_legal_and_illegal_tau PASSED [ 52%]
+tests/unit/test_p2_statistics.py::test_m03_m04_tails_grid_and_derived[1e-09-1e-09] PASSED [ 54%]
+tests/unit/test_p2_statistics.py::test_m03_m04_tails_grid_and_derived[0.001-3] PASSED [ 57%]
+tests/unit/test_p2_statistics.py::test_m03_m04_tails_grid_and_derived[25-25] PASSED [ 59%]
+tests/unit/test_p2_statistics.py::test_m03_m04_tails_grid_and_derived[2-24] PASSED [ 61%]
+tests/unit/test_p2_statistics.py::test_m03_m04_tails_grid_and_derived[3.3-2.0] PASSED [ 64%]
+tests/unit/test_p2_statistics.py::test_m03_reject_invalid_model_rates[0] PASSED [ 66%]
+tests/unit/test_p2_statistics.py::test_m03_reject_invalid_model_rates[-3] PASSED [ 69%]
+tests/unit/test_p2_statistics.py::test_m03_reject_invalid_model_rates[nan] PASSED [ 71%]
+tests/unit/test_p2_statistics.py::test_m03_reject_invalid_model_rates[inf] PASSED [ 73%]
+tests/unit/test_p2_statistics.py::test_m03_reject_invalid_model_rates[26] PASSED [ 76%]
+tests/unit/test_p2_statistics.py::test_m05_rep01_competition_fit_is_centered_and_repeatable[B1] PASSED [ 78%]
+tests/unit/test_p2_statistics.py::test_m05_rep01_competition_fit_is_centered_and_repeatable[B2] PASSED [ 80%]
+tests/unit/test_p2_statistics.py::test_m06_cold_start_zero_small_and_neutral PASSED [ 83%]
+tests/unit/test_p2_statistics.py::test_m07_optimizer_failures_are_labeled[exception] PASSED [ 85%]
+tests/unit/test_p2_statistics.py::test_m07_optimizer_failures_are_labeled[illegal] PASSED [ 88%]
+tests/unit/test_p2_statistics.py::test_m07_optimizer_nonconvergence_is_labeled PASSED [ 90%]
+tests/unit/test_p2_statistics.py::test_e01_hand_scoring_and_tie_break PASSED [ 92%]
+tests/unit/test_p2_statistics.py::test_e02_e04_paired_coverage_native_and_bootstrap PASSED [ 95%]
+tests/unit/test_p2_statistics.py::test_d01_catalog_rejects_altered_receipt PASSED [ 97%]
+tests/unit/test_p2_statistics.py::test_t06_txt_scopes_crossyear_calendar_and_unresolved_records PASSED [100%]
+
+============================== 42 passed in 5.40s ==============================

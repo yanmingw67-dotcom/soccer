@@ -1,0 +1,29 @@
+Runtime code: 5f22c6bd74ec760314bfd857ba84945d3b4716da
++ bash scripts/p2-r1-backtest.sh p2-baseline-manifest.json "$FRA_CODE"
+ Container fra-p1-real-final-research-run-89f957eb10f2 Creating
+ Container fra-p1-real-final-research-run-89f957eb10f2 Created
+ Container fra-p1-real-final-predictor-run-0739cc461347 Creating
+ Container fra-p1-real-final-predictor-run-0739cc461347 Created
+ Container fra-p1-real-final-evaluator-run-d35c958bd74a Creating
+ Container fra-p1-real-final-evaluator-run-d35c958bd74a Created
+exit=0
++ bash scripts/p2-r1-backtest.sh p2-bundesliga-manifest.json "$FRA_CODE"
+ Container fra-p1-real-final-research-run-147d7a9fee01 Creating
+ Container fra-p1-real-final-research-run-147d7a9fee01 Created
+ Container fra-p1-real-final-predictor-run-7ce4695d5bbb Creating
+ Container fra-p1-real-final-predictor-run-7ce4695d5bbb Created
+ Container fra-p1-real-final-evaluator-run-7a2ac654e171 Creating
+ Container fra-p1-real-final-evaluator-run-7a2ac654e171 Created
+exit=0
++ PostgreSQL comparison of original and R1 ordered model observations
+{"snapshot_pairs": 225, "equal_ordered_model_observations": 225, "different_ordered_model_observations": 0}
++ shasum -a 256 -c reports/p2-r1-audit/SHA256SUMS (from audit directory)
+epl-strict-w1.jsonl: OK
+epl-strict-w2.jsonl: OK
+epl-strict-w3.jsonl: OK
+epl-d2-w1.jsonl: OK
+epl-d2-w2.jsonl: OK
+epl-d2-w3.jsonl: OK
+bundesliga-strict-de1.jsonl: OK
+bundesliga-strict-de2.jsonl: OK
+bundesliga-strict-de3.jsonl: OK

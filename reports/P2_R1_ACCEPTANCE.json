@@ -1,0 +1,69 @@
+{
+  "actions_at_report_commit": "NOT_RUN",
+  "baseline": "21d2c8d9f777c6cb8aafa78c1bb9ea6f59a51071",
+  "code_commit": "5f22c6bd74ec760314bfd857ba84945d3b4716da",
+  "comparison_counts": {
+    "distribution_hash_changed": 0,
+    "distribution_id_changed": 675,
+    "evaluation_id_changed": 675,
+    "evaluations_compared": 675,
+    "input_hash_changed": 225,
+    "label_revision_changed": 0,
+    "parameter_hash_changed": 0,
+    "predictions_compared": 675,
+    "target_admission_changes": 0,
+    "training_count_changes": 0
+  },
+  "d2_epl_scored": 73,
+  "database": {
+    "legacy_registry_fingerprints_equal": true,
+    "old_cluster_preserved": true,
+    "predictor_only_snapshot_metadata": true,
+    "raw_fingerprints_equal": true,
+    "revision": "0007_p2_r1_snapshot_acl",
+    "trusted_historical_api_isolated": true
+  },
+  "formal_winner": "BLOCKED",
+  "max_absolute_metric_deltas": {
+    "away_mae": 0,
+    "brier": 0,
+    "home_mae": 0,
+    "nll": 8.881784197001252e-16,
+    "top1": 0,
+    "top3": 0,
+    "top5": 0,
+    "total_mae": 0,
+    "wdl_accuracy": 0,
+    "wdl_log_loss": 0
+  },
+  "new_scoring_version": "p2-score-frozen-v1",
+  "ordered_training_comparison": {
+    "different_ordered_model_observations": 0,
+    "equal_ordered_model_observations": 225,
+    "snapshot_pairs": 225
+  },
+  "scope": {
+    "R01": "PASS",
+    "R02": "PASS",
+    "R03": "PASS",
+    "R04": "PASS",
+    "R05": "PASS",
+    "R06": "PASS"
+  },
+  "status": "SELF_VERIFIED_AWAITING_INDEPENDENT_RETEST",
+  "strict_unique_scored": 152,
+  "tests": {
+    "new": 13,
+    "original_regressions": 73,
+    "postgresql": {
+      "failed": 0,
+      "passed": 44,
+      "skipped": 0
+    },
+    "unit": {
+      "failed": 0,
+      "passed": 42,
+      "skipped": 0
+    }
+  }
+}
