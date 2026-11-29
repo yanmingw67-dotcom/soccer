@@ -1,0 +1,30 @@
+name: P0 CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.18"
+      - name: Install locked dependencies
+        run: |
+          uv python install 3.12.14
+          uv sync --locked --python 3.12.14
+      - name: Lint and typecheck
+        run: |
+          uv run --offline --locked ruff check .
+          uv run --offline --locked mypy
+      - name: Offline unit tests
+        run: uv run --offline --locked pytest tests/unit
+      - name: PostgreSQL integration and Compose lifecycle
+        run: bash scripts/verify-p0-compose.sh

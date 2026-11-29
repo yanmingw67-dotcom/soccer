@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+/data/
+/models/
+/secrets/
+*.pem
+*.key
+*.p12
+*.pfx

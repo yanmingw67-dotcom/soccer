@@ -1,0 +1,27 @@
+FROM ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc AS uv-tools
+
+FROM python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e AS base
+COPY --from=uv-tools /uv /usr/local/bin/uv
+WORKDIR /app
+ENV PATH="/app/.venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 UV_PYTHON_DOWNLOADS=never
+RUN groupadd --gid 10001 fra && useradd --uid 10001 --gid fra --no-create-home fra
+COPY pyproject.toml uv.lock .python-version ./
+USER fra
+
+FROM base AS verification
+USER root
+RUN uv sync --locked
+COPY alembic.ini ./
+COPY backend ./backend
+COPY tests ./tests
+USER fra
+CMD ["pytest", "-p", "no:cacheprovider", "tests/integration"]
+
+FROM base AS runtime
+USER root
+RUN uv sync --locked --no-dev
+COPY alembic.ini ./
+COPY backend ./backend
+USER fra
+EXPOSE 8000
+CMD ["python", "-m", "backend.app"]

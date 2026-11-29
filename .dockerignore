@@ -1,0 +1,11 @@
+**
+!pyproject.toml
+!uv.lock
+!.python-version
+!alembic.ini
+!backend/
+!backend/**
+!tests/
+!tests/**
+**/__pycache__/
+**/*.pyc

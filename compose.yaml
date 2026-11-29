@@ -1,0 +1,91 @@
+x-app-env: &app-env
+  FRA_DB_HOST: postgres
+  FRA_DB_PORT: "5432"
+  FRA_DB_NAME: fra
+  FRA_DB_USER: fra_api
+  FRA_DB_PASSWORD: ${FRA_DB_PASSWORD:?set FRA_DB_PASSWORD}
+  FRA_LOG_LEVEL: ${FRA_LOG_LEVEL:-INFO}
+  TZ: UTC
+
+x-migration-env: &migration-env
+  <<: *app-env
+  FRA_DB_USER: fra_migrator
+  FRA_DB_PASSWORD: ${FRA_MIGRATION_PASSWORD:?set FRA_MIGRATION_PASSWORD}
+
+x-app-security: &app-security
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  read_only: true
+  tmpfs: [/tmp]
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: "3"}
+
+services:
+  postgres:
+    image: postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+    environment:
+      POSTGRES_DB: fra
+      POSTGRES_USER: fra_bootstrap
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      FRA_MIGRATION_PASSWORD: ${FRA_MIGRATION_PASSWORD:?set FRA_MIGRATION_PASSWORD}
+      FRA_DB_PASSWORD: ${FRA_DB_PASSWORD:?set FRA_DB_PASSWORD}
+      TZ: UTC
+    command: ["postgres", "-c", "timezone=UTC", "-c", "log_timezone=UTC"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-postgres.sh:/docker-entrypoint-initdb.d/10-fra.sh:ro
+    restart: unless-stopped
+    mem_limit: 1536m
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+
+  migrate:
+    <<: *app-security
+    image: fra-p0-api:local
+    build: {context: ., target: runtime}
+    environment: *migration-env
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    mem_limit: 256m
+
+  api:
+    <<: *app-security
+    image: fra-p0-api:local
+    build: {context: ., target: runtime}
+    environment: *app-env
+    depends_on:
+      postgres: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+    ports:
+      - "127.0.0.1:${FRA_API_PORT-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready', timeout=7).close()"]
+      interval: 2s
+      timeout: 8s
+      retries: 15
+    restart: unless-stopped
+    mem_limit: 512m
+
+  verify:
+    <<: *app-security
+    profiles: [test]
+    image: fra-p0-verify:local
+    build: {context: ., target: verification}
+    environment:
+      <<: *app-env
+      FRA_MIGRATION_PASSWORD: ${FRA_MIGRATION_PASSWORD:?set FRA_MIGRATION_PASSWORD}
+      FRA_REQUIRE_POSTGRES: "1"
+    depends_on:
+      postgres: {condition: service_healthy}
+    mem_limit: 512m
+
+volumes:
+  postgres_data:

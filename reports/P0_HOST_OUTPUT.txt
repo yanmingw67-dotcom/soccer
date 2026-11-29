@@ -1,0 +1,272 @@
++ env TZ=Asia/Shanghai date +%Y-%m-%d %H:%M:%S %Z
+2026-11-29 17:12:56 CST
+exit=0
+
++ uname -sm
+Darwin arm64
+exit=0
+
++ sw_vers
+ProductName:		macOS
+ProductVersion:		26.3.1
+ProductVersionExtra:	(a)
+BuildVersion:		25D771280a
+exit=0
+
++ git --version
+git version 2.50.1 (Apple Git-155)
+exit=0
+
++ git status --short --branch
+## No commits yet on main
+A  .dockerignore
+A  .env.example
+A  .github/workflows/ci.yml
+A  .gitignore
+A  .python-version
+A  AGENTS.md
+A  Dockerfile
+A  README.md
+A  alembic.ini
+A  backend/__init__.py
+A  backend/app/__init__.py
+A  backend/app/__main__.py
+A  backend/app/agents/__init__.py
+A  backend/app/api/__init__.py
+A  backend/app/api/health.py
+A  backend/app/config/__init__.py
+A  backend/app/config/logging.py
+A  backend/app/config/settings.py
+A  backend/app/db/__init__.py
+A  backend/app/db/connection.py
+A  backend/app/evaluation/__init__.py
+A  backend/app/experiments/__init__.py
+A  backend/app/features/__init__.py
+A  backend/app/ingest/__init__.py
+A  backend/app/jobs/__init__.py
+A  backend/app/main.py
+A  backend/app/modeling/__init__.py
+A  backend/app/prediction/__init__.py
+A  backend/app/registry/__init__.py
+A  backend/app/review/__init__.py
+A  backend/migrations/env.py
+A  backend/migrations/script.py.mako
+A  backend/migrations/versions/0001_p0_baseline.py
+A  compose.yaml
+A  docs/acceptance.md
+A  docs/architecture.md
+A  docs/data-contract.md
+A  docs/decisions/ADR-001.md
+A  docs/development-plan.md
+A  pyproject.toml
+A  scripts/init-postgres.sh
+A  scripts/verify-p0-compose.sh
+A  tests/fixtures/.gitkeep
+A  tests/integration/conftest.py
+A  tests/integration/test_postgres.py
+A  tests/unit/test_config.py
+A  tests/unit/test_health.py
+A  tests/unit/test_logging.py
+A  uv.lock
+exit=0
+
++ git write-tree
+00fb6076400d52ee42f86fbda14fc498a8626d53
+exit=0
+
++ git diff --cached --stat
+ .dockerignore                                   |  11 +
+ .env.example                                    |   6 +
+ .github/workflows/ci.yml                        |  30 ++
+ .gitignore                                      |  17 +
+ .python-version                                 |   1 +
+ AGENTS.md                                       |  10 +
+ Dockerfile                                      |  27 ++
+ README.md                                       |  59 +++
+ alembic.ini                                     |   4 +
+ backend/__init__.py                             |   0
+ backend/app/__init__.py                         |   0
+ backend/app/__main__.py                         |  18 +
+ backend/app/agents/__init__.py                  |   0
+ backend/app/api/__init__.py                     |   0
+ backend/app/api/health.py                       |  34 ++
+ backend/app/config/__init__.py                  |   0
+ backend/app/config/logging.py                   |  24 +
+ backend/app/config/settings.py                  |  31 ++
+ backend/app/db/__init__.py                      |   0
+ backend/app/db/connection.py                    |  23 +
+ backend/app/evaluation/__init__.py              |   0
+ backend/app/experiments/__init__.py             |   0
+ backend/app/features/__init__.py                |   0
+ backend/app/ingest/__init__.py                  |   0
+ backend/app/jobs/__init__.py                    |   0
+ backend/app/main.py                             |  24 +
+ backend/app/modeling/__init__.py                |   0
+ backend/app/prediction/__init__.py              |   0
+ backend/app/registry/__init__.py                |   0
+ backend/app/review/__init__.py                  |   0
+ backend/migrations/env.py                       |  30 ++
+ backend/migrations/script.py.mako               |  18 +
+ backend/migrations/versions/0001_p0_baseline.py |  14 +
+ compose.yaml                                    |  91 ++++
+ docs/acceptance.md                              |  15 +
+ docs/architecture.md                            |  17 +
+ docs/data-contract.md                           |  25 +
+ docs/decisions/ADR-001.md                       |  11 +
+ docs/development-plan.md                        | 254 ++++++++++
+ pyproject.toml                                  |  38 ++
+ scripts/init-postgres.sh                        |  18 +
+ scripts/verify-p0-compose.sh                    | 121 +++++
+ tests/fixtures/.gitkeep                         |   0
+ tests/integration/conftest.py                   |  24 +
+ tests/integration/test_postgres.py              | 113 +++++
+ tests/unit/test_config.py                       |  57 +++
+ tests/unit/test_health.py                       |  15 +
+ tests/unit/test_logging.py                      |  37 ++
+ uv.lock                                         | 606 ++++++++++++++++++++++++
+ 49 files changed, 1823 insertions(+)
+exit=0
+
++ cmp /Users/wangyanming/Downloads/football_agent_development_plan_v1.md docs/development-plan.md
+exit=0
+
++ shasum -a 256 docs/development-plan.md
+0f641bd59994a3c8aa15b489db52f6b6819db69775be2e08feab8aa352e7b31a  docs/development-plan.md
+exit=0
+
++ test -f README.md -a -f AGENTS.md -a -f docs/architecture.md -a -f docs/data-contract.md -a -f docs/acceptance.md -a -f docs/decisions/ADR-001.md
+exit=0
+
++ git diff --cached --check
+exit=0
+
++ git check-ignore .env .env.local data/raw.csv models/model.bin secrets/runtime.txt client.pem
+.env
+.env.local
+data/raw.csv
+models/model.bin
+secrets/runtime.txt
+client.pem
+exit=0
+
++ git ls-files .env.example .env .env.local data models secrets
+.env.example
+exit=0
+
++ git -C ../soccer status --short --branch
+## main...origin/main
+exit=0
+
++ uv --version
+uv 0.12.18 (01cb90c1a 2026-09-22 aarch64-apple-darwin)
+exit=0
+
++ uv lock --check
+Resolved 40 packages in 33ms
+exit=0
+
++ uv sync --locked --python 3.12.14
+Resolved 40 packages in 8ms
+Checked 36 packages in 19ms
+exit=0
+
++ uv run --offline --locked python --version
+Python 3.12.14
+exit=0
+
++ uv pip list
+Package           Version
+----------------- -------
+alembic           1.20.1
+annotated-doc     0.0.7
+annotated-types   0.8.0
+anyio             4.16.0
+ast-serialize     0.13.1
+click             8.5.1
+fastapi           0.165.0
+h11               0.16.0
+httpcore2         2.16.2
+httpx2            2.16.2
+idna              3.20
+iniconfig         2.3.1
+librt             0.17.0
+mako              1.4.3
+markupsafe        3.0.4
+mypy              2.4.1
+mypy-extensions   1.2.0
+opentelemetry-api 1.45.2
+packaging         26.4
+pathspec          1.1.1
+pluggy            1.7.0
+psycopg           3.3.9
+psycopg-binary    3.3.9
+pydantic          2.14.4
+pydantic-core     2.50.5
+pydantic-settings 2.16.3
+pygments          2.21.0
+pytest            9.2.0
+python-dotenv     1.2.4
+ruff              0.17.6
+sqlalchemy        2.1.9
+starlette         1.10.0
+truststore        0.10.5
+typing-extensions 4.16.0
+typing-inspection 0.4.5
+uvicorn           0.55.0
+exit=0
+
++ uv run --offline --locked ruff check .
+All checks passed!
+exit=0
+
++ uv run --offline --locked ruff format --check backend tests
+28 files already formatted
+exit=0
+
++ uv run --offline --locked mypy
+Success: no issues found in 28 source files
+exit=0
+
++ uv run --offline --locked pytest -v tests/unit
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/wangyanming/Desktop/coding/soccer/football-research-agent/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/wangyanming/Desktop/coding/soccer/football-research-agent
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/unit/test_config.py::test_missing_database_configuration_prevents_startup PASSED [ 14%]
+tests/unit/test_config.py::test_password_validation_and_safe_display[] PASSED [ 28%]
+tests/unit/test_config.py::test_password_validation_and_safe_display[test-only:@/% passed as a value] PASSED [ 42%]
+tests/unit/test_config.py::test_utc_and_shanghai_schedule_display PASSED [ 57%]
+tests/unit/test_health.py::test_liveness_does_not_require_opening_a_database_connection PASSED [ 71%]
+tests/unit/test_logging.py::test_structured_logs_exclude_untrusted_messages_and_exceptions PASSED [ 85%]
+tests/unit/test_logging.py::test_known_event_does_not_include_extra_fields PASSED [100%]
+
+============================== 7 passed in 0.70s ===============================
+exit=0
+
++ uv run --offline --locked pytest -rs tests/integration
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/wangyanming/Desktop/coding/soccer/football-research-agent
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 4 items
+
+tests/integration/test_postgres.py ssss                                  [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/integration/test_postgres.py:25: BLOCKED: run the documented isolated real PostgreSQL suite
+SKIPPED [1] tests/integration/test_postgres.py:47: BLOCKED: run the documented isolated real PostgreSQL suite
+SKIPPED [1] tests/integration/test_postgres.py:77: BLOCKED: run the documented isolated real PostgreSQL suite
+SKIPPED [1] tests/integration/test_postgres.py:103: BLOCKED: run the documented isolated real PostgreSQL suite
+============================== 4 skipped in 3.19s ==============================
+exit=0
+
++ sh -n scripts/init-postgres.sh
+exit=0
+
++ bash -n scripts/verify-p0-compose.sh
+exit=0
