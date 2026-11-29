@@ -1,0 +1,1039 @@
+[
+  {
+    "repo": "england",
+    "source_pin": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+    "competition": "league-one",
+    "season": "2021-22",
+    "country": "England",
+    "expected": 552,
+    "timezone": "Europe/London",
+    "status": "REVIEWED",
+    "source_path": "2021-22/3-league1.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "7870eddb95dc8f1e1ced3b73089f057d00e683c590ad7a84d4baec41cb07ecd4",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 552,
+    "sample": [
+      "2021-08-07",
+      "Sunderland AFC",
+      "Wigan Athletic",
+      2,
+      1
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "e8edd3528eabbb44bee7fd5c3d1355649933c3ddf789b1acb445cf4c50a1a331"
+  },
+  {
+    "repo": "england",
+    "source_pin": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+    "competition": "league-one",
+    "season": "2022-23",
+    "country": "England",
+    "expected": 552,
+    "timezone": "Europe/London",
+    "status": "REVIEWED",
+    "source_path": "2022-23/3-league1.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "8a30a60071f8ad5c7e7b49b6d6d2ee2242b16ef44ca225c28f146b3634152428",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 552,
+    "sample": [
+      "2022-07-30",
+      "Accrington Stanley",
+      "Charlton Athletic",
+      2,
+      2
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "bede628af0bb5f418b81069c037220c429d22697b675b797b46210dabccd5719"
+  },
+  {
+    "repo": "england",
+    "source_pin": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+    "competition": "league-one",
+    "season": "2023-24",
+    "country": "England",
+    "expected": 552,
+    "timezone": "Europe/London",
+    "status": "REVIEWED",
+    "source_path": "2023-24/3-league1.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "b743ddad2ade465d1459d784026d2ecdc28b5d1100d3359c46a7f01b14ca93e6",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 552,
+    "sample": [
+      "2023-08-05",
+      "Blackpool FC",
+      "Burton Albion",
+      2,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "1b232d8b5f36b829cb2c2095ad02e999cb5e6ae6a5302bb67b9fcb3c239b5f4a"
+  },
+  {
+    "repo": "england",
+    "source_pin": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+    "competition": "league-two",
+    "season": "2021-22",
+    "country": "England",
+    "expected": 552,
+    "timezone": "Europe/London",
+    "status": "REVIEWED",
+    "source_path": "2021-22/4-league2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "1ee55cda995e33d0900b8aa7b56be60a126bc03202c6a9a2c82fdce5b1a32b09",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 552,
+    "sample": [
+      "2021-08-07",
+      "Carlisle United",
+      "Colchester United",
+      0,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "25e5d6c1347a472545cb9282928abdf330004314b2b58e20c75e6a47d099f98a"
+  },
+  {
+    "repo": "england",
+    "source_pin": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+    "competition": "league-two",
+    "season": "2022-23",
+    "country": "England",
+    "expected": 552,
+    "timezone": "Europe/London",
+    "status": "REVIEWED",
+    "source_path": "2022-23/4-league2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "f44dca0baa9adf6f4b64c5df0f7753568f1dfaf285063e41c71550d441e5862b",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 552,
+    "sample": [
+      "2022-07-30",
+      "Bradford City",
+      "Doncaster Rovers",
+      0,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "cc9b469414ed4084cc4763a8fb69ee5ded6cf582cfb532e9973b408cfec88818"
+  },
+  {
+    "repo": "england",
+    "source_pin": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+    "competition": "league-two",
+    "season": "2023-24",
+    "country": "England",
+    "expected": 552,
+    "timezone": "Europe/London",
+    "status": "REVIEWED",
+    "source_path": "2023-24/4-league2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "8db60f9939a72bc1fea6ce22931030621bbbb59dcecfec63437d963b032ef0a8",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 552,
+    "sample": [
+      "2023-08-05",
+      "Accrington Stanley",
+      "Newport County",
+      3,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "58a291241d90b4ef3d9f0a451d6b1c1b54531942dc2efb1419d82327df0e0a56"
+  },
+  {
+    "repo": "england",
+    "source_pin": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+    "competition": "league-two",
+    "season": "2025-26",
+    "country": "England",
+    "expected": 552,
+    "timezone": "Europe/London",
+    "status": "REVIEWED",
+    "source_path": "2025-26/4-league2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "66c7bb9c71c925ad9023975541214fd9e8b50e25a784948499b29b39c6d1925d",
+    "excluded": {
+      "missing_score_or_unsupported_line": 288
+    },
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 276,
+    "sample": [
+      "2025-08-02",
+      "Accrington Stanley",
+      "Gillingham FC",
+      1,
+      1
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "c0ec5af340426fc0471157b6ff8ae47ccfffc2208ff1425dd95f1f0a3e1bf24e"
+  },
+  {
+    "repo": "england",
+    "source_pin": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+    "competition": "national-league",
+    "season": "2021-22",
+    "country": "England",
+    "expected": 506,
+    "timezone": "Europe/London",
+    "status": "REVIEWED",
+    "source_path": "2021-22/5-nationalleague.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "7d217fd51fa9ee34a0b2b49792e89ceb778438d929261bf666b0d378db3189b3",
+    "excluded": {
+      "non_regular_stage_headers": 2
+    },
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 484,
+    "sample": [
+      "2021-08-21",
+      "Aldershot Town",
+      "Chesterfield FC",
+      0,
+      2
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "b02dea0a212708efaf7c98cfb28eea63a1d5a1c178c9b6dbf946e3b75492dc9f"
+  },
+  {
+    "repo": "england",
+    "source_pin": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+    "competition": "national-league",
+    "season": "2022-23",
+    "country": "England",
+    "expected": 552,
+    "timezone": "Europe/London",
+    "status": "REVIEWED",
+    "source_path": "2022-23/5-nationalleague.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "e964a43736119b535f3665ec208640e7c7a4919a139407444930ecb0a3d16766",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 552,
+    "sample": [
+      "2022-08-06",
+      "Aldershot Town",
+      "Solihull Moors",
+      1,
+      4
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "5223a693cad126fea2b7e1aed7bf58ee9e4509a10f90e75841621b46bd1f6640"
+  },
+  {
+    "repo": "england",
+    "source_pin": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+    "competition": "national-league",
+    "season": "2023-24",
+    "country": "England",
+    "expected": 552,
+    "timezone": "Europe/London",
+    "status": "REVIEWED",
+    "source_path": "2023-24/5-nationalleague.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "054fa2e70e61a8ddb8b992ca0fb157a1b94dc056ebd7a0162d0e47cbbe5b4949",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 552,
+    "sample": [
+      "2023-08-05",
+      "Aldershot Town",
+      "Oxford City",
+      5,
+      2
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "bb8acca5c0b8c68bf54230c4c2b90adac6ba24b194ffdfc381c3af10f365711b"
+  },
+  {
+    "repo": "england",
+    "source_pin": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+    "competition": "national-league",
+    "season": "2024-25",
+    "country": "England",
+    "expected": 552,
+    "timezone": "Europe/London",
+    "status": "REVIEWED",
+    "source_path": "2024-25/5-nationalleague.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "564133538790221b77404c348ce82b557425b194dd3f6c33ed6b7fa070c80dd9",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 552,
+    "sample": [
+      "2024-08-10",
+      "AFC Fylde",
+      "Solihull Moors",
+      3,
+      2
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "34c7ed5874640b70ac7bb6b19a39494393f2288841adc07905e4db5417e9b8c0"
+  },
+  {
+    "repo": "england",
+    "source_pin": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+    "competition": "national-league",
+    "season": "2025-26",
+    "country": "England",
+    "expected": 552,
+    "timezone": "Europe/London",
+    "status": "REVIEWED",
+    "source_path": "2025-26/5-nationalleague.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "d7b8a222f1350fb18ef7f31bceca19912bbd5cddb4b99162c5010af29a9d1855",
+    "excluded": {
+      "missing_score_or_unsupported_line": 267,
+      "uncertain_settlement_or_note_lines": 1
+    },
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 296,
+    "sample": [
+      "2025-08-09",
+      "Altrincham FC",
+      "Aldershot Town",
+      3,
+      2
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "8993e801a76cadfd2f09a4f08f1c779b986cba75d945b200b9957e956598392c"
+  },
+  {
+    "repo": "espana",
+    "source_pin": "80035a93dd4920985af52aa097a54a6fb888563b",
+    "competition": "segunda",
+    "season": "2021-22",
+    "country": "Spain",
+    "expected": 462,
+    "timezone": "Europe/Madrid",
+    "status": "REVIEWED",
+    "source_path": "2021-22/2-liga2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "b1ee260c7a8f236d291db047f3384d49dd8f04cabe10cccae2fc076d1d5ccaf9",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 462,
+    "sample": [
+      "2021-08-13",
+      "Real Zaragoza",
+      "UD Ibiza",
+      0,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "52b993281480dbfeb2ec44a60d807af43897fb1a21b8cac3c5cbd996c655161b"
+  },
+  {
+    "repo": "espana",
+    "source_pin": "80035a93dd4920985af52aa097a54a6fb888563b",
+    "competition": "segunda",
+    "season": "2022-23",
+    "country": "Spain",
+    "expected": 462,
+    "timezone": "Europe/Madrid",
+    "status": "REVIEWED",
+    "source_path": "2022-23/2-liga2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "25136753dc58093975d91648ad5cca7682cd61d801a6eebffa2cfa7c33a08146",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 462,
+    "sample": [
+      "2022-08-12",
+      "Levante UD",
+      "SD Huesca",
+      0,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "4dd69991b2daf104d7efef3c1dd871cc70370f76f05efb61195c1c78caca91f1"
+  },
+  {
+    "repo": "espana",
+    "source_pin": "80035a93dd4920985af52aa097a54a6fb888563b",
+    "competition": "segunda",
+    "season": "2023-24",
+    "country": "Spain",
+    "expected": 462,
+    "timezone": "Europe/Madrid",
+    "status": "REVIEWED",
+    "source_path": "2023-24/2-liga2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "f2c0ef682c75bef1e4f66667ee049cbed6cc6d78e68371f7feea44dc711bd626",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 462,
+    "sample": [
+      "2023-08-11",
+      "Real Valladolid",
+      "Sporting Gijón",
+      2,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "0b34c8b5e40baa104dcb00f1ca3d7e19fdf26b6d37a05b63113c0ef3f0351f68"
+  },
+  {
+    "repo": "italy",
+    "source_pin": "48954d163c312aa705efacb64f771267031fe6eb",
+    "competition": "serie-b",
+    "season": "2021-22",
+    "country": "Italy",
+    "expected": 380,
+    "timezone": "Europe/Rome",
+    "status": "REVIEWED",
+    "source_path": "2021-22/2-serieb.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "e82c50c484dbc45f67d1d436240e26703785cf993984eb2892e0ddb38afe86d7",
+    "excluded": {
+      "non_regular_stage_headers": 4
+    },
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 380,
+    "sample": [
+      "2021-08-20",
+      "Frosinone Calcio",
+      "Parma Calcio 1913",
+      2,
+      2
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "30b1683b3b052b4f374211b33d12a27f994ecabd317084433cde237f03202ba8"
+  },
+  {
+    "repo": "italy",
+    "source_pin": "48954d163c312aa705efacb64f771267031fe6eb",
+    "competition": "serie-b",
+    "season": "2022-23",
+    "country": "Italy",
+    "expected": 380,
+    "timezone": "Europe/Rome",
+    "status": "REVIEWED",
+    "source_path": "2022-23/2-serieb.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "26997f9e9be1491219f209cde82ee70821c03c47ea5b8c799a0256302d9bda37",
+    "excluded": {
+      "non_regular_stage_headers": 4
+    },
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 380,
+    "sample": [
+      "2022-08-12",
+      "Parma Calcio 1913",
+      "SSC Bari",
+      2,
+      2
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "b56547935717bf7659693d5b55a344c9bfbc5b3d02b86f3f79670fc5df89743b"
+  },
+  {
+    "repo": "italy",
+    "source_pin": "48954d163c312aa705efacb64f771267031fe6eb",
+    "competition": "serie-b",
+    "season": "2023-24",
+    "country": "Italy",
+    "expected": 380,
+    "timezone": "Europe/Rome",
+    "status": "REVIEWED",
+    "source_path": "2023-24/2-serieb.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "3be0dd5060db797931912dc0b37b3ddf583407e12f2eb79ed69f09b269a18e15",
+    "excluded": {
+      "non_regular_stage_headers": 4
+    },
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 380,
+    "sample": [
+      "2023-08-18",
+      "SSC Bari",
+      "Palermo FC",
+      0,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "c747f17048aa454a86e7fe6c07aa61ca59dac74b04cd2f804ec0e38b7e818b3d"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "ligue-2",
+    "season": "2021-22",
+    "country": "France",
+    "expected": 380,
+    "timezone": "Europe/Paris",
+    "status": "REVIEWED",
+    "source_path": "france/2021-22_fr2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "72b120c6c31e8a79c0badf08f932d9678245c0e65a921d0aedde060ccce6840e",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 380,
+    "sample": [
+      "2021-07-24",
+      "SC Bastia",
+      "Nîmes Olympique",
+      1,
+      1
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "d07da0673bc7ce4d06e1dfd189529aeb5e6e8c884f8aae1eedb4921b7e810d63"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "ligue-2",
+    "season": "2022-23",
+    "country": "France",
+    "expected": 380,
+    "timezone": "Europe/Paris",
+    "status": "REVIEWED",
+    "source_path": "france/2022-23_fr2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "a90ad2367524ae546e0f6077722aab761c21c18e4d734faa02d857916030fd13",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 380,
+    "sample": [
+      "2022-07-30",
+      "Dijon FCO",
+      "AS Saint-Étienne",
+      2,
+      1
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "2da5a6ea399cb826b832b428ed25b052caae469e45cce77b21332e426907ac04"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "ligue-2",
+    "season": "2023-24",
+    "country": "France",
+    "expected": 380,
+    "timezone": "Europe/Paris",
+    "status": "REVIEWED",
+    "source_path": "france/2023-24_fr2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "3d46c0893fc4218bb14742a17aeb1c734a5609db3ee01ead58555777b975446c",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 380,
+    "sample": [
+      "2023-08-05",
+      "AS Saint-Étienne",
+      "Grenoble Foot 38",
+      0,
+      1
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "07bab8cf80ba340cdd15ec0d45b8d5f4b2c70df6297b16b58f09063dd1aadfb8"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "eerste-divisie",
+    "season": "2021-22",
+    "country": "Netherlands",
+    "expected": 380,
+    "timezone": "Europe/Amsterdam",
+    "status": "REVIEWED",
+    "source_path": "netherlands/2021-22_nl2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "625db7f14bb30d215f00e6c3740853a772117af5ff2e042db3b7978e31e55e78",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 380,
+    "sample": [
+      "2021-08-06",
+      "FC Den Bosch",
+      "Helmond Sport",
+      2,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "a3d5de5d825ac1414b5a2bc1cc5f2bf3be40c073da1fc2a21e5c5470b445dda3"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "eerste-divisie",
+    "season": "2022-23",
+    "country": "Netherlands",
+    "expected": 380,
+    "timezone": "Europe/Amsterdam",
+    "status": "REVIEWED",
+    "source_path": "netherlands/2022-23_nl2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "c6618447c07a2dad694428e05f96bdfd4584cacaea36793f5ea32fa1da760acc",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 380,
+    "sample": [
+      "2022-08-05",
+      "FC Den Bosch",
+      "FC Eindhoven",
+      1,
+      3
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "ed1f3c2daa94e87e5003d1fe4f85e4efb5514ccfc5292cf4ee97ee90bea00d86"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "eerste-divisie",
+    "season": "2023-24",
+    "country": "Netherlands",
+    "expected": 380,
+    "timezone": "Europe/Amsterdam",
+    "status": "REVIEWED",
+    "source_path": "netherlands/2023-24_nl2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "f1f490eb784be5e0328f94e8f5cf33ba9b6e3246297d8c60d8fba525beea89be",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 380,
+    "sample": [
+      "2023-08-11",
+      "FC Den Bosch",
+      "TOP Oss",
+      1,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "e7ee41159565c6f9ed601653d353fee1ff827fb9019adb1b7dd39922fb56aa24"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "eerste-divisie",
+    "season": "2024-25",
+    "country": "Netherlands",
+    "expected": 380,
+    "timezone": "Europe/Amsterdam",
+    "status": "REVIEWED",
+    "source_path": "netherlands/2024-25_nl2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "1b35ac4eec92fc1a42860d17650fee78bc493a63d16cdb3451f6008fdfe60a12",
+    "excluded": {
+      "missing_score_or_unsupported_line": 10
+    },
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 370,
+    "sample": [
+      "2024-08-09",
+      "FC Eindhoven",
+      "FC Den Bosch",
+      2,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "b6060dbcab3c832623c6261dac8261a636642ddca2963bc2613a016a83688876"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "liga-portugal-2",
+    "season": "2021-22",
+    "country": "Portugal",
+    "expected": 306,
+    "timezone": "Europe/Lisbon",
+    "status": "REVIEWED",
+    "source_path": "portugal/2021-22_pt2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "79e1fdad777a681365a61c5be2a58f6a7780fa51f33c6a48f99d36b5e0135c09",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 306,
+    "sample": [
+      "2021-08-07",
+      "Académico de Viseu",
+      "Casa Pia AC",
+      2,
+      1
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "23d3ab6322c211ed6eb586990bc79b43569681fb22e3ad1979ea865b8b280bd1"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "liga-portugal-2",
+    "season": "2022-23",
+    "country": "Portugal",
+    "expected": 306,
+    "timezone": "Europe/Lisbon",
+    "status": "REVIEWED",
+    "source_path": "portugal/2022-23_pt2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "22fd6be942a4a68a12724872fe3efa9960468fe3d088b81e5da7b70209b58d3c",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 306,
+    "sample": [
+      "2022-08-06",
+      "SC Farense",
+      "União Torreense",
+      2,
+      1
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "fe13c565442fb23b3adfabc45205220e4a464eb86f702d5cc63aa1ca2eb60765"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "liga-portugal-2",
+    "season": "2023-24",
+    "country": "Portugal",
+    "expected": 306,
+    "timezone": "Europe/Lisbon",
+    "status": "REVIEWED",
+    "source_path": "portugal/2023-24_pt2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "02c454cb6ec434a3b1f0532031f00d7dcc569ca12ac26b4a229d57d3802bebd2",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 306,
+    "sample": [
+      "2023-08-12",
+      "Paços de Ferreira",
+      "União Leiria",
+      0,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "ed7e104436607c6f65f467d7aacadafce5b9c69df48b5ccbbd46228735c9188a"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "liga-portugal-2",
+    "season": "2024-25",
+    "country": "Portugal",
+    "expected": 306,
+    "timezone": "Europe/Lisbon",
+    "status": "REVIEWED",
+    "source_path": "portugal/2024-25_pt2.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "13329a169a50e101a5c18a20a86ba2b202d502db934655eb6cc833c05c44658a",
+    "excluded": {
+      "missing_score_or_unsupported_line": 72
+    },
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 234,
+    "sample": [
+      "2024-08-10",
+      "CS Marítimo",
+      "CD Tondela",
+      2,
+      2
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "cb874e8b25e41261ce2fe008301edfaecfcad02d0fe990dc11dd2c4ef333104d"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "eliteserien",
+    "season": "2023",
+    "country": "Norway",
+    "expected": 240,
+    "timezone": "Europe/Oslo",
+    "status": "REVIEWED",
+    "source_path": "norway/2023_no1.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "afd86c4926a8e571de76a8b007d3954e791f3660c434ae557ffcb2e77f6371d9",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 240,
+    "sample": [
+      "2023-04-10",
+      "Rosenborg BK",
+      "Viking FK",
+      1,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "81e5f74951cc34cc924c7ac3f026728b091bf79c0a0abf17eff66431e0b28915"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "eliteserien",
+    "season": "2024",
+    "country": "Norway",
+    "expected": 240,
+    "timezone": "Europe/Oslo",
+    "status": "REVIEWED",
+    "source_path": "norway/2024_no1.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "1f60599274d79423eaf787ef11def52f0a8b2112023183dc9ad1e831eeb3a257",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 240,
+    "sample": [
+      "2024-03-31",
+      "Odds BK",
+      "FK Haugesund",
+      1,
+      2
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "9dca66271d43080e146f6fe11d07f21c1cdf5d80253f10839f8f4d6a56533361"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "eliteserien",
+    "season": "2025",
+    "country": "Norway",
+    "expected": 240,
+    "timezone": "Europe/Oslo",
+    "status": "REVIEWED",
+    "source_path": "norway/2025_no1.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "1116199b95f02f7582f5790adc3b2901743b560f394c06c432030d0da880b6ca",
+    "excluded": {
+      "missing_score_or_unsupported_line": 196
+    },
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 44,
+    "sample": [
+      "2025-03-29",
+      "Strømsgodset IF",
+      "Rosenborg BK",
+      1,
+      2
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "098aac7773eede002bbf08e187199e1f600a431e0c3e54602c7abb0f37426f07"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "allsvenskan",
+    "season": "2023",
+    "country": "Sweden",
+    "expected": 240,
+    "timezone": "Europe/Stockholm",
+    "status": "REVIEWED",
+    "source_path": "sweden/2023_se1.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "c4fc95b62e8b5819314a91994b860218902bf18e715a82c28ecf68230b7984ad",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 240,
+    "sample": [
+      "2023-04-01",
+      "Malmö FF",
+      "Kalmar FF",
+      1,
+      0
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "e1917c3921728df6f1578fbd9f3c03e4454b341bec4af0fa12212eef83775278"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "allsvenskan",
+    "season": "2024",
+    "country": "Sweden",
+    "expected": 240,
+    "timezone": "Europe/Stockholm",
+    "status": "REVIEWED",
+    "source_path": "sweden/2024_se1.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "9e397aec13635d82e727b46afb344bbe1da3c306999211f52d5ff74e9e75b13a",
+    "excluded": {},
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 240,
+    "sample": [
+      "2024-03-30",
+      "IFK Norrköping",
+      "Malmö FF",
+      1,
+      5
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "7ae1c8028208c22d92c3e90600152731b24f91c9b024a8dc04b8feed756ea10a"
+  },
+  {
+    "repo": "europe",
+    "source_pin": "63df627f3c87ce71708f016522ea236cf74332c3",
+    "competition": "allsvenskan",
+    "season": "2025",
+    "country": "Sweden",
+    "expected": 240,
+    "timezone": "Europe/Stockholm",
+    "status": "REVIEWED",
+    "source_path": "sweden/2025_se1.txt",
+    "expected_basis": "field size * (field size - 1)",
+    "upstream_sha256": "429273a6214a9f825735eaa590ebd623edbc2a2cc94fd1e6687f39d8ad40a9b6",
+    "excluded": {
+      "uncertain_settlement_or_note_lines": 2,
+      "missing_score_or_unsupported_line": 185
+    },
+    "duplicate_ordered_pairs": 0,
+    "identity_conflicts": 0,
+    "scores": 53,
+    "sample": [
+      "2025-03-29",
+      "Djurgårdens IF",
+      "Malmö FF",
+      0,
+      1
+    ],
+    "proofs": {
+      "strict_result": 0,
+      "schedule": 0
+    },
+    "csv_sha256": "c8128e34f6076aee729d3af5d11056ddf500e53adcae569c56d1b7262f2a2177"
+  }
+]

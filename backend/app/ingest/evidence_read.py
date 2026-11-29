@@ -50,14 +50,16 @@ SCHEDULE_KEYS = ("local_date", "source_timezone", "kickoff_utc", "status", "venu
 
 
 def coverage(engine: Engine, namespace: Namespace, competition: str) -> dict[str, Any]:
-    params = {"ns": namespace, "league": competition}
+    params: dict[str, Any] = {"ns": namespace, "league": competition}
     with engine.connect().execution_options(isolation_level="REPEATABLE READ") as conn:
         matches = rows(conn, MATCHES, **params)
+        params["match_ids"] = [match["match_id"] for match in matches]
         schedules = rows(
             conn,
             f"""
             SELECT v.* FROM ({SCHEDULE_VERSIONS}) v {PROVENANCE}
             WHERE v.namespace=:ns AND v.available_at IS NOT NULL
+              AND v.match_id=ANY(CAST(:match_ids AS uuid[]))
             ORDER BY v.available_at DESC,v.observed_at,v.id
         """,
             **params,
@@ -69,6 +71,7 @@ def coverage(engine: Engine, namespace: Namespace, competition: str) -> dict[str
             FROM ({RESULT_VERSIONS}) v {PROVENANCE}
             LEFT JOIN fra.historical_evidence e ON e.namespace=v.namespace AND e.id=v.id
             WHERE v.namespace=:ns AND v.available_at IS NOT NULL AND v.status='FINISHED'
+              AND v.match_id=ANY(CAST(:match_ids AS uuid[]))
               AND (v.availability_basis <> 'CONSERVATIVE_ASSUMPTION' OR ({D2_NOT_EXCLUDED}))
             ORDER BY v.available_at DESC,v.observed_at,v.id
         """,
@@ -78,7 +81,8 @@ def coverage(engine: Engine, namespace: Namespace, competition: str) -> dict[str
             conn,
             """
             SELECT match_id,payload->>'reason' AS reason FROM fra.historical_evidence
-            WHERE namespace=:ns AND kind='EXCLUSION' ORDER BY id
+            WHERE namespace=:ns AND kind='EXCLUSION'
+              AND match_id=ANY(CAST(:match_ids AS uuid[])) ORDER BY id
         """,
             **params,
         )

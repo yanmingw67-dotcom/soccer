@@ -54,7 +54,7 @@ services:
 
   migrate:
     <<: *app-security
-    image: fra-p1-api:local
+    image: ${FRA_RUNTIME_IMAGE:-fra-p1-api:local}
     build: {context: ., target: runtime}
     environment: *migration-env
     command: ["alembic", "upgrade", "head"]
@@ -64,7 +64,7 @@ services:
 
   api:
     <<: *app-security
-    image: fra-p1-api:local
+    image: ${FRA_RUNTIME_IMAGE:-fra-p1-api:local}
     build: {context: ., target: runtime}
     environment: *app-env
     depends_on:
@@ -83,7 +83,7 @@ services:
   importer:
     <<: *app-security
     profiles: [tools]
-    image: fra-p1-api:local
+    image: ${FRA_RUNTIME_IMAGE:-fra-p1-api:local}
     build: {context: ., target: runtime}
     environment:
       <<: *app-env
@@ -106,7 +106,7 @@ services:
   research:
     <<: *app-security
     profiles: [tools]
-    image: fra-p1-api:local
+    image: ${FRA_RUNTIME_IMAGE:-fra-p1-api:local}
     build: {context: ., target: runtime}
     environment:
       <<: *app-env

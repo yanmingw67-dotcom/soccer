@@ -163,3 +163,30 @@ def test_d01_catalog_rejects_altered_receipt(tmp_path: Path) -> None:
     path.write_text(original.replace("2024-08-28T10:00:12Z", "2024-08-28T10:00:13Z"))
     with pytest.raises(InputError, match="PIT_INVALID_PUBLICATION_CATALOG"):
         PublicationCatalog.load(path)
+
+
+def test_t06_txt_scopes_crossyear_calendar_and_unresolved_records() -> None:
+    from scripts.p2_football_txt import read_scores
+
+    source = """
+    ▪ Matchday 1
+    Fri Aug 18 2023
+    18:00  Team City                  2-0 (0-0)  County FC
+    ▪ Matchday 2
+    Sat Jan 13
+    19:00  County FC                v Team City             1-1 (0-0)
+    ▪ Matchday 3
+    Sat May 20
+    14:00  Team City                v County FC             5-0 (5-0)
+    ▪ Final
+    Sat May 25
+    16:00  Team City                v County FC             1-0 (1-0)
+    """
+    actual, rejected = read_scores(source.encode(), "2023-24", 2)
+    assert actual == [
+        ("2023-08-18", "Team City", "County FC", 2, 0),
+        ("2024-01-13", "County FC", "Team City", 1, 1),
+    ]
+    assert rejected == {"non_regular_stage_headers": 2}
+    yearly, _ = read_scores("▪ Matchday 1\nMon Apr 10\nAFC  1-0  BFC\n".encode(), "2023", 2)
+    assert yearly[0][0] == "2023-04-10"

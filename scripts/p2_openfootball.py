@@ -10,6 +10,7 @@ import unicodedata
 from collections import Counter
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
+from typing import Any
 
 from backend.app.ingest.contracts import InputError, local_clock
 
@@ -91,38 +92,39 @@ FIELDS = (
 )
 
 
-def blob(repo, commit, name):
+def blob(repo: Path, commit: str, name: str) -> bytes | None:
     result = subprocess.run(
         ["git", "-C", str(repo), "show", f"{commit}:{name}"], capture_output=True, check=False
     )
     return result.stdout if result.returncode == 0 else None
 
 
-def sha(content):
+def sha(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
-def slug(name):
+def slug(name: str) -> str:
     plain = unicodedata.normalize("NFKD", name.casefold()).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", plain).strip("-")
 
 
-def score(row):
-    return row.get("score", {}).get("ft")
+def score(row: dict[str, Any]) -> list[int] | None:
+    value = row.get("score", {}).get("ft")
+    return list(value) if value is not None else None
 
 
-def ordered_pair(row):
+def ordered_pair(row: dict[str, Any]) -> tuple[str, str]:
     return row["team1"], row["team2"]
 
 
-def dates(season):
+def dates(season: str) -> tuple[date, date]:
     if "-" in season:
         start = int(season[:4])
         return date(start, 7, 1), date(start + 1, 6, 30)
     return date(int(season), 1, 1), date(int(season), 12, 31)
 
 
-def regulation(row, maximum=60):
+def regulation(row: dict[str, Any], maximum: int = 60) -> bool:
     parsed = ROUND.fullmatch(row.get("round", ""))
     return (
         parsed is not None
@@ -131,13 +133,18 @@ def regulation(row, maximum=60):
     )
 
 
-def normalized_clock(raw):
+def normalized_clock(raw: str | None) -> str:
     if re.fullmatch(r"[0-9]{1,2}:[0-9]{2}", raw or ""):
-        return raw.zfill(5)
+        return (raw or "").zfill(5)
     return ""
 
 
-def proof(row, receipts, zone, path):
+def proof(
+    row: dict[str, Any],
+    receipts: list[tuple[dict[str, Any], dict[tuple[str, str], list[dict[str, Any]]]]],
+    zone: str | None,
+    path: str,
+) -> tuple[str, str, str, str]:
     # With no validated venue clock basis we archive dates and withhold timing claims.
     clock = normalized_clock(row.get("time"))
     if zone is None or not clock:
@@ -174,11 +181,16 @@ def proof(row, receipts, zone, path):
     return (*scheduled, *finished)
 
 
-def prepare(repo, directory, receipts, matrix_only):
+def prepare(
+    repo: Path,
+    directory: Path,
+    receipts: list[dict[str, Any]],
+    matrix_only: bool,
+) -> list[dict[str, Any]]:
     if not (blob(repo, PIN, "LICENSE.md") or b"").startswith(b"CC0 1.0 Universal"):
         raise ValueError("Pinned CC0 license unavailable")
     eligible_receipts = [r for r in receipts if r["status"] == "VERIFIED_BY_CODEX"]
-    matrix = []
+    matrix: list[dict[str, Any]] = []
     for code, competition, country, zone in COMPETITIONS:
         for season in SEASONS:
             if competition == "epl" and season in {"2023-24", "2024-25"}:
@@ -189,7 +201,7 @@ def prepare(repo, directory, receipts, matrix_only):
                 continue
             document = json.loads(raw)
             matches = document["matches"]
-            overview = {
+            overview: dict[str, Any] = {
                 "source_path": source_path,
                 "competition": competition,
                 "season": season,
@@ -208,7 +220,7 @@ def prepare(repo, directory, receipts, matrix_only):
                 overview.update(status="BLOCKED", reason="REGULAR_IDENTITY_UNVERIFIED")
                 continue
             start, end = dates(season)
-            excluded = Counter()
+            excluded: Counter[str] = Counter()
             regular = []
             for row in matches:
                 if not regulation(row, 2 * (teams - 1)):
@@ -260,14 +272,14 @@ def prepare(repo, directory, receipts, matrix_only):
                     ["git", "-C", str(repo), "merge-base", "--is-ancestor", receipt["head"], PIN],
                     check=True,
                 )
-                by_pair = {}
+                by_pair: dict[tuple[str, str], list[dict[str, Any]]] = {}
                 for historic in json.loads(body)["matches"]:
                     if regulation(historic, 2 * (teams - 1)):
                         by_pair.setdefault(ordered_pair(historic), []).append(historic)
                 histories.append((receipt, by_pair))
             stem = f"{competition}-{season}"
             path = directory / f"{stem}.csv"
-            sample_proofs = Counter()
+            sample_proofs: Counter[str] = Counter()
             with path.open("w", encoding="utf-8", newline="") as handle:
                 writer = csv.writer(handle, lineterminator="\n")
                 writer.writerow(FIELDS)
@@ -275,7 +287,7 @@ def prepare(repo, directory, receipts, matrix_only):
                     goals = score(row)
                     fields = proof(row, histories, zone, source_path)
                     clock = normalized_clock(row.get("time")) if zone else ""
-                    if clock:
+                    if clock and zone is not None:
                         try:
                             local_clock(
                                 date.fromisoformat(row["date"]), time.fromisoformat(clock), zone
@@ -343,7 +355,7 @@ def prepare(repo, directory, receipts, matrix_only):
     return matrix
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repo", type=Path)
     parser.add_argument("output", type=Path)

@@ -4,7 +4,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from backend.app.ingest.contracts import InputError, Manifest, json_hash
+from backend.app.ingest.contracts import InputError, Manifest, Namespace, json_hash
 
 
 @dataclass(frozen=True)
@@ -28,6 +28,27 @@ EVIDENCE_SCOPES = {(scope.source_key, scope.competition): scope for scope in (P1
 
 
 def require_p2_admission(manifest: Manifest) -> None:
+    if manifest.source_key == P1_EPL.source_key and manifest.dataset_kind == Namespace.REAL:
+        if (
+            manifest.competition_key != P1_EPL.competition
+            or manifest.season_key not in P1_EPL.seasons
+        ):
+            raise InputError("P1_OPENFOOTBALL_SCOPE_NOT_AUTHORIZED")
+        return
+    if manifest.source_key.startswith("openfootball-") and manifest.source_key.endswith("-txt-p2"):
+        registry = json.loads(Path(__file__).with_name("p2-text-admission.json").read_bytes())
+        scope = f"{manifest.source_key}/{manifest.competition_key}/{manifest.season_key}"
+        entry = registry.get(scope)
+        if (
+            entry is None
+            or manifest.upstream_uri != entry["upstream_uri"]
+            or manifest.authorization_ref != entry["terms_ref"]
+            or manifest.upstream_sha256 != entry["upstream_sha256"]
+            or manifest.csv_sha256 != entry["csv_sha256"]
+            or json_hash(manifest.model_dump(mode="json")) != entry["manifest_sha256"]
+        ):
+            raise InputError("P2_FOOTBALL_TXT_SCOPE_NOT_AUTHORIZED")
+        return
     if manifest.source_key != "openfootball-p2":
         return
     registry = json.loads(Path(__file__).with_name("p2-source-admission.json").read_bytes())

@@ -1,0 +1,247 @@
+{
+  "openfootball-england-txt-p2/league-one/2021-22": {
+    "csv_sha256": "e8edd3528eabbb44bee7fd5c3d1355649933c3ddf789b1acb445cf4c50a1a331",
+    "manifest_sha256": "7b73b1bb598c1b77d1a4ddb8f045dd04f675e4592581d21ca6f944328c109faa",
+    "terms_ref": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/LICENSE.md",
+    "upstream_sha256": "7870eddb95dc8f1e1ced3b73089f057d00e683c590ad7a84d4baec41cb07ecd4",
+    "upstream_uri": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/2021-22/3-league1.txt"
+  },
+  "openfootball-england-txt-p2/league-one/2022-23": {
+    "csv_sha256": "bede628af0bb5f418b81069c037220c429d22697b675b797b46210dabccd5719",
+    "manifest_sha256": "126052f4ee46ed12cf5e2e526f4747c261a40d92e5cc263fb39961cf99ad95fb",
+    "terms_ref": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/LICENSE.md",
+    "upstream_sha256": "8a30a60071f8ad5c7e7b49b6d6d2ee2242b16ef44ca225c28f146b3634152428",
+    "upstream_uri": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/2022-23/3-league1.txt"
+  },
+  "openfootball-england-txt-p2/league-one/2023-24": {
+    "csv_sha256": "1b232d8b5f36b829cb2c2095ad02e999cb5e6ae6a5302bb67b9fcb3c239b5f4a",
+    "manifest_sha256": "df950678c3f4cfbcd7fbd58592415a62f482700078b455ed31ab760889b0da68",
+    "terms_ref": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/LICENSE.md",
+    "upstream_sha256": "b743ddad2ade465d1459d784026d2ecdc28b5d1100d3359c46a7f01b14ca93e6",
+    "upstream_uri": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/2023-24/3-league1.txt"
+  },
+  "openfootball-england-txt-p2/league-two/2021-22": {
+    "csv_sha256": "25e5d6c1347a472545cb9282928abdf330004314b2b58e20c75e6a47d099f98a",
+    "manifest_sha256": "2a0c009227d27e1a5926734dd772b48baae5d84eaa668120353b832c096f2d85",
+    "terms_ref": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/LICENSE.md",
+    "upstream_sha256": "1ee55cda995e33d0900b8aa7b56be60a126bc03202c6a9a2c82fdce5b1a32b09",
+    "upstream_uri": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/2021-22/4-league2.txt"
+  },
+  "openfootball-england-txt-p2/league-two/2022-23": {
+    "csv_sha256": "cc9b469414ed4084cc4763a8fb69ee5ded6cf582cfb532e9973b408cfec88818",
+    "manifest_sha256": "2bda800e35e3920962d457d9d6eb36a901c2a2974355aa8931be622fa16ed270",
+    "terms_ref": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/LICENSE.md",
+    "upstream_sha256": "f44dca0baa9adf6f4b64c5df0f7753568f1dfaf285063e41c71550d441e5862b",
+    "upstream_uri": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/2022-23/4-league2.txt"
+  },
+  "openfootball-england-txt-p2/league-two/2023-24": {
+    "csv_sha256": "58a291241d90b4ef3d9f0a451d6b1c1b54531942dc2efb1419d82327df0e0a56",
+    "manifest_sha256": "22027fb671fe609909533f82946d31ca375f9a57a0e4053d2450801e7cef4a9d",
+    "terms_ref": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/LICENSE.md",
+    "upstream_sha256": "8db60f9939a72bc1fea6ce22931030621bbbb59dcecfec63437d963b032ef0a8",
+    "upstream_uri": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/2023-24/4-league2.txt"
+  },
+  "openfootball-england-txt-p2/league-two/2025-26": {
+    "csv_sha256": "c0ec5af340426fc0471157b6ff8ae47ccfffc2208ff1425dd95f1f0a3e1bf24e",
+    "manifest_sha256": "fd9c4b9fbc7283acf3156c40f43d134fd4fd86bd06cda7c585536da9e0e6b5d4",
+    "terms_ref": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/LICENSE.md",
+    "upstream_sha256": "66c7bb9c71c925ad9023975541214fd9e8b50e25a784948499b29b39c6d1925d",
+    "upstream_uri": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/2025-26/4-league2.txt"
+  },
+  "openfootball-england-txt-p2/national-league/2021-22": {
+    "csv_sha256": "b02dea0a212708efaf7c98cfb28eea63a1d5a1c178c9b6dbf946e3b75492dc9f",
+    "manifest_sha256": "9eaf589f6ea4bde925dd9bbcb216209b19bf1efa0b85ff90e5f5c611c1003fc0",
+    "terms_ref": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/LICENSE.md",
+    "upstream_sha256": "7d217fd51fa9ee34a0b2b49792e89ceb778438d929261bf666b0d378db3189b3",
+    "upstream_uri": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/2021-22/5-nationalleague.txt"
+  },
+  "openfootball-england-txt-p2/national-league/2022-23": {
+    "csv_sha256": "5223a693cad126fea2b7e1aed7bf58ee9e4509a10f90e75841621b46bd1f6640",
+    "manifest_sha256": "3a99756b6f7c9f62c8d44ed606cd1701b1975c75fbe8a66b9390144ee4c00a0b",
+    "terms_ref": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/LICENSE.md",
+    "upstream_sha256": "e964a43736119b535f3665ec208640e7c7a4919a139407444930ecb0a3d16766",
+    "upstream_uri": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/2022-23/5-nationalleague.txt"
+  },
+  "openfootball-england-txt-p2/national-league/2023-24": {
+    "csv_sha256": "bb8acca5c0b8c68bf54230c4c2b90adac6ba24b194ffdfc381c3af10f365711b",
+    "manifest_sha256": "3e7734945f75e99ab7126ab07c570f4b6481e5cd3f454d86cf9677fca9622a07",
+    "terms_ref": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/LICENSE.md",
+    "upstream_sha256": "054fa2e70e61a8ddb8b992ca0fb157a1b94dc056ebd7a0162d0e47cbbe5b4949",
+    "upstream_uri": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/2023-24/5-nationalleague.txt"
+  },
+  "openfootball-england-txt-p2/national-league/2024-25": {
+    "csv_sha256": "34c7ed5874640b70ac7bb6b19a39494393f2288841adc07905e4db5417e9b8c0",
+    "manifest_sha256": "86662c475181766719d4e530d69e0863f009c84878ef194bab9efa1c42a3d825",
+    "terms_ref": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/LICENSE.md",
+    "upstream_sha256": "564133538790221b77404c348ce82b557425b194dd3f6c33ed6b7fa070c80dd9",
+    "upstream_uri": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/2024-25/5-nationalleague.txt"
+  },
+  "openfootball-england-txt-p2/national-league/2025-26": {
+    "csv_sha256": "8993e801a76cadfd2f09a4f08f1c779b986cba75d945b200b9957e956598392c",
+    "manifest_sha256": "635f7a826fd7f1ee1ea5844f267f77890a28379023465adaa75abf23bde966b3",
+    "terms_ref": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/LICENSE.md",
+    "upstream_sha256": "d7b8a222f1350fb18ef7f31bceca19912bbd5cddb4b99162c5010af29a9d1855",
+    "upstream_uri": "https://github.com/openfootball/england/blob/9ee7a0c351805c99cc334478a9bf04b7d0432fec/2025-26/5-nationalleague.txt"
+  },
+  "openfootball-espana-txt-p2/segunda/2021-22": {
+    "csv_sha256": "52b993281480dbfeb2ec44a60d807af43897fb1a21b8cac3c5cbd996c655161b",
+    "manifest_sha256": "d70d3e1723fbf8f89013ae6a39598150532808d873217ea7889af1c2164c1584",
+    "terms_ref": "https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/LICENSE.md",
+    "upstream_sha256": "b1ee260c7a8f236d291db047f3384d49dd8f04cabe10cccae2fc076d1d5ccaf9",
+    "upstream_uri": "https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/2021-22/2-liga2.txt"
+  },
+  "openfootball-espana-txt-p2/segunda/2022-23": {
+    "csv_sha256": "4dd69991b2daf104d7efef3c1dd871cc70370f76f05efb61195c1c78caca91f1",
+    "manifest_sha256": "e4f22a7b211e5f9ecd4f3a32e9b8e101f79ade686555ba0659b947ee373424a9",
+    "terms_ref": "https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/LICENSE.md",
+    "upstream_sha256": "25136753dc58093975d91648ad5cca7682cd61d801a6eebffa2cfa7c33a08146",
+    "upstream_uri": "https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/2022-23/2-liga2.txt"
+  },
+  "openfootball-espana-txt-p2/segunda/2023-24": {
+    "csv_sha256": "0b34c8b5e40baa104dcb00f1ca3d7e19fdf26b6d37a05b63113c0ef3f0351f68",
+    "manifest_sha256": "e3d2b6922c99516b71eaa5a39204bf1516e5d2d32d000851dcfeb268b33765b0",
+    "terms_ref": "https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/LICENSE.md",
+    "upstream_sha256": "f2c0ef682c75bef1e4f66667ee049cbed6cc6d78e68371f7feea44dc711bd626",
+    "upstream_uri": "https://github.com/openfootball/espana/blob/80035a93dd4920985af52aa097a54a6fb888563b/2023-24/2-liga2.txt"
+  },
+  "openfootball-europe-txt-p2/allsvenskan/2023": {
+    "csv_sha256": "e1917c3921728df6f1578fbd9f3c03e4454b341bec4af0fa12212eef83775278",
+    "manifest_sha256": "59eaff7b96dd9b6a328ee6c8c1b3bac97f6b43e508a200fb97e3699f0dbe8b57",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "c4fc95b62e8b5819314a91994b860218902bf18e715a82c28ecf68230b7984ad",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/sweden/2023_se1.txt"
+  },
+  "openfootball-europe-txt-p2/allsvenskan/2024": {
+    "csv_sha256": "7ae1c8028208c22d92c3e90600152731b24f91c9b024a8dc04b8feed756ea10a",
+    "manifest_sha256": "1522ed7dcf689ca5a733ecc41e530adda7ebc1c177a57470daa41a696f3bb23d",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "9e397aec13635d82e727b46afb344bbe1da3c306999211f52d5ff74e9e75b13a",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/sweden/2024_se1.txt"
+  },
+  "openfootball-europe-txt-p2/allsvenskan/2025": {
+    "csv_sha256": "c8128e34f6076aee729d3af5d11056ddf500e53adcae569c56d1b7262f2a2177",
+    "manifest_sha256": "9f31fe0dc1c99a9f8bdd50465afb6609410750fe5049d5ab493fb8a7212e008e",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "429273a6214a9f825735eaa590ebd623edbc2a2cc94fd1e6687f39d8ad40a9b6",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/sweden/2025_se1.txt"
+  },
+  "openfootball-europe-txt-p2/eerste-divisie/2021-22": {
+    "csv_sha256": "a3d5de5d825ac1414b5a2bc1cc5f2bf3be40c073da1fc2a21e5c5470b445dda3",
+    "manifest_sha256": "e65e07d5cbebd32eefbadecdd7f32ca94bf4932c6448ac8cc9f428e4d4aba429",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "625db7f14bb30d215f00e6c3740853a772117af5ff2e042db3b7978e31e55e78",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/netherlands/2021-22_nl2.txt"
+  },
+  "openfootball-europe-txt-p2/eerste-divisie/2022-23": {
+    "csv_sha256": "ed1f3c2daa94e87e5003d1fe4f85e4efb5514ccfc5292cf4ee97ee90bea00d86",
+    "manifest_sha256": "e095d75d9462d7a9d83c47f9a2c24736063d8f8be630ffeab36c2431d58ceedf",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "c6618447c07a2dad694428e05f96bdfd4584cacaea36793f5ea32fa1da760acc",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/netherlands/2022-23_nl2.txt"
+  },
+  "openfootball-europe-txt-p2/eerste-divisie/2023-24": {
+    "csv_sha256": "e7ee41159565c6f9ed601653d353fee1ff827fb9019adb1b7dd39922fb56aa24",
+    "manifest_sha256": "8e6d870f447206aaba21e37a960dfad08d3e7262cbc474da61e5c4819d8ae2d9",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "f1f490eb784be5e0328f94e8f5cf33ba9b6e3246297d8c60d8fba525beea89be",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/netherlands/2023-24_nl2.txt"
+  },
+  "openfootball-europe-txt-p2/eerste-divisie/2024-25": {
+    "csv_sha256": "b6060dbcab3c832623c6261dac8261a636642ddca2963bc2613a016a83688876",
+    "manifest_sha256": "135d65ba2362add1b7accbe435b29d1b71147f039d2abea38a4666cfa0311872",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "1b35ac4eec92fc1a42860d17650fee78bc493a63d16cdb3451f6008fdfe60a12",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/netherlands/2024-25_nl2.txt"
+  },
+  "openfootball-europe-txt-p2/eliteserien/2023": {
+    "csv_sha256": "81e5f74951cc34cc924c7ac3f026728b091bf79c0a0abf17eff66431e0b28915",
+    "manifest_sha256": "70cbe16577279434ec4584b22a4ad0f72bbdb1dd28b072819444a3d168b9bbb1",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "afd86c4926a8e571de76a8b007d3954e791f3660c434ae557ffcb2e77f6371d9",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/norway/2023_no1.txt"
+  },
+  "openfootball-europe-txt-p2/eliteserien/2024": {
+    "csv_sha256": "9dca66271d43080e146f6fe11d07f21c1cdf5d80253f10839f8f4d6a56533361",
+    "manifest_sha256": "78c611a845b9beff4e51d0eda90c4b67d53e68a12f3035aa6fd91c122022bac2",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "1f60599274d79423eaf787ef11def52f0a8b2112023183dc9ad1e831eeb3a257",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/norway/2024_no1.txt"
+  },
+  "openfootball-europe-txt-p2/eliteserien/2025": {
+    "csv_sha256": "098aac7773eede002bbf08e187199e1f600a431e0c3e54602c7abb0f37426f07",
+    "manifest_sha256": "321642c27b2e7c2034a63bec37f588ba3d9fe8f4863a40875a8b82bcdcdcbdc4",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "1116199b95f02f7582f5790adc3b2901743b560f394c06c432030d0da880b6ca",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/norway/2025_no1.txt"
+  },
+  "openfootball-europe-txt-p2/liga-portugal-2/2021-22": {
+    "csv_sha256": "23d3ab6322c211ed6eb586990bc79b43569681fb22e3ad1979ea865b8b280bd1",
+    "manifest_sha256": "c68d9a05be3866da326b890281e8e04fc46b6f9533dbeb872c22913632f98c8a",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "79e1fdad777a681365a61c5be2a58f6a7780fa51f33c6a48f99d36b5e0135c09",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/portugal/2021-22_pt2.txt"
+  },
+  "openfootball-europe-txt-p2/liga-portugal-2/2022-23": {
+    "csv_sha256": "fe13c565442fb23b3adfabc45205220e4a464eb86f702d5cc63aa1ca2eb60765",
+    "manifest_sha256": "0f71d451a20c91405f903320a41f70716007a1dc60347ef25eb6d817e87eb193",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "22fd6be942a4a68a12724872fe3efa9960468fe3d088b81e5da7b70209b58d3c",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/portugal/2022-23_pt2.txt"
+  },
+  "openfootball-europe-txt-p2/liga-portugal-2/2023-24": {
+    "csv_sha256": "ed7e104436607c6f65f467d7aacadafce5b9c69df48b5ccbbd46228735c9188a",
+    "manifest_sha256": "79c10731ac1be509bc22e0b25a948a3ac79fbe13dd9dc890539982eb010770aa",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "02c454cb6ec434a3b1f0532031f00d7dcc569ca12ac26b4a229d57d3802bebd2",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/portugal/2023-24_pt2.txt"
+  },
+  "openfootball-europe-txt-p2/liga-portugal-2/2024-25": {
+    "csv_sha256": "cb874e8b25e41261ce2fe008301edfaecfcad02d0fe990dc11dd2c4ef333104d",
+    "manifest_sha256": "64d4510778b5a51ad0c4da3d0e287a153ebc531031ebc1b869c6b19fe3cc511e",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "13329a169a50e101a5c18a20a86ba2b202d502db934655eb6cc833c05c44658a",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/portugal/2024-25_pt2.txt"
+  },
+  "openfootball-europe-txt-p2/ligue-2/2021-22": {
+    "csv_sha256": "d07da0673bc7ce4d06e1dfd189529aeb5e6e8c884f8aae1eedb4921b7e810d63",
+    "manifest_sha256": "54cd51f228283bdbbb5120903d898d81abc409e3edeb46491c524a1bd7188a6e",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "72b120c6c31e8a79c0badf08f932d9678245c0e65a921d0aedde060ccce6840e",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/france/2021-22_fr2.txt"
+  },
+  "openfootball-europe-txt-p2/ligue-2/2022-23": {
+    "csv_sha256": "2da5a6ea399cb826b832b428ed25b052caae469e45cce77b21332e426907ac04",
+    "manifest_sha256": "0fac8861e45691324570fbb0992db50338d0694c6e575fcd6f542403a51a913b",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "a90ad2367524ae546e0f6077722aab761c21c18e4d734faa02d857916030fd13",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/france/2022-23_fr2.txt"
+  },
+  "openfootball-europe-txt-p2/ligue-2/2023-24": {
+    "csv_sha256": "07bab8cf80ba340cdd15ec0d45b8d5f4b2c70df6297b16b58f09063dd1aadfb8",
+    "manifest_sha256": "b417595dbc8b6e4597a8b1b8a2118dc7165554fb5ca471c5b8c97c6b4e064440",
+    "terms_ref": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/LICENSE.md",
+    "upstream_sha256": "3d46c0893fc4218bb14742a17aeb1c734a5609db3ee01ead58555777b975446c",
+    "upstream_uri": "https://github.com/openfootball/europe/blob/63df627f3c87ce71708f016522ea236cf74332c3/france/2023-24_fr2.txt"
+  },
+  "openfootball-italy-txt-p2/serie-b/2021-22": {
+    "csv_sha256": "30b1683b3b052b4f374211b33d12a27f994ecabd317084433cde237f03202ba8",
+    "manifest_sha256": "0a2af19bb5d4491d0ee0dc6f0c931795649078489a13c8b06fe59715813e3411",
+    "terms_ref": "https://github.com/openfootball/italy/blob/48954d163c312aa705efacb64f771267031fe6eb/LICENSE.md",
+    "upstream_sha256": "e82c50c484dbc45f67d1d436240e26703785cf993984eb2892e0ddb38afe86d7",
+    "upstream_uri": "https://github.com/openfootball/italy/blob/48954d163c312aa705efacb64f771267031fe6eb/2021-22/2-serieb.txt"
+  },
+  "openfootball-italy-txt-p2/serie-b/2022-23": {
+    "csv_sha256": "b56547935717bf7659693d5b55a344c9bfbc5b3d02b86f3f79670fc5df89743b",
+    "manifest_sha256": "8ccb1441c6e80661fc234b39ec00f3e349568c3f75502ede5302ff1dd8052e32",
+    "terms_ref": "https://github.com/openfootball/italy/blob/48954d163c312aa705efacb64f771267031fe6eb/LICENSE.md",
+    "upstream_sha256": "26997f9e9be1491219f209cde82ee70821c03c47ea5b8c799a0256302d9bda37",
+    "upstream_uri": "https://github.com/openfootball/italy/blob/48954d163c312aa705efacb64f771267031fe6eb/2022-23/2-serieb.txt"
+  },
+  "openfootball-italy-txt-p2/serie-b/2023-24": {
+    "csv_sha256": "c747f17048aa454a86e7fe6c07aa61ca59dac74b04cd2f804ec0e38b7e818b3d",
+    "manifest_sha256": "da6f30a1cd125880e37932b7f08b5d79536eab8b466c11672b6daf268642cb40",
+    "terms_ref": "https://github.com/openfootball/italy/blob/48954d163c312aa705efacb64f771267031fe6eb/LICENSE.md",
+    "upstream_sha256": "3be0dd5060db797931912dc0b37b3ddf583407e12f2eb79ed69f09b269a18e15",
+    "upstream_uri": "https://github.com/openfootball/italy/blob/48954d163c312aa705efacb64f771267031fe6eb/2023-24/2-serieb.txt"
+  }
+}
