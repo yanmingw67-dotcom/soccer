@@ -93,6 +93,24 @@ check_isolation() {
   [[ "$port_bindings" == '{}' && "$api_uid" == 10001 && "$db_uid" =~ ^[1-9][0-9]*$ ]]
 }
 
+check_predictor_boundary() {
+  dc run --no-deps --rm -T --entrypoint python predictor -c '
+import os
+import socket
+
+assert os.environ["FRA_DB_USER"] == "fra_model"
+assert [key for key in os.environ if "PASSWORD" in key] == ["FRA_DB_PASSWORD"]
+with socket.create_connection(("postgres", 5432), timeout=3):
+    pass
+try:
+    socket.getaddrinfo("api", 8000)
+except socket.gaierror:
+    print("Predictor can reach PostgreSQL; API is outside its network; only model credentials.")
+else:
+    raise AssertionError("predictor can resolve the trusted historical API")
+'
+}
+
 printf 'Isolated Compose project: %s\n' "$project"
 run dc config --quiet
 run dc build api verify
@@ -106,6 +124,7 @@ run db_query 'SHOW server_version; SHOW timezone;'
 run dc run --rm -T migrate alembic current
 run check_revision
 run check_isolation
+run check_predictor_boundary
 raw_sha="$(db_query "SELECT sha256 FROM fra.raw_artifacts a JOIN fra.data_sources s ON a.source_id=s.id WHERE s.source_key='p1-persist'")"
 test "${#raw_sha}" -eq 64
 run dc run --rm -T importer raw-verify --namespace TEST --sha "$raw_sha"

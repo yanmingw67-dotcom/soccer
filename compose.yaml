@@ -36,6 +36,7 @@ services:
       FRA_MODELTEST_PASSWORD: ${FRA_MODELTEST_PASSWORD-}
       TZ: UTC
     command: ["postgres", "-c", "timezone=UTC", "-c", "log_timezone=UTC"]
+    networks: [default, predictor_private]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 2s
@@ -139,6 +140,7 @@ services:
       FRA_DB_USER: fra_model
       FRA_DB_PASSWORD: ${FRA_MODEL_PASSWORD-}
     entrypoint: ["python", "-m", "backend.app.experiments"]
+    networks: [predictor_private]
     mem_limit: 768m
 
   verify:
@@ -164,3 +166,8 @@ services:
 volumes:
   postgres_data:
   raw_data:
+
+
+networks:
+  predictor_private:
+    internal: true
