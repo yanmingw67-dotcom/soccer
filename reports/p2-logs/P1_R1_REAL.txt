@@ -1,0 +1,205 @@
++ python3.12 scripts/p1_r1_evidence.py data/p2/legacy-replay docs/sources/p1-r1-public-pushes.json
+{"packet_claims": 1371, "source_counts": {"2023-24": {"d_plus_2_insufficient_change_screen": 367, "exclusion_disputed": 1, "exclusion_replay": 1, "exclusion_rescheduled": 2, "legacy_d_plus_2": 9, "no_early_matching_schedule": 371, "screened": 380, "strict_proofs": 380}, "2024-25": {"d_plus_2_insufficient_change_screen": 7, "d_plus_2_proofs": 183, "exclusion_corrected": 1, "exclusion_rescheduled": 179, "legacy_d_plus_2": 10, "no_early_matching_schedule": 126, "schedule_proofs": 244, "screened": 380, "strict_proofs": 380}}}
+exit=0
++ docker compose up -d --build --wait api (P1 database volume)
+ Image fra-p1-api:local Building
+ Image fra-p1-api:local Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.15kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.20kB done
+#2 DONE 0.0s
+
+#3 [migrate internal] load metadata for ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc
+#3 DONE 0.0s
+
+#4 [migrate internal] load metadata for docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+#4 DONE 0.0s
+
+#5 [api internal] load .dockerignore
+#5 transferring context: 163B done
+#5 DONE 0.0s
+
+#6 [api internal] load build context
+#6 transferring context: 3.64kB done
+#6 DONE 0.0s
+
+#7 [migrate uv-tools 1/1] FROM ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc
+#7 resolve ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc 0.0s done
+#7 DONE 0.0s
+
+#8 [api base 1/5] FROM docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+#8 resolve docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e 0.0s done
+#8 DONE 0.1s
+
+#9 [migrate base 3/5] WORKDIR /app
+#9 CACHED
+
+#10 [migrate base 4/5] RUN groupadd --gid 10001 fra && useradd --uid 10001 --gid fra --no-create-home fra     && install -d -m 0700 -o fra -g fra /var/lib/fra/raw
+#10 CACHED
+
+#11 [migrate base 5/5] COPY pyproject.toml uv.lock .python-version ./
+#11 CACHED
+
+#12 [migrate runtime 2/3] COPY alembic.ini ./
+#12 CACHED
+
+#13 [migrate runtime 1/3] RUN uv sync --locked --no-dev
+#13 CACHED
+
+#14 [migrate base 2/5] COPY --from=uv-tools /uv /usr/local/bin/uv
+#14 CACHED
+
+#15 [migrate runtime 3/3] COPY backend ./backend
+#15 CACHED
+
+#16 [migrate] exporting to image
+#16 exporting layers 0.0s done
+#16 exporting manifest sha256:007cf5cd3fbd9ba1afd92a815946e89c142754478bc82bae1e6e477c9ea201c7
+#16 exporting manifest sha256:007cf5cd3fbd9ba1afd92a815946e89c142754478bc82bae1e6e477c9ea201c7 0.0s done
+#16 exporting config sha256:fc51b426002dbc17414b985f6210f4d51a87a78aca56f90729f388d9bb01262b 0.0s done
+#16 exporting attestation manifest sha256:33a8eb731ffc91892f48c5ccb1ec068036b636e19973fa1bc9ac52aa95988aac
+#16 exporting attestation manifest sha256:33a8eb731ffc91892f48c5ccb1ec068036b636e19973fa1bc9ac52aa95988aac 0.1s done
+#16 exporting manifest list sha256:38596a05feaf44ae5431ddefbb53c0082180e10542a81d496c616508f1fccc0e 0.0s done
+#16 naming to docker.io/library/fra-p1-api:local done
+#16 unpacking to docker.io/library/fra-p1-api:local 0.0s done
+#16 DONE 0.2s
+
+#17 [api] exporting to image
+#17 exporting layers 0.0s done
+#17 exporting manifest sha256:b9b930119bf4c3fe7b3d903b6c0572095093d34b2f28e5a48f869ed4d5e851db 0.0s done
+#17 exporting config sha256:3fd82179265a92b5c6be36e0c792c44fa0c5e6e5a0acb6483d11f6b8fc19e9d7 0.0s done
+#17 exporting attestation manifest sha256:90c0c5e504939ffdf8e614fc670e6c87bb57e4ee0a8ba8ac001cb85fb53d35e9 0.0s done
+#17 exporting manifest list sha256:c257bbc6948dea8f7567486bdbf8ee00d45214587a581858ebb4d6a436fa3e9d 0.0s done
+#17 naming to docker.io/library/fra-p1-api:local done
+#17 unpacking to docker.io/library/fra-p1-api:local 0.0s done
+#17 DONE 0.3s
+
+#18 [migrate] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#19 [api] resolving provenance for metadata file
+#19 DONE 0.0s
+ Image fra-p1-api:local Built
+ Image fra-p1-api:local Built
+ Container fra-p2-legacy-replay-postgres-1 Running
+ Container fra-p2-legacy-replay-migrate-1 Recreate
+ Container fra-p2-legacy-replay-migrate-1 Recreated
+ Container fra-p2-legacy-replay-api-1 Recreate
+ Container fra-p2-legacy-replay-api-1 Recreated
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Starting
+ Container fra-p2-legacy-replay-migrate-1 Started
+ Container fra-p2-legacy-replay-migrate-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Exited
+ Container fra-p2-legacy-replay-api-1 Starting
+ Container fra-p2-legacy-replay-api-1 Started
+ Container fra-p2-legacy-replay-api-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-migrate-1 Waiting
+ Container fra-p2-legacy-replay-migrate-1 Exited
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-api-1 Healthy
+exit=0
++ psql fingerprints before; importer evidence-coverage
+raw_artifacts|2|5f02f5991ab4d1f4cbf2b26375d0513203e9b78741ebae06cb83e67f3a94b54f
+raw_records|760|002f711aa466449b9639eb28c45009306780d4d67c3a098ae1b3f1eb96703ef2
+match_results|760|503bc6b54f58f258b08d7095502fa17016025473b0923384ad0332766b24f34c
+match_revisions|779|e40fc0e9a9b890391b7dcfe0743f2139ed52ed63f53ab615996aa400eb3254b9
+ Container fra-p2-legacy-replay-importer-run-2d0359e1af81 Creating
+ Container fra-p2-legacy-replay-importer-run-2d0359e1af81 Created
+{"2023-24": {"d_plus_2_result": 9, "historical_targets": 9, "matches": 380, "missing_result_time_evidence": 371, "missing_target_schedule": 371, "normal_finish": 380, "not_regulation_finished": 0, "strict_or_d_plus_2_result": 9, "strict_result": 0}, "2024-25": {"d_plus_2_result": 10, "historical_targets": 10, "matches": 380, "missing_result_time_evidence": 370, "missing_target_schedule": 370, "normal_finish": 380, "not_regulation_finished": 0, "strict_or_d_plus_2_result": 10, "strict_result": 0}}
+exit=0
++ importer evidence-import --packet /input/r1/evidence-packet.json
+ Container fra-p2-legacy-replay-importer-run-e9a3419a33b8 Creating
+ Container fra-p2-legacy-replay-importer-run-e9a3419a33b8 Created
+{"counts":{"D_PLUS_2":183,"EXCLUSION":184,"SCHEDULE":244,"STRICT_RESULT":760},"namespace":"REAL","rejected":{}}
+exit=0
++ importer evidence-import --packet /input/r1/evidence-packet.json (repeat)
+ Container fra-p2-legacy-replay-importer-run-e468fcb65818 Creating
+ Container fra-p2-legacy-replay-importer-run-e468fcb65818 Created
+{"counts":{"reused":1371},"namespace":"REAL","rejected":{}}
+exit=0
++ psql fingerprints after; compare; importer evidence-coverage
+raw_artifacts|2|5f02f5991ab4d1f4cbf2b26375d0513203e9b78741ebae06cb83e67f3a94b54f
+raw_records|760|002f711aa466449b9639eb28c45009306780d4d67c3a098ae1b3f1eb96703ef2
+match_results|760|503bc6b54f58f258b08d7095502fa17016025473b0923384ad0332766b24f34c
+match_revisions|779|e40fc0e9a9b890391b7dcfe0743f2139ed52ed63f53ab615996aa400eb3254b9
+ Container fra-p2-legacy-replay-importer-run-67a75bf5673c Creating
+ Container fra-p2-legacy-replay-importer-run-67a75bf5673c Created
+{"2023-24": {"d_plus_2_result": 9, "exclusion_disputed": 1, "exclusion_replay": 1, "exclusion_rescheduled": 2, "historical_targets": 9, "matches": 380, "missing_result_time_evidence": 0, "missing_target_schedule": 371, "normal_finish": 380, "not_regulation_finished": 0, "strict_or_d_plus_2_result": 380, "strict_result": 380}, "2024-25": {"d_plus_2_result": 193, "exclusion_corrected": 1, "exclusion_rescheduled": 179, "historical_targets": 254, "matches": 380, "missing_result_time_evidence": 0, "missing_target_schedule": 126, "normal_finish": 380, "not_regulation_finished": 0, "strict_or_d_plus_2_result": 380, "strict_result": 380}}
+exit=0
++ docker compose run --no-deps --rm -T --entrypoint python -e PYTHONPATH=/app importer /input/r1/rolling-windows.py
+ Container fra-p2-legacy-replay-importer-run-ecd8ed1b846c Creating
+ Container fra-p2-legacy-replay-importer-run-ecd8ed1b846c Created
+[
+    {
+        "archived_matches": 29,
+        "d2_mode_input_range": [
+            450,
+            464
+        ],
+        "d2_mode_positive_targets": 29,
+        "end": "2024-11-03",
+        "matches_by_round": {
+            "Matchday 10": 9,
+            "Matchday 8": 10,
+            "Matchday 9": 10
+        },
+        "start": "2024-10-19",
+        "strict_input_range": [
+            450,
+            459
+        ],
+        "strict_positive_targets": 29,
+        "targets_with_prematch_evidence": 29
+    },
+    {
+        "archived_matches": 30,
+        "d2_mode_input_range": [
+            579,
+            588
+        ],
+        "d2_mode_positive_targets": 30,
+        "end": "2025-01-26",
+        "matches_by_round": {
+            "Matchday 21": 10,
+            "Matchday 22": 10,
+            "Matchday 23": 10
+        },
+        "start": "2025-01-14",
+        "strict_input_range": [
+            579,
+            579
+        ],
+        "strict_positive_targets": 30,
+        "targets_with_prematch_evidence": 30
+    },
+    {
+        "archived_matches": 27,
+        "d2_mode_input_range": [
+            660,
+            665
+        ],
+        "d2_mode_positive_targets": 14,
+        "end": "2025-04-06",
+        "matches_by_round": {
+            "Matchday 29": 8,
+            "Matchday 30": 10,
+            "Matchday 31": 9
+        },
+        "start": "2025-03-15",
+        "strict_input_range": [
+            660,
+            660
+        ],
+        "strict_positive_targets": 14,
+        "targets_with_prematch_evidence": 14
+    }
+]
+exit=0

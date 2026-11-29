@@ -1,0 +1,164 @@
+{
+  "accepted_baseline": "7ce436dcee4dc403ad913c59ab9b7306f9191cd7",
+  "as_of_local_date": "2026-11-29",
+  "backtest_runs": {
+    "bundesliga": "9813b8a2-39f6-5f13-a73b-e670c0931130",
+    "epl": "becc45c6-f488-58c5-bb65-d6e00ad4da5e"
+  },
+  "code_commit": "ffc1536d2c36f0d39c02cbfd4b0444ce93049e0d",
+  "coverage": {
+    "archived_fixtures": 37234,
+    "competitions": 29,
+    "d_plus_2_candidates": 202,
+    "historical_targets": 2582,
+    "regulation_scores": 35084,
+    "seasons": 107,
+    "strict_publication_upper_bounds": 17060
+  },
+  "criteria": {
+    "P2-01": "PASS",
+    "P2-02": "PASS",
+    "P2-03": "PASS",
+    "P2-04": "PASS",
+    "P2-05": "PASS",
+    "P2-06": "PASS",
+    "P2-07": "PASS"
+  },
+  "database": {
+    "head": "0005_p2_test_roles",
+    "legacy_cluster_verified": true,
+    "legacy_old_inputs_retrieved": 22,
+    "legacy_raw_verified": true,
+    "postgresql": "17.12"
+  },
+  "formal_winner": "BLOCKED",
+  "full_five_seasons_per_league": "PARTIAL",
+  "hosted_ci_at_commit": "NOT_RUN",
+  "independent_p2_acceptance": "PENDING",
+  "p1_05": "PASS_BY_APPROVED_ALTERNATIVE",
+  "reproduction": {
+    "absolute_tolerance": 1e-08,
+    "all_distribution_hashes_equal": true,
+    "criterion": "each recomputed full distribution SHA-256 and persisted artifact match",
+    "distributions_compared": 438,
+    "input_snapshot_hashes_equal": true,
+    "input_snapshots_compared": 146,
+    "process_repeat": {
+      "elapsed_seconds": 181.5335960840457,
+      "peak_rss_kib": 194572
+    },
+    "queue_hash_equal": true,
+    "runtime_repeat": {
+      "evaluation_seconds": 2.2887376680155285,
+      "freeze_seconds": 54.10560494201491,
+      "model_seconds": {
+        "p1-strict-v1/W1/B0": {
+          "max": 0.003832374990452081,
+          "n": 29,
+          "sum": 0.04694866598583758
+        },
+        "p1-strict-v1/W1/B1": {
+          "max": 0.013795375009067357,
+          "n": 29,
+          "sum": 0.23158337298082188
+        },
+        "p1-strict-v1/W1/B2": {
+          "max": 0.012439291982445866,
+          "n": 29,
+          "sum": 0.31628645333694294
+        },
+        "p1-strict-v1/W2/B0": {
+          "max": 0.005242665996775031,
+          "n": 30,
+          "sum": 0.05303633207222447
+        },
+        "p1-strict-v1/W2/B1": {
+          "max": 0.015447749989107251,
+          "n": 30,
+          "sum": 0.24472687696106732
+        },
+        "p1-strict-v1/W2/B2": {
+          "max": 0.012794542009942234,
+          "n": 30,
+          "sum": 0.31424949993379414
+        },
+        "p1-strict-v1/W3/B0": {
+          "max": 0.0019019579631276429,
+          "n": 14,
+          "sum": 0.023105705971829593
+        },
+        "p1-strict-v1/W3/B1": {
+          "max": 0.00966691697249189,
+          "n": 14,
+          "sum": 0.11408004304394126
+        },
+        "p1-strict-v1/W3/B2": {
+          "max": 0.014832541986834258,
+          "n": 14,
+          "sum": 0.15450491581577808
+        },
+        "p1-v1/W1/B0": {
+          "max": 0.002716332965064794,
+          "n": 29,
+          "sum": 0.04692449886351824
+        },
+        "p1-v1/W1/B1": {
+          "max": 0.012948582996614277,
+          "n": 29,
+          "sum": 0.22768608492333442
+        },
+        "p1-v1/W1/B2": {
+          "max": 0.01208325003972277,
+          "n": 29,
+          "sum": 0.3036344579886645
+        },
+        "p1-v1/W2/B0": {
+          "max": 0.006043375004082918,
+          "n": 30,
+          "sum": 0.05513120908290148
+        },
+        "p1-v1/W2/B1": {
+          "max": 0.009900666016619653,
+          "n": 30,
+          "sum": 0.23582437593722716
+        },
+        "p1-v1/W2/B2": {
+          "max": 0.01205150003079325,
+          "n": 30,
+          "sum": 0.30691803694935516
+        },
+        "p1-v1/W3/B0": {
+          "max": 0.0020281660254113376,
+          "n": 14,
+          "sum": 0.023477623937651515
+        },
+        "p1-v1/W3/B1": {
+          "max": 0.01358812494436279,
+          "n": 14,
+          "sum": 0.11898687592474744
+        },
+        "p1-v1/W3/B2": {
+          "max": 0.013928957981988788,
+          "n": 14,
+          "sum": 0.15259679494192824
+        }
+      },
+      "prediction_seconds": 124.85342939000111
+    },
+    "stored_probability_max_absolute_difference": 0.0
+  },
+  "tests": {
+    "baseline_regressions_included": 46,
+    "postgresql": {
+      "failed": 0,
+      "passed": 39,
+      "skipped": 0
+    },
+    "unit": {
+      "failed": 0,
+      "passed": 34,
+      "skipped": 0
+    }
+  },
+  "timezone": "Asia/Shanghai"
+}

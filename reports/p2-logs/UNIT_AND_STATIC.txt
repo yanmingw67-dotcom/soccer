@@ -1,0 +1,52 @@
++ uv sync --locked --offline
+Resolved 42 packages in 37ms
+Checked 38 packages in 10ms
++ uv run --offline --locked ruff check .
+All checks passed!
++ uv run --offline --locked mypy
+Success: no issues found in 63 source files
++ uv run --offline --locked pytest tests/unit -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/wangyanming/Desktop/coding/soccer/football-research-agent/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/wangyanming/Desktop/coding/soccer/football-research-agent
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 34 items
+
+tests/unit/test_config.py::test_missing_database_configuration_prevents_startup PASSED [  2%]
+tests/unit/test_config.py::test_password_validation_and_safe_display[] PASSED [  5%]
+tests/unit/test_config.py::test_password_validation_and_safe_display[test-only:@/% passed as a value] PASSED [  8%]
+tests/unit/test_config.py::test_utc_and_shanghai_schedule_display PASSED [ 11%]
+tests/unit/test_health.py::test_liveness_does_not_require_opening_a_database_connection PASSED [ 14%]
+tests/unit/test_logging.py::test_structured_logs_exclude_untrusted_messages_and_exceptions PASSED [ 17%]
+tests/unit/test_logging.py::test_known_event_does_not_include_extra_fields PASSED [ 20%]
+tests/unit/test_p1_contracts.py::test_D08_unknown_dst_fold_or_gap_is_rejected[day0] PASSED [ 23%]
+tests/unit/test_p1_contracts.py::test_D08_unknown_dst_fold_or_gap_is_rejected[day1] PASSED [ 26%]
+tests/unit/test_p1_contracts.py::test_D08_utc_shanghai_and_conservative_bound_across_dst PASSED [ 29%]
+tests/unit/test_p1_contracts.py::test_D09_raw_hash_and_symlink_path_rejected PASSED [ 32%]
+tests/unit/test_p1_contracts.py::test_OPS02_allowlisted_import_log_fields_only PASSED [ 35%]
+tests/unit/test_p2_statistics.py::test_m01_poisson_exact_cells PASSED    [ 38%]
+tests/unit/test_p2_statistics.py::test_m02_dc_reduction_legal_and_illegal_tau PASSED [ 41%]
+tests/unit/test_p2_statistics.py::test_m03_m04_tails_grid_and_derived[1e-09-1e-09] PASSED [ 44%]
+tests/unit/test_p2_statistics.py::test_m03_m04_tails_grid_and_derived[0.001-3] PASSED [ 47%]
+tests/unit/test_p2_statistics.py::test_m03_m04_tails_grid_and_derived[25-25] PASSED [ 50%]
+tests/unit/test_p2_statistics.py::test_m03_m04_tails_grid_and_derived[2-24] PASSED [ 52%]
+tests/unit/test_p2_statistics.py::test_m03_m04_tails_grid_and_derived[3.3-2.0] PASSED [ 55%]
+tests/unit/test_p2_statistics.py::test_m03_reject_invalid_model_rates[0] PASSED [ 58%]
+tests/unit/test_p2_statistics.py::test_m03_reject_invalid_model_rates[-3] PASSED [ 61%]
+tests/unit/test_p2_statistics.py::test_m03_reject_invalid_model_rates[nan] PASSED [ 64%]
+tests/unit/test_p2_statistics.py::test_m03_reject_invalid_model_rates[inf] PASSED [ 67%]
+tests/unit/test_p2_statistics.py::test_m03_reject_invalid_model_rates[26] PASSED [ 70%]
+tests/unit/test_p2_statistics.py::test_m05_rep01_competition_fit_is_centered_and_repeatable[B1] PASSED [ 73%]
+tests/unit/test_p2_statistics.py::test_m05_rep01_competition_fit_is_centered_and_repeatable[B2] PASSED [ 76%]
+tests/unit/test_p2_statistics.py::test_m06_cold_start_zero_small_and_neutral PASSED [ 79%]
+tests/unit/test_p2_statistics.py::test_m07_optimizer_failures_are_labeled[exception] PASSED [ 82%]
+tests/unit/test_p2_statistics.py::test_m07_optimizer_failures_are_labeled[illegal] PASSED [ 85%]
+tests/unit/test_p2_statistics.py::test_m07_optimizer_nonconvergence_is_labeled PASSED [ 88%]
+tests/unit/test_p2_statistics.py::test_e01_hand_scoring_and_tie_break PASSED [ 91%]
+tests/unit/test_p2_statistics.py::test_e02_e04_paired_coverage_native_and_bootstrap PASSED [ 94%]
+tests/unit/test_p2_statistics.py::test_d01_catalog_rejects_altered_receipt PASSED [ 97%]
+tests/unit/test_p2_statistics.py::test_t06_txt_scopes_crossyear_calendar_and_unresolved_records PASSED [100%]
+
+============================== 34 passed in 2.95s ==============================

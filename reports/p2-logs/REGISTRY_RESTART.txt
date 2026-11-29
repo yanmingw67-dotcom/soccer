@@ -1,0 +1,24 @@
++ Capture database fingerprints and restart existing PostgreSQL
+7713531196781944869
+1551|343709363
+ Container fra-p1-real-final-postgres-1 Started
+ Container fra-p1-real-final-postgres-1 Running
+ Container fra-p1-real-final-postgres-1 Waiting
+ Container fra-p1-real-final-postgres-1 Healthy
+7713531196781944869
+1551|343709363
++ model-inspect, prediction-inspect, backtest-inspect after restart
+ Container fra-p1-real-final-research-run-a7a0fbc2db3e Creating
+ Container fra-p1-real-final-research-run-a7a0fbc2db3e Created
+ Container fra-p1-real-final-research-run-fef57e080ac1 Creating
+ Container fra-p1-real-final-research-run-fef57e080ac1 Created
+ Container fra-p1-real-final-research-run-5a05049ac1eb Creating
+ Container fra-p1-real-final-research-run-5a05049ac1eb Created
++ model-train, predict, evaluate CLI smoke
+ Container fra-p1-real-final-research-run-0feafbde940b Creating
+ Container fra-p1-real-final-research-run-0feafbde940b Created
+ Container fra-p1-real-final-research-run-aaf214dc9b4c Creating
+ Container fra-p1-real-final-research-run-aaf214dc9b4c Created
+ Container fra-p1-real-final-research-run-4c4e91595647 Creating
+ Container fra-p1-real-final-research-run-4c4e91595647 Created
+Restart artifact hashes and CLI smoke: verified

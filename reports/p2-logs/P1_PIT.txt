@@ -1,0 +1,56 @@
++ dc run --no-deps --rm -T importer pit-inspect --match-id adac8fa7-d80b-4faf-b6d0-75a0691b5475 --cutoff 2023-08-14T19:00:00Z --competition epl --policy-version p1-strict-v1
+ Container fra-p2-legacy-replay-importer-run-e8b41871c22f Creating
+ Container fra-p2-legacy-replay-importer-run-e8b41871c22f Created
+exit=0
+{"cutoff": "2023-08-14T19:00:00Z", "policy_version": "p1-strict-v1", "mode": "HISTORICAL_REPLAY", "namespace": "REAL", "result_count": 0, "availability_bases": [], "input_sha256": "bc856b135630b94ee2662e399f8f2a83ff0b45f835bdf0c63d5e4298b96682e7", "target_schedule_ref": "0b39dca0-9f4f-4a18-925e-c58938829ffa", "input_refs": [], "runtime": {"elapsed_seconds": 0.212483, "peak_process_rss_kib": 71720}}
++ dc run --no-deps --rm -T importer pit-inspect --match-id adac8fa7-d80b-4faf-b6d0-75a0691b5475 --cutoff 2023-08-14T19:00:00Z --competition epl --policy-version p1-v1
+ Container fra-p2-legacy-replay-importer-run-0eddee3b77ea Creating
+ Container fra-p2-legacy-replay-importer-run-0eddee3b77ea Created
+exit=0
+{"cutoff": "2023-08-14T19:00:00Z", "policy_version": "p1-v1", "mode": "HISTORICAL_REPLAY", "namespace": "REAL", "result_count": 6, "availability_bases": ["CONSERVATIVE_ASSUMPTION"], "input_sha256": "dd5740d1914c652a6629484cdcf67c55730383400d9f7d22c959f8b8b755e9e5", "target_schedule_ref": "0b39dca0-9f4f-4a18-925e-c58938829ffa", "input_refs": ["f9a0171f-d267-4ef7-b302-91657e938cd6", "81389962-bcf9-4974-93a0-b8279ce193e9", "975babdc-4ff0-4bc4-af1d-1ef1ef827a7c", "892d515f-bd69-4537-82e0-0cd1acbd82e4", "0658b606-f592-4d2a-bc52-07458e3d7ccf", "94266abb-7c35-43de-9be0-79244f797c04"], "runtime": {"elapsed_seconds": 0.21375, "peak_process_rss_kib": 71576}}
++ dc run --no-deps --rm -T importer pit-inspect --match-id adac8fa7-d80b-4faf-b6d0-75a0691b5475 --cutoff 2023-08-14T19:00:00Z --competition epl --policy-version p1-v1
+ Container fra-p2-legacy-replay-importer-run-c484598f28c9 Creating
+ Container fra-p2-legacy-replay-importer-run-c484598f28c9 Created
+exit=0
+{"cutoff": "2023-08-14T19:00:00Z", "policy_version": "p1-v1", "mode": "HISTORICAL_REPLAY", "namespace": "REAL", "result_count": 6, "availability_bases": ["CONSERVATIVE_ASSUMPTION"], "input_sha256": "dd5740d1914c652a6629484cdcf67c55730383400d9f7d22c959f8b8b755e9e5", "target_schedule_ref": "0b39dca0-9f4f-4a18-925e-c58938829ffa", "input_refs": ["f9a0171f-d267-4ef7-b302-91657e938cd6", "81389962-bcf9-4974-93a0-b8279ce193e9", "975babdc-4ff0-4bc4-af1d-1ef1ef827a7c", "892d515f-bd69-4537-82e0-0cd1acbd82e4", "0658b606-f592-4d2a-bc52-07458e3d7ccf", "94266abb-7c35-43de-9be0-79244f797c04"], "runtime": {"elapsed_seconds": 0.213478, "peak_process_rss_kib": 71636}}
+repeat input_sha256 matched
++ dc run --no-deps --rm -T importer pit-inspect --match-id adac8fa7-d80b-4faf-b6d0-75a0691b5475 --cutoff 2023-08-14T19:00:00Z --competition epl --mode LIVE
+ Container fra-p2-legacy-replay-importer-run-3b0c1d2e4fc3 Creating
+ Container fra-p2-legacy-replay-importer-run-3b0c1d2e4fc3 Created
+
+exit=2
+{"error_code": "PIT_UNKNOWN_TARGET_SCHEDULE", "fields": []}
++ dc run --no-deps --rm -T importer pit-inspect --match-id adac8fa7-d80b-4faf-b6d0-75a0691b5475 --cutoff 2023-08-14T19:00:00.000001Z
+ Container fra-p2-legacy-replay-importer-run-0b63bcbc32aa Creating
+ Container fra-p2-legacy-replay-importer-run-0b63bcbc32aa Created
+
+exit=2
+{"error_code": "PIT_AFTER_KICKOFF", "fields": []}
++ dc run --no-deps --rm -T importer pit-inspect --match-id b3468aaf-cb85-4558-984b-2828c90991a1 --cutoff 2024-08-19T19:00:00Z --competition epl --policy-version p1-strict-v1
+ Container fra-p2-legacy-replay-importer-run-ad317f90528f Creating
+ Container fra-p2-legacy-replay-importer-run-ad317f90528f Created
+exit=0
+{"cutoff": "2024-08-19T19:00:00Z", "policy_version": "p1-strict-v1", "mode": "HISTORICAL_REPLAY", "namespace": "REAL", "result_count": 0, "availability_bases": [], "input_sha256": "6e53ddf99078c06e04e4a9e749f75d9511d04e5704e2ac13f081a786c7d0ab06", "target_schedule_ref": "9bc51427-bc9f-428a-a003-ddb10529bf72", "input_refs": [], "runtime": {"elapsed_seconds": 0.232296, "peak_process_rss_kib": 71712}}
++ dc run --no-deps --rm -T importer pit-inspect --match-id b3468aaf-cb85-4558-984b-2828c90991a1 --cutoff 2024-08-19T19:00:00Z --competition epl --policy-version p1-v1
+ Container fra-p2-legacy-replay-importer-run-d287a3f9ee7f Creating
+ Container fra-p2-legacy-replay-importer-run-d287a3f9ee7f Created
+exit=0
+{"cutoff": "2024-08-19T19:00:00Z", "policy_version": "p1-v1", "mode": "HISTORICAL_REPLAY", "namespace": "REAL", "result_count": 16, "availability_bases": ["CONSERVATIVE_ASSUMPTION"], "input_sha256": "5b3463599f5866f44d3d575f34adaedfbca620e9e52d9afa8c0e86a65c5f203b", "target_schedule_ref": "9bc51427-bc9f-428a-a003-ddb10529bf72", "input_refs": ["f9a0171f-d267-4ef7-b302-91657e938cd6", "81389962-bcf9-4974-93a0-b8279ce193e9", "975babdc-4ff0-4bc4-af1d-1ef1ef827a7c", "892d515f-bd69-4537-82e0-0cd1acbd82e4", "0658b606-f592-4d2a-bc52-07458e3d7ccf", "94266abb-7c35-43de-9be0-79244f797c04", "8c5be31a-794b-4d27-9d87-51ff9caa2093", "c0669b93-bd02-4d5f-8751-6ea5e6cf3b15", "145d8bff-5f61-4705-9d67-6d425d05f26d", "62022b99-f144-4c15-bb38-5a516418b179", "e8da1654-61bd-4296-b74d-e71d69fa4fd1", "f88aef52-40c3-4538-a12c-844766165408", "f1d9ac5c-0bbd-4cdd-ab56-05d8ee7789b7", "09f2dd89-1bf5-40b8-9241-322f5f35e379", "353a9759-12ae-456d-ac14-5edb1965a07b", "07667a8b-498e-496f-b4fa-4edd7a28a310"], "runtime": {"elapsed_seconds": 0.274267, "peak_process_rss_kib": 71636}}
++ dc run --no-deps --rm -T importer pit-inspect --match-id b3468aaf-cb85-4558-984b-2828c90991a1 --cutoff 2024-08-19T19:00:00Z --competition epl --policy-version p1-v1
+ Container fra-p2-legacy-replay-importer-run-e91cabdb684f Creating
+ Container fra-p2-legacy-replay-importer-run-e91cabdb684f Created
+exit=0
+{"cutoff": "2024-08-19T19:00:00Z", "policy_version": "p1-v1", "mode": "HISTORICAL_REPLAY", "namespace": "REAL", "result_count": 16, "availability_bases": ["CONSERVATIVE_ASSUMPTION"], "input_sha256": "5b3463599f5866f44d3d575f34adaedfbca620e9e52d9afa8c0e86a65c5f203b", "target_schedule_ref": "9bc51427-bc9f-428a-a003-ddb10529bf72", "input_refs": ["f9a0171f-d267-4ef7-b302-91657e938cd6", "81389962-bcf9-4974-93a0-b8279ce193e9", "975babdc-4ff0-4bc4-af1d-1ef1ef827a7c", "892d515f-bd69-4537-82e0-0cd1acbd82e4", "0658b606-f592-4d2a-bc52-07458e3d7ccf", "94266abb-7c35-43de-9be0-79244f797c04", "8c5be31a-794b-4d27-9d87-51ff9caa2093", "c0669b93-bd02-4d5f-8751-6ea5e6cf3b15", "145d8bff-5f61-4705-9d67-6d425d05f26d", "62022b99-f144-4c15-bb38-5a516418b179", "e8da1654-61bd-4296-b74d-e71d69fa4fd1", "f88aef52-40c3-4538-a12c-844766165408", "f1d9ac5c-0bbd-4cdd-ab56-05d8ee7789b7", "09f2dd89-1bf5-40b8-9241-322f5f35e379", "353a9759-12ae-456d-ac14-5edb1965a07b", "07667a8b-498e-496f-b4fa-4edd7a28a310"], "runtime": {"elapsed_seconds": 0.35897, "peak_process_rss_kib": 71636}}
+repeat input_sha256 matched
++ dc run --no-deps --rm -T importer pit-inspect --match-id b3468aaf-cb85-4558-984b-2828c90991a1 --cutoff 2024-08-19T19:00:00Z --competition epl --mode LIVE
+ Container fra-p2-legacy-replay-importer-run-57ef6294699e Creating
+ Container fra-p2-legacy-replay-importer-run-57ef6294699e Created
+
+exit=2
+{"error_code": "PIT_UNKNOWN_TARGET_SCHEDULE", "fields": []}
++ dc run --no-deps --rm -T importer pit-inspect --match-id b3468aaf-cb85-4558-984b-2828c90991a1 --cutoff 2024-08-19T19:00:00.000001Z
+ Container fra-p2-legacy-replay-importer-run-a6dd2596a6a8 Creating
+ Container fra-p2-legacy-replay-importer-run-a6dd2596a6a8 Created
+
+exit=2
+{"error_code": "PIT_AFTER_KICKOFF", "fields": []}

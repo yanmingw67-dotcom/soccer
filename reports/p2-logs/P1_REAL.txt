@@ -1,0 +1,248 @@
++ env TZ=Asia/Shanghai date +%Y-%m-%d %H:%M:%S %Z
+2026-11-29 19:15:27 CST
+exit=0
++ python3.12 scripts/p1_openfootball.py data/p2/legacy-replay
+{"season": "2023-24", "raw_csv_lines": 380, "teams": 20, "goals": 1246, "upstream_sha256": "03e13eafbf78dfe00d7e89dd3bf6643986eb6e8fd86c7664aeb8c5bc0bed88d0", "csv_sha256": "100e58f2c6c73ab8da5f6af6770b4054ad066b07f75838c51c07f0247670003a", "conservative_allowlist": 9}
+{"season": "2024-25", "raw_csv_lines": 380, "teams": 20, "goals": 1115, "upstream_sha256": "c3d18f552d83382cd4b6b21127adbbfe38e7f8618ddc979fb5404f2df07d0a75", "csv_sha256": "a0c328b6d480e00a179a9eb6ade247316c7e8716e6d70ace6b24c7f789839a26", "conservative_allowlist": 10}
+exit=0
++ cmp docs/sources/2023-24.manifest.json data/p2/legacy-replay/2023-24.manifest.json
+exit=0
++ cmp docs/sources/2024-25.manifest.json data/p2/legacy-replay/2024-25.manifest.json
+exit=0
++ dc up -d --build --wait --wait-timeout 90 api
+ Image fra-p1-api:local Building
+ Image fra-p1-api:local Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.15kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.20kB done
+#2 DONE 0.1s
+
+#3 [migrate internal] load metadata for ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc
+#3 DONE 0.0s
+
+#4 [migrate internal] load metadata for docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+#4 DONE 0.0s
+
+#5 [migrate internal] load .dockerignore
+#5 transferring context: 163B 0.0s done
+#5 DONE 0.0s
+
+#6 [migrate internal] load build context
+#6 transferring context: 3.64kB 0.0s done
+#6 DONE 0.0s
+
+#7 [api uv-tools 1/1] FROM ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc
+#7 resolve ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc 0.0s done
+#7 DONE 0.0s
+
+#8 [api base 1/5] FROM docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+#8 resolve docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e 0.0s done
+#8 DONE 0.0s
+
+#9 [migrate base 3/5] WORKDIR /app
+#9 CACHED
+
+#10 [migrate base 4/5] RUN groupadd --gid 10001 fra && useradd --uid 10001 --gid fra --no-create-home fra     && install -d -m 0700 -o fra -g fra /var/lib/fra/raw
+#10 CACHED
+
+#11 [migrate base 5/5] COPY pyproject.toml uv.lock .python-version ./
+#11 CACHED
+
+#12 [migrate runtime 1/3] RUN uv sync --locked --no-dev
+#12 CACHED
+
+#13 [migrate runtime 2/3] COPY alembic.ini ./
+#13 CACHED
+
+#14 [migrate base 2/5] COPY --from=uv-tools /uv /usr/local/bin/uv
+#14 CACHED
+
+#15 [migrate runtime 3/3] COPY backend ./backend
+#15 CACHED
+
+#14 [api base 2/5] COPY --from=uv-tools /uv /usr/local/bin/uv
+#14 CACHED
+
+#9 [api base 3/5] WORKDIR /app
+#9 CACHED
+
+#11 [api base 5/5] COPY pyproject.toml uv.lock .python-version ./
+#11 CACHED
+
+#12 [api runtime 1/3] RUN uv sync --locked --no-dev
+#12 CACHED
+
+#13 [api runtime 2/3] COPY alembic.ini ./
+#13 CACHED
+
+#10 [api base 4/5] RUN groupadd --gid 10001 fra && useradd --uid 10001 --gid fra --no-create-home fra     && install -d -m 0700 -o fra -g fra /var/lib/fra/raw
+#10 CACHED
+
+#16 [migrate] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:e7cc8501c0d5fa2b193e5024aa408ee44eb4b01353c6c730899aae2f85861990 0.0s done
+#16 exporting config sha256:02eb31efedddb11a9995686e8ac75a8d11efcf35e96e6511942d59e88a10c7e8 0.0s done
+#16 exporting attestation manifest sha256:a4c703e6ca5cad6fc430f57835e6999ee664a232f871c91ff82e8e114f5df761 0.0s done
+#16 exporting manifest list sha256:1415e43e653e913b18e9383247c2fc58db6048b410118f8afd98b1fd407a7e85 0.0s done
+#16 naming to docker.io/library/fra-p1-api:local done
+#16 unpacking to docker.io/library/fra-p1-api:local
+#16 unpacking to docker.io/library/fra-p1-api:local done
+#16 DONE 0.2s
+
+#17 [api] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:57263c6b15647fa7c848bd22c2e4fc3643a3ae6613d2c3ad6bf8c1f5fb11ed8b 0.0s done
+#17 exporting config sha256:e597d8812f43b3ebb629e73dd7483614858c14e5a815aa5d03a4c0d400f73338 0.0s done
+#17 exporting attestation manifest sha256:05529fd7eb654bd907891dd592cbb7aa30a623f7dccfb1d67531217df81a7a11 0.0s done
+#17 exporting manifest list sha256:b10e11374e3f96d82046e87517430469767e393d01a68a52060cc68df00c855b 0.0s done
+#17 naming to docker.io/library/fra-p1-api:local done
+#17 unpacking to docker.io/library/fra-p1-api:local done
+#17 DONE 0.1s
+
+#18 [api] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#19 [migrate] resolving provenance for metadata file
+#19 DONE 0.0s
+ Image fra-p1-api:local Built
+ Image fra-p1-api:local Built
+ Network fra-p2-legacy-replay_default Creating
+ Network fra-p2-legacy-replay_default Created
+ Volume fra-p2-legacy-replay_postgres_data Creating
+ Volume fra-p2-legacy-replay_postgres_data Created
+ Container fra-p2-legacy-replay-postgres-1 Creating
+ Container fra-p2-legacy-replay-postgres-1 Created
+ Container fra-p2-legacy-replay-migrate-1 Creating
+ Container fra-p2-legacy-replay-migrate-1 Created
+ Container fra-p2-legacy-replay-api-1 Creating
+ Container fra-p2-legacy-replay-api-1 Created
+ Container fra-p2-legacy-replay-postgres-1 Starting
+ Container fra-p2-legacy-replay-postgres-1 Started
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Starting
+ Container fra-p2-legacy-replay-migrate-1 Started
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-migrate-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Exited
+ Container fra-p2-legacy-replay-api-1 Starting
+ Container fra-p2-legacy-replay-api-1 Started
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-migrate-1 Waiting
+ Container fra-p2-legacy-replay-api-1 Waiting
+ Container fra-p2-legacy-replay-migrate-1 Exited
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-api-1 Healthy
+exit=0
++ dc run --rm -T importer source-register --source /input/openfootball.json
+ Volume fra-p2-legacy-replay_raw_data Creating
+ Volume fra-p2-legacy-replay_raw_data Created
+ Container fra-p2-legacy-replay-postgres-1 Running
+ Container fra-p2-legacy-replay-migrate-1 Recreate
+ Container fra-p2-legacy-replay-migrate-1 Recreated
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Starting
+ Container fra-p2-legacy-replay-migrate-1 Started
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-migrate-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Exited
+ Container fra-p2-legacy-replay-importer-run-8dc30c6d276a Creating
+ Container fra-p2-legacy-replay-importer-run-8dc30c6d276a Created
+{"source_id":"d11e1d52-f0e3-4641-b654-ceb73df74e6f"}
+exit=0
++ dc run --rm -T importer import --manifest /input/2023-24.manifest.json --file /input/2023-24.csv --upstream /input/2023-24.json --observed-at 2026-11-29T09:39:41Z --fetched-at 2026-11-29T09:39:41Z
+ Container fra-p2-legacy-replay-postgres-1 Running
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Starting
+ Container fra-p2-legacy-replay-migrate-1 Started
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-migrate-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Exited
+ Container fra-p2-legacy-replay-importer-run-fed77bca8d5b Creating
+ Container fra-p2-legacy-replay-importer-run-fed77bca8d5b Created
+{"timestamp": "2026-11-29T11:15:48.316033+00:00", "level": "INFO", "event": "import_finished", "batch_id": "426880d2-fd43-4509-bad0-2d352bef844d", "source_key": "openfootball", "counts": {"source_rows": 380, "raw_rows": 380, "parsed": 380, "rejected": 0, "duplicate": 0, "created": 380, "existing": 0, "revised": 0}}
+{"batch_id":"426880d2-fd43-4509-bad0-2d352bef844d","competition":"epl","complete_pair_grid":true,"counts":{"created":380,"duplicate":0,"existing":0,"parsed":380,"raw_rows":380,"rejected":0,"revised":0,"source_rows":380},"expected_matches":380,"first_local_date":"2023-08-11","issues":{},"last_local_date":"2024-05-19","mapping_version":"epl-openfootball-1","missing_matches":0,"namespace":"REAL","parser_version":"1","pit_availability_bases":{"CONSERVATIVE_ASSUMPTION":9},"pit_exclusions":{"non_regulation_or_missing_score":0,"unknown_result_availability":371},"pit_results_with_availability":9,"raw_sha256":"100e58f2c6c73ab8da5f6af6770b4054ad066b07f75838c51c07f0247670003a","reused":false,"runtime":{"elapsed_seconds":1.832253,"peak_process_rss_kib":72756},"score_complete":380,"score_coverage":1.0,"season":"2023-24","snapshot_sha256":"d75d0f7fb8b847287da2d8f81d7262449963cf2f9e48fd8cfef1534ce599f1dc","source_key":"openfootball","standard_matches":380,"status":{"FINISHED":380},"teams":20,"time_precision":{"MINUTE":380},"timezone":"Europe/London","version":1}
+exit=0
++ dc run --rm -T importer import --manifest /input/2023-24.manifest.json --file /input/2023-24.csv --upstream /input/2023-24.json --observed-at 2026-11-29T09:39:41Z --fetched-at 2026-11-29T09:39:41Z
+ Container fra-p2-legacy-replay-postgres-1 Running
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Starting
+ Container fra-p2-legacy-replay-migrate-1 Started
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-migrate-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Exited
+ Container fra-p2-legacy-replay-importer-run-19dd3a39a044 Creating
+ Container fra-p2-legacy-replay-importer-run-19dd3a39a044 Created
+{"batch_id":"426880d2-fd43-4509-bad0-2d352bef844d","competition":"epl","complete_pair_grid":true,"counts":{"created":380,"duplicate":0,"existing":0,"parsed":380,"raw_rows":380,"rejected":0,"revised":0,"source_rows":380},"expected_matches":380,"first_local_date":"2023-08-11","issues":{},"last_local_date":"2024-05-19","mapping_version":"epl-openfootball-1","missing_matches":0,"namespace":"REAL","parser_version":"1","pit_availability_bases":{"CONSERVATIVE_ASSUMPTION":9},"pit_exclusions":{"non_regulation_or_missing_score":0,"unknown_result_availability":371},"pit_results_with_availability":9,"raw_sha256":"100e58f2c6c73ab8da5f6af6770b4054ad066b07f75838c51c07f0247670003a","reused":true,"runtime":{"elapsed_seconds":0.210544,"peak_process_rss_kib":72100},"score_complete":380,"score_coverage":1.0,"season":"2023-24","snapshot_sha256":"d75d0f7fb8b847287da2d8f81d7262449963cf2f9e48fd8cfef1534ce599f1dc","source_key":"openfootball","standard_matches":380,"status":{"FINISHED":380},"teams":20,"time_precision":{"MINUTE":380},"timezone":"Europe/London","version":1}
+exit=0
++ dc run --rm -T importer import --manifest /input/2024-25.manifest.json --file /input/2024-25.csv --upstream /input/2024-25.json --observed-at 2026-11-29T09:39:41Z --fetched-at 2026-11-29T09:39:41Z
+ Container fra-p2-legacy-replay-postgres-1 Running
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Starting
+ Container fra-p2-legacy-replay-migrate-1 Started
+ Container fra-p2-legacy-replay-migrate-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Exited
+ Container fra-p2-legacy-replay-importer-run-c3703ec71e20 Creating
+ Container fra-p2-legacy-replay-importer-run-c3703ec71e20 Created
+{"timestamp": "2026-11-29T11:15:59.441043+00:00", "level": "INFO", "event": "import_finished", "batch_id": "35db425b-c727-455b-ac1b-75998bb6c469", "source_key": "openfootball", "counts": {"source_rows": 380, "raw_rows": 380, "parsed": 380, "rejected": 0, "duplicate": 0, "created": 380, "existing": 0, "revised": 0}}
+{"batch_id":"35db425b-c727-455b-ac1b-75998bb6c469","competition":"epl","complete_pair_grid":true,"counts":{"created":380,"duplicate":0,"existing":0,"parsed":380,"raw_rows":380,"rejected":0,"revised":0,"source_rows":380},"expected_matches":380,"first_local_date":"2024-08-16","issues":{},"last_local_date":"2025-05-25","mapping_version":"epl-openfootball-1","missing_matches":0,"namespace":"REAL","parser_version":"1","pit_availability_bases":{"CONSERVATIVE_ASSUMPTION":10},"pit_exclusions":{"non_regulation_or_missing_score":0,"unknown_result_availability":370},"pit_results_with_availability":10,"raw_sha256":"a0c328b6d480e00a179a9eb6ade247316c7e8716e6d70ace6b24c7f789839a26","reused":false,"runtime":{"elapsed_seconds":1.832463,"peak_process_rss_kib":72752},"score_complete":380,"score_coverage":1.0,"season":"2024-25","snapshot_sha256":"21c0188ea341afa22a0bfdc8da9cd4c2abc4ef40722895e9054e50413f9fbc94","source_key":"openfootball","standard_matches":380,"status":{"FINISHED":380},"teams":20,"time_precision":{"MINUTE":380},"timezone":"Europe/London","version":1}
+exit=0
++ dc run --rm -T importer import --manifest /input/2024-25.manifest.json --file /input/2024-25.csv --upstream /input/2024-25.json --observed-at 2026-11-29T09:39:41Z --fetched-at 2026-11-29T09:39:41Z
+ Container fra-p2-legacy-replay-postgres-1 Running
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Starting
+ Container fra-p2-legacy-replay-migrate-1 Started
+ Container fra-p2-legacy-replay-migrate-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Exited
+ Container fra-p2-legacy-replay-importer-run-f0d77ef1c2d9 Creating
+ Container fra-p2-legacy-replay-importer-run-f0d77ef1c2d9 Created
+{"batch_id":"35db425b-c727-455b-ac1b-75998bb6c469","competition":"epl","complete_pair_grid":true,"counts":{"created":380,"duplicate":0,"existing":0,"parsed":380,"raw_rows":380,"rejected":0,"revised":0,"source_rows":380},"expected_matches":380,"first_local_date":"2024-08-16","issues":{},"last_local_date":"2025-05-25","mapping_version":"epl-openfootball-1","missing_matches":0,"namespace":"REAL","parser_version":"1","pit_availability_bases":{"CONSERVATIVE_ASSUMPTION":10},"pit_exclusions":{"non_regulation_or_missing_score":0,"unknown_result_availability":370},"pit_results_with_availability":10,"raw_sha256":"a0c328b6d480e00a179a9eb6ade247316c7e8716e6d70ace6b24c7f789839a26","reused":true,"runtime":{"elapsed_seconds":0.222905,"peak_process_rss_kib":71980},"score_complete":380,"score_coverage":1.0,"season":"2024-25","snapshot_sha256":"21c0188ea341afa22a0bfdc8da9cd4c2abc4ef40722895e9054e50413f9fbc94","source_key":"openfootball","standard_matches":380,"status":{"FINISHED":380},"teams":20,"time_precision":{"MINUTE":380},"timezone":"Europe/London","version":1}
+exit=0
++ read_db SELECT s.season_key,count(*),sum(r.goals_home+r.goals_away),
+  count(*) FILTER (WHERE r.availability_basis='CONSERVATIVE_ASSUMPTION')
+  FROM fra.match_results r JOIN fra.matches m ON (m.namespace,m.id)=(r.namespace,r.match_id)
+  JOIN fra.seasons s ON (s.namespace,s.id)=(m.namespace,m.season_id)
+  WHERE r.namespace='REAL' GROUP BY s.season_key ORDER BY s.season_key
+2023-24|380|1246|9
+2024-25|380|1115|10
+exit=0
++ read_db SELECT namespace,count(*) FROM fra.raw_records GROUP BY namespace ORDER BY namespace
+REAL|760
+exit=0
++ python3.12 scripts/p1_audit.py data/p2/legacy-replay 127.0.0.1:55035 data/p2/legacy-replay/sample-audit.csv
+{"season": "2023-24", "api_match_count": 380, "samples": 16, "automated_differences": 0, "human_review_status": "PENDING_HUMAN"}
+{"season": "2024-25", "api_match_count": 380, "samples": 16, "automated_differences": 0, "human_review_status": "PENDING_HUMAN"}
+exit=0
++ dc run --rm -T importer source-inspect --source-key openfootball
+ Container fra-p2-legacy-replay-postgres-1 Running
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Starting
+ Container fra-p2-legacy-replay-migrate-1 Started
+ Container fra-p2-legacy-replay-postgres-1 Waiting
+ Container fra-p2-legacy-replay-migrate-1 Waiting
+ Container fra-p2-legacy-replay-postgres-1 Healthy
+ Container fra-p2-legacy-replay-migrate-1 Exited
+ Container fra-p2-legacy-replay-importer-run-1ebea5114338 Creating
+ Container fra-p2-legacy-replay-importer-run-1ebea5114338 Created
+{"items":[{"allowed_use":"CC0-1.0. Local historical research and limited audit evidence. FRA keeps full source files off GitHub.","coverage":"This FRA registration covers English Premier League 2023/24 and 2024/25 regular full-time results.","enabled":true,"id":"d11e1d52-f0e3-4641-b654-ceb73df74e6f","name":"OpenFootball football.json","namespace":"REAL","source_key":"openfootball","terms_ref":"https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/LICENSE.md","terms_status":"APPROVED","verified_at":"2026-11-29 09:36:00+00:00"}],"limit":50,"namespace":"REAL","next_offset":null,"offset":0}
+exit=0
++ env TZ=Asia/Shanghai date +%Y-%m-%d %H:%M:%S %Z
+2026-11-29 19:16:10 CST
+exit=0

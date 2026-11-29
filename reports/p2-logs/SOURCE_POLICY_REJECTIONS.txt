@@ -1,0 +1,25 @@
++ importer import --manifest /input/rejection/unreviewed.json --file /input/expansion/bundesliga-2024-25.csv --upstream /input/expansion/bundesliga-2024-25.json
+ Container fra-p1-real-final-importer-run-4565b6d30d4f Creating
+ Container fra-p1-real-final-importer-run-4565b6d30d4f Created
+
+exit=2 {"error_code":"P2_OPENFOOTBALL_SCOPE_NOT_AUTHORIZED","fields":[]}
++ importer import --manifest /input/rejection/manifest-change.json --file /input/expansion/bundesliga-2024-25.csv --upstream /input/expansion/bundesliga-2024-25.json
+ Container fra-p1-real-final-importer-run-f73bb7a3edd7 Creating
+ Container fra-p1-real-final-importer-run-f73bb7a3edd7 Created
+
+exit=2 {"error_code":"P2_OPENFOOTBALL_SCOPE_NOT_AUTHORIZED","fields":[]}
++ importer import --manifest /input/rejection/original.json --file /input/rejection/changed.csv --upstream /input/expansion/bundesliga-2024-25.json
+ Container fra-p1-real-final-importer-run-6653f2733581 Creating
+ Container fra-p1-real-final-importer-run-6653f2733581 Created
+
+exit=2 {"error_code":"CSV_HASH_MISMATCH","fields":[]}
++ importer import --manifest /input/rejection/original.json --file /input/expansion/bundesliga-2024-25.csv --upstream /input/rejection/changed.upstream
+ Container fra-p1-real-final-importer-run-60eb710091c6 Creating
+ Container fra-p1-real-final-importer-run-60eb710091c6 Created
+
+exit=2 {"error_code":"UPSTREAM_HASH_MISMATCH","fields":[]}
++ research predict --competition bundesliga --policy p1-v1 --family B0 --match-id ef2addae-b5ec-4d58-bf19-a9ca3ac6a36e --cutoff 2024-11-01 19:30:00+00:00 --receipts /research-docs/sources/p2-public-push-receipts.json --code-commit ffc1536d2c36f0d39c02cbfd4b0444ce93049e0d
+ Container fra-p1-real-final-research-run-51e999144cfe Creating
+ Container fra-p1-real-final-research-run-51e999144cfe Created
+
+exit=2 {"error_code":"PIT_D2_NOT_APPROVED","fields":[]}

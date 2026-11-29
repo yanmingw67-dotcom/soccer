@@ -1,0 +1,383 @@
+Isolated Compose project: fra-p1-d9366e555918
++ dc config --quiet
+exit=0
++ dc build api verify
+ Image fra-p1-api:local Building
+ Image fra-p1-verify:local Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.67kB done
+#1 DONE 0.0s
+
+#2 [verify internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.20kB done
+#2 DONE 0.0s
+
+#3 [verify internal] load metadata for docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+#3 DONE 0.0s
+
+#4 [api internal] load metadata for ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc
+#4 DONE 0.0s
+
+#5 [verify internal] load .dockerignore
+#5 transferring context: 163B done
+#5 DONE 0.0s
+
+#6 [api internal] load build context
+#6 transferring context: 3.64kB 0.0s done
+#6 DONE 0.0s
+
+#7 [verify internal] load build context
+#7 transferring context: 81.38kB 0.0s done
+#7 DONE 0.0s
+
+#8 [verify uv-tools 1/1] FROM ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc
+#8 resolve ghcr.io/astral-sh/uv:0.12.18@sha256:3adc3706091ce7c2fe595e669628caedd6d951551b92b258b7e7dbe06d9440bc 0.0s done
+#8 DONE 0.0s
+
+#9 [verify base 1/5] FROM docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+#9 resolve docker.io/library/python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e 0.0s done
+#9 DONE 0.0s
+
+#10 [verify base 5/5] COPY pyproject.toml uv.lock .python-version ./
+#10 CACHED
+
+#11 [verify verification 1/4] RUN uv sync --locked
+#11 CACHED
+
+#12 [api runtime 2/3] COPY alembic.ini ./
+#12 CACHED
+
+#13 [verify base 4/5] RUN groupadd --gid 10001 fra && useradd --uid 10001 --gid fra --no-create-home fra     && install -d -m 0700 -o fra -g fra /var/lib/fra/raw
+#13 CACHED
+
+#14 [verify base 3/5] WORKDIR /app
+#14 CACHED
+
+#15 [api runtime 1/3] RUN uv sync --locked --no-dev
+#15 CACHED
+
+#16 [verify base 2/5] COPY --from=uv-tools /uv /usr/local/bin/uv
+#16 CACHED
+
+#17 [api base 5/5] COPY pyproject.toml uv.lock .python-version ./
+#17 CACHED
+
+#18 [verify verification 2/4] COPY alembic.ini ./
+#18 CACHED
+
+#19 [api runtime 3/3] COPY backend ./backend
+#19 CACHED
+
+#20 [api] exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:74f3d821b3d446a310ee0bae1f486acf856a0b1fd4d7a89df81e1fd4eb8ab885 0.0s done
+#20 exporting config sha256:e213a15ffce9b8ef30981aa69f590a87ea01e0d94c1704f3ea9ccca9abf51dd1
+#20 exporting config sha256:e213a15ffce9b8ef30981aa69f590a87ea01e0d94c1704f3ea9ccca9abf51dd1 0.0s done
+#20 exporting attestation manifest sha256:e7e63863807ff43ff25a578de31dec19528619f6727d2c9eebea6026f8f553c0 0.0s done
+#20 exporting manifest list sha256:1d5403531783b3f0ec899657f94b06343b4b49aa45ee0e4f78dc3a5b083c428d 0.0s done
+#20 naming to docker.io/library/fra-p1-api:local done
+#20 unpacking to docker.io/library/fra-p1-api:local 0.0s done
+#20 DONE 0.2s
+
+#21 [verify verification 3/4] COPY backend ./backend
+#21 DONE 0.0s
+
+#22 [verify verification 4/4] COPY tests ./tests
+#22 DONE 0.1s
+
+#23 [verify] exporting to image
+#23 exporting layers 0.1s done
+#23 exporting manifest sha256:7ae31808eea2c14e32c8b444e1cb4a45e9e5c201e9665753ffe626b21f5d67b9 0.1s done
+#23 exporting config sha256:f394ca81ac83f54bceedab4d815faa0d6a703ec858773c1b9f0adebc25706359 0.0s done
+#23 exporting attestation manifest sha256:fa62d2a71ba653557f22c919bef067fbcc49743ef3c9d5ac11650e08c32e0ed7 0.0s done
+#23 exporting manifest list sha256:76f5b70f87d6a9494765fb19106e25358bbfd7e635bde6f9a5a85dde3947b528 0.0s done
+#23 naming to docker.io/library/fra-p1-verify:local done
+#23 unpacking to docker.io/library/fra-p1-verify:local 0.1s done
+#23 DONE 0.5s
+
+#24 [api] resolving provenance for metadata file
+#24 DONE 0.0s
+
+#25 [verify] resolving provenance for metadata file
+#25 DONE 0.0s
+ Image fra-p1-api:local Built
+ Image fra-p1-verify:local Built
+exit=0
++ dc run --rm -T verify
+ Network fra-p1-d9366e555918_default Creating
+ Network fra-p1-d9366e555918_default Created
+ Volume fra-p1-d9366e555918_postgres_data Creating
+ Volume fra-p1-d9366e555918_postgres_data Created
+ Volume fra-p1-d9366e555918_raw_data Creating
+ Volume fra-p1-d9366e555918_raw_data Created
+ Container fra-p1-d9366e555918-postgres-1 Creating
+ Container fra-p1-d9366e555918-postgres-1 Created
+ Container fra-p1-d9366e555918-postgres-1 Starting
+ Container fra-p1-d9366e555918-postgres-1 Started
+ Container fra-p1-d9366e555918-postgres-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Healthy
+ Container fra-p1-d9366e555918-verify-run-576040702e89 Creating
+ Container fra-p1-d9366e555918-verify-run-576040702e89 Created
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /app/.venv/bin/python
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 39 items
+
+tests/integration/test_postgres.py::test_upgrade_empty_database_to_current_head PASSED [  2%]
+tests/integration/test_postgres.py::test_real_postgresql_ready_utc_and_api_permissions PASSED [  5%]
+tests/integration/test_postgres.py::test_ready_returns_503_for_unavailable_postgres PASSED [  7%]
+tests/integration/test_postgres.py::test_transaction_commit_and_rollback PASSED [ 10%]
+tests/integration/test_p1_history.py::test_D02_idempotent_consecutive_and_concurrent PASSED [ 12%]
+tests/integration/test_p1_history.py::test_D03_raw_duplicates_and_equivalent_files PASSED [ 15%]
+tests/integration/test_p1_history.py::test_D04_ambiguous_and_reviewed_aliases PASSED [ 17%]
+tests/integration/test_p1_history.py::test_D05_reschedule_keeps_id_and_unknown_replay_is_quarantined PASSED [ 20%]
+tests/integration/test_p1_history.py::test_D06_invalid_rows_and_file_errors_leave_no_half_results PASSED [ 23%]
+tests/integration/test_p1_history.py::test_D07_non_regulation_statuses_and_zero_zero PASSED [ 25%]
+tests/integration/test_p1_history.py::test_D09_safe_failures_abort_and_resume PASSED [ 28%]
+tests/integration/test_p1_history.py::test_D10_constraints_and_immutable_evidence PASSED [ 30%]
+tests/integration/test_p1_history.py::test_PIT01_exact_boundary_and_late_publication PASSED [ 33%]
+tests/integration/test_p1_history.py::test_PIT02_target_labels_and_observations_never_enter PASSED [ 35%]
+tests/integration/test_p1_history.py::test_PIT03_same_day_date_precision_and_future_events PASSED [ 38%]
+tests/integration/test_p1_history.py::test_PIT04_conservative_bound_and_unknown_publication PASSED [ 41%]
+tests/integration/test_p1_history.py::test_PIT05_revisions_and_actual_first_observation PASSED [ 43%]
+tests/integration/test_p1_history.py::test_PIT06_live_requires_actual_observation PASSED [ 46%]
+tests/integration/test_p1_history.py::test_PIT07_future_changes_do_not_alter_frozen_hash PASSED [ 48%]
+tests/integration/test_p1_history.py::test_PIT08_categories_and_after_kickoff_refused PASSED [ 51%]
+tests/integration/test_p1_history.py::test_PIT09_ties_missing_provenance_and_unknown_target_state PASSED [ 53%]
+tests/integration/test_p1_history.py::test_API01_filter_pagination_and_traceability PASSED [ 56%]
+tests/integration/test_p1_history.py::test_D09_persist_raw_for_compose_recreation PASSED [ 58%]
+tests/integration/test_p1_history.py::test_D01_unapproved_source_cannot_write_real PASSED [ 61%]
+tests/integration/test_p1_history.py::test_PIT05_future_forged_revision_cannot_shadow_prior_result PASSED [ 64%]
+tests/integration/test_p1_evidence.py::test_R01_R04_late_evidence_keeps_unknown_raw_frozen_refs_and_real_observation PASSED [ 66%]
+tests/integration/test_p1_evidence.py::test_R02_schedule_and_result_evidence_are_independent PASSED [ 69%]
+tests/integration/test_p1_evidence.py::test_R04_exclusions_take_precedence_and_preserve_old_refs[RESCHEDULED] PASSED [ 71%]
+tests/integration/test_p1_evidence.py::test_R04_exclusions_take_precedence_and_preserve_old_refs[DISPUTED] PASSED [ 74%]
+tests/integration/test_p1_evidence.py::test_R04_exclusions_take_precedence_and_preserve_old_refs[REPLAY] PASSED [ 76%]
+tests/integration/test_p1_evidence.py::test_R04_exclusions_take_precedence_and_preserve_old_refs[CORRECTED] PASSED [ 79%]
+tests/integration/test_p1_evidence.py::test_R04_exclusions_take_precedence_and_preserve_old_refs[UNRESOLVED] PASSED [ 82%]
+tests/integration/test_p1_evidence.py::test_R04_reject_invalid_time_unapproved_source_and_score_correction PASSED [ 84%]
+tests/integration/test_p1_evidence.py::test_R04_subsequent_correction_retracts_d2_only_from_fresh_selection PASSED [ 87%]
+tests/integration/test_p2_research.py::test_t01_t02_t03_t04_same_match_future_same_kickoff_live_and_policy PASSED [ 89%]
+tests/integration/test_p2_research.py::test_t05_e02_revoke_and_correct_keep_old_frozen PASSED [ 92%]
+tests/integration/test_p2_research.py::test_db01_namespace_roles_and_db_immutability PASSED [ 94%]
+tests/integration/test_p2_research.py::test_db02_retry_concurrency_and_artifact_integrity PASSED [ 97%]
+tests/integration/test_p2_research.py::test_e02_unlabelled_and_nonsettled_prediction_is_retained PASSED [100%]
+
+============================= 39 passed in 10.56s ==============================
+exit=0
++ dc up -d --wait --wait-timeout 75 api
+ Container fra-p1-d9366e555918-postgres-1 Running
+ Container fra-p1-d9366e555918-migrate-1 Creating
+ Container fra-p1-d9366e555918-migrate-1 Created
+ Container fra-p1-d9366e555918-api-1 Creating
+ Container fra-p1-d9366e555918-api-1 Created
+ Container fra-p1-d9366e555918-postgres-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Healthy
+ Container fra-p1-d9366e555918-migrate-1 Starting
+ Container fra-p1-d9366e555918-migrate-1 Started
+ Container fra-p1-d9366e555918-postgres-1 Waiting
+ Container fra-p1-d9366e555918-migrate-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Healthy
+ Container fra-p1-d9366e555918-migrate-1 Exited
+ Container fra-p1-d9366e555918-api-1 Starting
+ Container fra-p1-d9366e555918-api-1 Started
+ Container fra-p1-d9366e555918-api-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Waiting
+ Container fra-p1-d9366e555918-migrate-1 Waiting
+ Container fra-p1-d9366e555918-migrate-1 Exited
+ Container fra-p1-d9366e555918-postgres-1 Healthy
+ Container fra-p1-d9366e555918-api-1 Healthy
+exit=0
++ dc ps -a
+NAME                             IMAGE                                                                                          COMMAND                  SERVICE    CREATED          STATUS                     PORTS
+fra-p1-d9366e555918-api-1        fra-p1-api:local                                                                               "python -m backend.a…"   api        8 seconds ago    Up 5 seconds (healthy)     127.0.0.1:55037->8000/tcp
+fra-p1-d9366e555918-migrate-1    fra-p1-api:local                                                                               "alembic upgrade head"   migrate    8 seconds ago    Exited (0) 5 seconds ago
+fra-p1-d9366e555918-postgres-1   postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7   "docker-entrypoint.s…"   postgres   26 seconds ago   Up 25 seconds (healthy)    5432/tcp
+exit=0
++ http /health/live 200 {"status":"live"}
+GET /health/live -> HTTP 200 {"status":"live"}
+exit=0
++ http /health/ready 200 {"status":"ready"}
+GET /health/ready -> HTTP 200 {"status":"ready"}
+exit=0
++ db_query SHOW server_version; SHOW timezone;
+17.12 (Debian 17.12-1.pgdg12+1)
+UTC
+exit=0
++ dc run --rm -T migrate alembic current
+ Container fra-p1-d9366e555918-postgres-1 Running
+ Container fra-p1-d9366e555918-postgres-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Healthy
+ Container fra-p1-d9366e555918-migrate-run-18e31f80167c Creating
+ Container fra-p1-d9366e555918-migrate-run-18e31f80167c Created
+{"timestamp": "2026-11-29T11:17:06.145624+00:00", "level": "INFO", "event": "migration_running"}
+{"timestamp": "2026-11-29T11:17:06.341264+00:00", "level": "INFO", "event": "log"}
+{"timestamp": "2026-11-29T11:17:06.341617+00:00", "level": "INFO", "event": "log"}
+0005_p2_test_roles (head)
+exit=0
++ check_revision
+PostgreSQL persisted revision: 0005_p2_test_roles
+exit=0
++ check_isolation
+PostgreSQL host port bindings: {}
+API UID: 10001
+PostgreSQL server UID: 999
+exit=0
++ dc run --rm -T importer raw-verify --namespace TEST --sha 8ec56a6d317ab3352714f6875124078a81b8f216f1641fede4ed47aa62c4b3aa
+ Container fra-p1-d9366e555918-postgres-1 Running
+ Container fra-p1-d9366e555918-postgres-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Healthy
+ Container fra-p1-d9366e555918-migrate-1 Starting
+ Container fra-p1-d9366e555918-migrate-1 Started
+ Container fra-p1-d9366e555918-postgres-1 Waiting
+ Container fra-p1-d9366e555918-migrate-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Healthy
+ Container fra-p1-d9366e555918-migrate-1 Exited
+ Container fra-p1-d9366e555918-importer-run-541ebd3aa164 Creating
+ Container fra-p1-d9366e555918-importer-run-541ebd3aa164 Created
+{"byte_size":324,"namespace":"TEST","sha256":"8ec56a6d317ab3352714f6875124078a81b8f216f1641fede4ed47aa62c4b3aa"}
+exit=0
+PostgreSQL cluster identifier before recreation: 7713550798917926949
++ dc restart api
+ Container fra-p1-d9366e555918-api-1 Restarting
+ Container fra-p1-d9366e555918-api-1 Started
+exit=0
++ wait_ready
+curl: (52) Empty reply from server
+curl: (52) Empty reply from server
+GET /health/ready -> HTTP 200 {"status":"ready"}
+exit=0
++ dc stop postgres
+ Container fra-p1-d9366e555918-postgres-1 Stopping
+ Container fra-p1-d9366e555918-postgres-1 Stopped
+exit=0
++ http /health/live 200 {"status":"live"}
+GET /health/live -> HTTP 200 {"status":"live"}
+exit=0
++ http /health/ready 503 {"status":"not_ready"}
+GET /health/ready -> HTTP 503 {"status":"not_ready"}
+exit=0
++ dc logs --no-color api
+api-1  | {"timestamp": "2026-11-29T11:16:59.821952+00:00", "level": "INFO", "event": "api_starting"}
+api-1  | {"timestamp": "2026-11-29T11:17:00.073003+00:00", "level": "INFO", "event": "log"}
+api-1  | {"timestamp": "2026-11-29T11:17:00.073224+00:00", "level": "INFO", "event": "log"}
+api-1  | {"timestamp": "2026-11-29T11:17:00.075509+00:00", "level": "INFO", "event": "log"}
+api-1  | {"timestamp": "2026-11-29T11:17:00.075833+00:00", "level": "INFO", "event": "log"}
+api-1  | {"timestamp": "2026-11-29T11:17:13.453769+00:00", "level": "INFO", "event": "log"}
+api-1  | {"timestamp": "2026-11-29T11:17:13.555074+00:00", "level": "INFO", "event": "log"}
+api-1  | {"timestamp": "2026-11-29T11:17:13.557534+00:00", "level": "INFO", "event": "log"}
+api-1  | {"timestamp": "2026-11-29T11:17:13.557671+00:00", "level": "INFO", "event": "log"}
+api-1  | {"timestamp": "2026-11-29T11:17:15.859517+00:00", "level": "INFO", "event": "api_starting"}
+api-1  | {"timestamp": "2026-11-29T11:17:16.084560+00:00", "level": "INFO", "event": "log"}
+api-1  | {"timestamp": "2026-11-29T11:17:16.084652+00:00", "level": "INFO", "event": "log"}
+api-1  | {"timestamp": "2026-11-29T11:17:16.086132+00:00", "level": "INFO", "event": "log"}
+api-1  | {"timestamp": "2026-11-29T11:17:16.086344+00:00", "level": "INFO", "event": "log"}
+api-1  | {"timestamp": "2026-11-29T11:17:16.878366+00:00", "level": "WARNING", "event": "database_unavailable"}
+exit=0
++ dc up -d --wait --wait-timeout 60 postgres
+ Container fra-p1-d9366e555918-postgres-1 Starting
+ Container fra-p1-d9366e555918-postgres-1 Started
+ Container fra-p1-d9366e555918-postgres-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Healthy
+exit=0
++ wait_ready
+GET /health/ready -> HTTP 200 {"status":"ready"}
+exit=0
++ check_revision
+PostgreSQL persisted revision: 0005_p2_test_roles
+exit=0
++ dc down
+ Container fra-p1-d9366e555918-api-1 Stopping
+ Container fra-p1-d9366e555918-api-1 Stopped
+ Container fra-p1-d9366e555918-api-1 Removing
+ Container fra-p1-d9366e555918-api-1 Removed
+ Container fra-p1-d9366e555918-migrate-1 Stopping
+ Container fra-p1-d9366e555918-migrate-1 Stopped
+ Container fra-p1-d9366e555918-migrate-1 Removing
+ Container fra-p1-d9366e555918-migrate-1 Removed
+ Container fra-p1-d9366e555918-postgres-1 Stopping
+ Container fra-p1-d9366e555918-postgres-1 Stopped
+ Container fra-p1-d9366e555918-postgres-1 Removing
+ Container fra-p1-d9366e555918-postgres-1 Removed
+ Network fra-p1-d9366e555918_default Removing
+ Network fra-p1-d9366e555918_default Removed
+exit=0
++ docker volume inspect --format {{.Name}} fra-p1-d9366e555918_postgres_data
+fra-p1-d9366e555918_postgres_data
+exit=0
++ dc up -d --wait --wait-timeout 75 api
+ Network fra-p1-d9366e555918_default Creating
+ Network fra-p1-d9366e555918_default Created
+ Container fra-p1-d9366e555918-postgres-1 Creating
+ Container fra-p1-d9366e555918-postgres-1 Created
+ Container fra-p1-d9366e555918-migrate-1 Creating
+ Container fra-p1-d9366e555918-migrate-1 Created
+ Container fra-p1-d9366e555918-api-1 Creating
+ Container fra-p1-d9366e555918-api-1 Created
+ Container fra-p1-d9366e555918-postgres-1 Starting
+ Container fra-p1-d9366e555918-postgres-1 Started
+ Container fra-p1-d9366e555918-postgres-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Healthy
+ Container fra-p1-d9366e555918-migrate-1 Starting
+ Container fra-p1-d9366e555918-migrate-1 Started
+ Container fra-p1-d9366e555918-migrate-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Healthy
+ Container fra-p1-d9366e555918-migrate-1 Exited
+ Container fra-p1-d9366e555918-api-1 Starting
+ Container fra-p1-d9366e555918-api-1 Started
+ Container fra-p1-d9366e555918-migrate-1 Waiting
+ Container fra-p1-d9366e555918-api-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Waiting
+ Container fra-p1-d9366e555918-migrate-1 Exited
+ Container fra-p1-d9366e555918-postgres-1 Healthy
+ Container fra-p1-d9366e555918-api-1 Healthy
+exit=0
++ http /health/ready 200 {"status":"ready"}
+GET /health/ready -> HTTP 200 {"status":"ready"}
+exit=0
++ check_revision
+PostgreSQL persisted revision: 0005_p2_test_roles
+exit=0
++ check_cluster
+PostgreSQL cluster identifier after recreation: 7713550798917926949
+exit=0
++ docker volume inspect --format {{.Name}} fra-p1-d9366e555918_raw_data
+fra-p1-d9366e555918_raw_data
+exit=0
++ dc run --rm -T importer raw-verify --namespace TEST --sha 8ec56a6d317ab3352714f6875124078a81b8f216f1641fede4ed47aa62c4b3aa
+ Container fra-p1-d9366e555918-postgres-1 Running
+ Container fra-p1-d9366e555918-postgres-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Healthy
+ Container fra-p1-d9366e555918-migrate-1 Starting
+ Container fra-p1-d9366e555918-migrate-1 Started
+ Container fra-p1-d9366e555918-postgres-1 Waiting
+ Container fra-p1-d9366e555918-migrate-1 Waiting
+ Container fra-p1-d9366e555918-postgres-1 Healthy
+ Container fra-p1-d9366e555918-migrate-1 Exited
+ Container fra-p1-d9366e555918-importer-run-d3259776a188 Creating
+ Container fra-p1-d9366e555918-importer-run-d3259776a188 Created
+{"byte_size":324,"namespace":"TEST","sha256":"8ec56a6d317ab3352714f6875124078a81b8f216f1641fede4ed47aa62c4b3aa"}
+exit=0
++ dc down --volumes --remove-orphans
+ Container fra-p1-d9366e555918-api-1 Stopping
+ Container fra-p1-d9366e555918-api-1 Stopped
+ Container fra-p1-d9366e555918-api-1 Removing
+ Container fra-p1-d9366e555918-api-1 Removed
+ Container fra-p1-d9366e555918-migrate-1 Stopping
+ Container fra-p1-d9366e555918-migrate-1 Stopped
+ Container fra-p1-d9366e555918-migrate-1 Removing
+ Container fra-p1-d9366e555918-migrate-1 Removed
+ Container fra-p1-d9366e555918-postgres-1 Stopping
+ Container fra-p1-d9366e555918-postgres-1 Stopped
+ Container fra-p1-d9366e555918-postgres-1 Removing
+ Container fra-p1-d9366e555918-postgres-1 Removed
+ Volume fra-p1-d9366e555918_postgres_data Removing
+ Network fra-p1-d9366e555918_default Removing
+ Volume fra-p1-d9366e555918_raw_data Removing
+ Volume fra-p1-d9366e555918_postgres_data Removed
+ Volume fra-p1-d9366e555918_raw_data Removed
+ Network fra-p1-d9366e555918_default Removed
+exit=0

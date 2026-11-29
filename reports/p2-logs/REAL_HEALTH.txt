@@ -1,0 +1,29 @@
+ Container fra-p1-real-final-postgres-1 Running
+ Container fra-p1-real-final-migrate-1 Recreate
+ Container fra-p1-real-final-migrate-1 Recreated
+ Container fra-p1-real-final-api-1 Recreate
+ Container fra-p1-real-final-api-1 Recreated
+ Container fra-p1-real-final-postgres-1 Waiting
+ Container fra-p1-real-final-postgres-1 Healthy
+ Container fra-p1-real-final-migrate-1 Starting
+ Container fra-p1-real-final-migrate-1 Started
+ Container fra-p1-real-final-postgres-1 Waiting
+ Container fra-p1-real-final-migrate-1 Waiting
+ Container fra-p1-real-final-postgres-1 Healthy
+ Container fra-p1-real-final-migrate-1 Exited
+ Container fra-p1-real-final-api-1 Starting
+ Container fra-p1-real-final-api-1 Started
+ Container fra-p1-real-final-migrate-1 Waiting
+ Container fra-p1-real-final-api-1 Waiting
+ Container fra-p1-real-final-postgres-1 Waiting
+ Container fra-p1-real-final-postgres-1 Healthy
+ Container fra-p1-real-final-migrate-1 Exited
+ Container fra-p1-real-final-api-1 Healthy
+GET /health/live
+{"status":"live"}
+GET /health/ready
+{"status":"ready"}
+GET /api/v1/matches?limit=1
+{"namespace":"REAL","items":[{"id":"04463cc7-80c5-4c96-bf7b-2a4b7592b032","namespace":"REAL","competition_key":"bundesliga-2","season_key":"2021-22","home_id":"7db21e56-2733-4713-a851-06ae412bd9aa","away_id":"18334e8f-f7d3-481d-a47c-ad83cbd03eab","home":"FC Schalke 04","away":"Hamburger SV","local_date":"2021-07-23","kickoff_utc":"2021-07-23T18:30:00Z","status":"FINISHED","time_precision":"MINUTE"}],"limit":1,"offset":0,"next_offset":1}
+GET /api/v1/research/models?limit=1
+{"items":[{"id":"625ca331-1546-5e1a-a68c-2e2f3f3ec019","sha256":"0e36b9dd7306ac14c025055751bfe410a99ecc96bcc7de88ec0697a2ae625fb4","created_at":"2026-11-29T11:21:03.274532Z"}],"limit":1,"offset":0}
