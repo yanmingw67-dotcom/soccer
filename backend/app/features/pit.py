@@ -9,6 +9,7 @@ from sqlalchemy import Engine
 from sqlalchemy.engine import RowMapping
 
 from backend.app.db.history import one, rows
+from backend.app.db.history_evidence import D2_NOT_EXCLUDED, RESULT_VERSIONS, SCHEDULE_VERSIONS
 from backend.app.ingest.contracts import (
     POLICY_VERSION,
     Contract,
@@ -158,7 +159,7 @@ def inspect_pit(engine: Engine, query: PitQuery) -> dict[str, Any]:
             rows(
                 conn,
                 f"""
-            SELECT v.*,{REFS} FROM fra.match_revisions v {PROVENANCE}
+            SELECT v.*,{REFS} FROM ({SCHEDULE_VERSIONS}) v {PROVENANCE}
             WHERE v.namespace=:ns AND v.match_id=:target AND v.available_at<=:cutoff
               AND (NOT :live OR v.observed_at<=:cutoff)
             ORDER BY v.available_at DESC,v.id
@@ -184,7 +185,7 @@ def inspect_pit(engine: Engine, query: PitQuery) -> dict[str, Any]:
             conn,
             f"""
             SELECT v.*,{REFS},m.home_id,m.away_id,m.competition_id
-            FROM fra.match_results v {PROVENANCE}
+            FROM ({RESULT_VERSIONS}) v {PROVENANCE}
             JOIN fra.matches m ON (m.namespace,m.id)=(v.namespace,v.match_id)
             JOIN fra.competitions c ON (c.namespace,c.id)=(m.namespace,m.competition_id)
             WHERE v.namespace=:ns AND v.match_id<>:target
@@ -195,7 +196,7 @@ def inspect_pit(engine: Engine, query: PitQuery) -> dict[str, Any]:
               )
               AND (CAST(:team AS uuid) IS NULL OR :team IN (m.home_id,m.away_id))
               AND (v.availability_basis <> 'CONSERVATIVE_ASSUMPTION'
-                   OR (:allow_conservative AND v.policy_version=:policy))
+                   OR (:allow_conservative AND v.policy_version=:policy AND ({D2_NOT_EXCLUDED})))
             ORDER BY v.match_id,v.available_at DESC,v.id
         """,
             **params,
@@ -281,7 +282,7 @@ def read_input_refs(
             conn,
             f"""
             SELECT v.*,{REFS},m.home_id,m.away_id,m.competition_id
-            FROM fra.match_results v {PROVENANCE}
+            FROM ({RESULT_VERSIONS}) v {PROVENANCE}
             JOIN fra.matches m ON (m.namespace,m.id)=(v.namespace,v.match_id)
             WHERE v.namespace=:ns AND v.id=ANY(CAST(:refs AS uuid[]))
         """,

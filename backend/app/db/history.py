@@ -6,7 +6,7 @@ from sqlalchemy.engine import RowMapping
 
 from backend.app.ingest.contracts import json_text
 
-P1_HEAD = "0002_p1_history"
+P1_HEAD = "0003_p1_evidence"
 API_READINESS = """
     SELECT
         (SELECT array_agg(version_num) FROM fra.alembic_version) = ARRAY[:head]::varchar[]
@@ -20,6 +20,7 @@ API_READINESS = """
         AND has_table_privilege(current_user, 'fra.teams', 'SELECT')
         AND has_table_privilege(current_user, 'fra.match_revisions', 'SELECT')
         AND has_table_privilege(current_user, 'fra.match_results', 'SELECT')
+        AND has_table_privilege(current_user, 'fra.historical_evidence', 'SELECT')
         AND has_table_privilege(current_user, 'fra.match_source_links', 'SELECT')
         AND has_column_privilege(current_user, 'fra.raw_artifacts', 'sha256', 'SELECT')
         AND has_column_privilege(current_user, 'fra.raw_artifacts', 'source_id', 'SELECT')

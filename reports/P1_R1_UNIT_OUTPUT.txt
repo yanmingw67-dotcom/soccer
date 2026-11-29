@@ -1,0 +1,35 @@
++ date Asia/Shanghai
+2026-11-29 18:25:17 CST
++ git rev-parse HEAD; git hash-object docs/development-plan.md
+128fdb51de2de63771af6bc82b3395934c17f559
+80b8d096eaf789968c68b0837b353319177dd7e5
++ uv lock --check
+Resolved 40 packages in 32ms
++ uv run --offline --locked ruff check .
+All checks passed!
++ uv run --offline --locked mypy
+Success: no issues found in 46 source files
++ uv run --offline --locked pytest -v tests/unit
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- <FRA_ROOT>/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: <FRA_ROOT>
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 12 items
+
+tests/unit/test_config.py::test_missing_database_configuration_prevents_startup PASSED [  8%]
+tests/unit/test_config.py::test_password_validation_and_safe_display[] PASSED [ 16%]
+tests/unit/test_config.py::test_password_validation_and_safe_display[test-only:@/% passed as a value] PASSED [ 25%]
+tests/unit/test_config.py::test_utc_and_shanghai_schedule_display PASSED [ 33%]
+tests/unit/test_health.py::test_liveness_does_not_require_opening_a_database_connection PASSED [ 41%]
+tests/unit/test_logging.py::test_structured_logs_exclude_untrusted_messages_and_exceptions PASSED [ 50%]
+tests/unit/test_logging.py::test_known_event_does_not_include_extra_fields PASSED [ 58%]
+tests/unit/test_p1_contracts.py::test_D08_unknown_dst_fold_or_gap_is_rejected[day0] PASSED [ 66%]
+tests/unit/test_p1_contracts.py::test_D08_unknown_dst_fold_or_gap_is_rejected[day1] PASSED [ 75%]
+tests/unit/test_p1_contracts.py::test_D08_utc_shanghai_and_conservative_bound_across_dst PASSED [ 83%]
+tests/unit/test_p1_contracts.py::test_D09_raw_hash_and_symlink_path_rejected PASSED [ 91%]
+tests/unit/test_p1_contracts.py::test_OPS02_allowlisted_import_log_fields_only PASSED [100%]
+
+============================== 12 passed in 1.97s ==============================
+exit=0

@@ -70,7 +70,7 @@ docker compose up --build --wait
 docker compose run --rm migrate alembic current
 ```
 
-P1 head 为 `0002_p1_history`。启动后检查 `/health/ready`。保存新产生的 `raw_data` 卷和 PostgreSQL 卷，备份时确保数据库引用的 RAW 对象包含在备份中。P0 旧卷升级沿用原卷，勿执行删除卷命令。
+P1-R1 head 为 `0003_p1_evidence`。已在 P1 的卷可直接升级。启动后检查 `/health/ready`。保存新产生的 `raw_data` 卷和 PostgreSQL 卷，备份时确保数据库引用的 RAW 对象包含在备份中。P0 旧卷升级沿用原卷，勿执行删除卷命令。
 
 ## P1 历史来源与导入
 
@@ -106,3 +106,15 @@ docker compose --project-name fra-p1-recheck stop
 ```
 
 `observed-at` 必须使用复验者实际完成获取的时间。D+2 是本次已批准且仅用于逐行核实子集的可选口径。历史档案、自动样本核验出的数据库 ID 与复验时点关联，比较来源 ID、哈希、比分及时间证据即可复核。
+
+### P1-R1 历史证据
+
+升级到 `0003_p1_evidence` 后，审阅过的证据由受控导入角色补录。模板含固定来源及许可证、原始行哈希、比赛值、证据种类和复核说明。补录以数据库时钟记录实际观测时间。可同时读取四类独立覆盖统计和单场证据。
+
+```bash
+docker compose run --rm importer evidence-import --packet /input/r1/evidence-packet.json
+docker compose run --rm importer evidence-coverage --competition epl
+docker compose run --rm importer evidence-inspect --match-id "$MATCH_ID"
+```
+
+来源归档、证据生成、追加规则和真实数据验证见 [P1-R1 证据说明](docs/p1-r1-evidence.md)。

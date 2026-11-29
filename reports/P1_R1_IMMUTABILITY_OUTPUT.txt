@@ -1,0 +1,39 @@
++ psql strict proof distribution by recorded public availability
+2024-08-28 10:00:12+00|380
+2024-10-08 05:10:34+00|70
+2024-10-22 05:11:02+00|9
+2025-01-08 05:10:53+00|120
+2025-03-11 05:23:51+00|81
+2025-04-08 05:25:50+00|28
+2025-06-01 05:26:19+00|72
+exit=0
++ importer pit-inspect for original P1 frozen probe 2023-24, 2023-08-14T19:00:00Z
+ Container fra-p1-real-final-importer-run-41616849f3ac Creating
+ Container fra-p1-real-final-importer-run-41616849f3ac Created
+P1 frozen probe matched 2023-24 0c7e12cf031da12e65c1ebc51817c73b7975ac917047cc7c8ded2f01f1cbfe23
+exit=0
++ importer raw-verify --sha 100e58f2c6c73ab8da5f6af6770b4054ad066b07f75838c51c07f0247670003a
+ Container fra-p1-real-final-importer-run-24ee4274b792 Creating
+ Container fra-p1-real-final-importer-run-24ee4274b792 Created
+{"byte_size":27966,"namespace":"REAL","sha256":"100e58f2c6c73ab8da5f6af6770b4054ad066b07f75838c51c07f0247670003a"}
+exit=0
++ importer raw-verify --sha 03e13eafbf78dfe00d7e89dd3bf6643986eb6e8fd86c7664aeb8c5bc0bed88d0
+ Container fra-p1-real-final-importer-run-e59acea59160 Creating
+ Container fra-p1-real-final-importer-run-e59acea59160 Created
+{"byte_size":116669,"namespace":"REAL","sha256":"03e13eafbf78dfe00d7e89dd3bf6643986eb6e8fd86c7664aeb8c5bc0bed88d0"}
+exit=0
++ importer pit-inspect for original P1 frozen probe 2024-25, 2024-08-19T19:00:00Z
+ Container fra-p1-real-final-importer-run-3c75848954e4 Creating
+ Container fra-p1-real-final-importer-run-3c75848954e4 Created
+P1 frozen probe matched 2024-25 71aa95aecd56d5cbe4919298ad9f108f31c58dcd7a8d25e4fe293a8b68f2d9e0
+exit=0
++ importer raw-verify --sha a0c328b6d480e00a179a9eb6ade247316c7e8716e6d70ace6b24c7f789839a26
+ Container fra-p1-real-final-importer-run-2118e4a7c1dc Creating
+ Container fra-p1-real-final-importer-run-2118e4a7c1dc Created
+{"byte_size":28188,"namespace":"REAL","sha256":"a0c328b6d480e00a179a9eb6ade247316c7e8716e6d70ace6b24c7f789839a26"}
+exit=0
++ importer raw-verify --sha c3d18f552d83382cd4b6b21127adbbfe38e7f8618ddc979fb5404f2df07d0a75
+ Container fra-p1-real-final-importer-run-bf42126a57be Creating
+ Container fra-p1-real-final-importer-run-bf42126a57be Created
+{"byte_size":110141,"namespace":"REAL","sha256":"c3d18f552d83382cd4b6b21127adbbfe38e7f8618ddc979fb5404f2df07d0a75"}
+exit=0

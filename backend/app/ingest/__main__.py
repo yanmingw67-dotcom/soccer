@@ -19,6 +19,8 @@ from backend.app.db.history_read import inspect_match, listing
 from backend.app.features.pit import ALLOWED_MODES, PitQuery, inspect_pit
 from backend.app.ingest.contracts import InputError, Manifest, Namespace, Source, json_text
 from backend.app.ingest.csv_adapter import stamp
+from backend.app.ingest.evidence import EvidencePacket, supplement
+from backend.app.ingest.evidence_read import coverage, inspect_evidence
 from backend.app.ingest.service import import_csv, register_source
 from backend.app.ingest.storage import RawStore, read_file
 
@@ -33,16 +35,28 @@ def arguments() -> argparse.Namespace:
     commands = cli.add_subparsers(dest="command", required=True)
     source = commands.add_parser("source-register")
     source.add_argument("--source", type=Path, required=True)
+    evidence = commands.add_parser("evidence-import")
+    evidence.add_argument("--packet", required=True, type=Path)
     cli_import = commands.add_parser("import")
     cli_import.add_argument("--manifest", type=Path, required=True)
     cli_import.add_argument("--file", type=Path, required=True)
     cli_import.add_argument("--upstream", type=Path)
     cli_import.add_argument("--observed-at")
     cli_import.add_argument("--fetched-at")
-    for name in ("source-inspect", "quality-report", "match-inspect", "pit-inspect", "raw-verify"):
+    for name in (
+        "source-inspect",
+        "quality-report",
+        "match-inspect",
+        "pit-inspect",
+        "raw-verify",
+        "evidence-coverage",
+        "evidence-inspect",
+    ):
         sub = commands.add_parser(name)
         sub.add_argument("--namespace", choices=list(Namespace), default=Namespace.REAL)
-        if name in {"match-inspect", "pit-inspect"}:
+        if name == "evidence-coverage":
+            sub.add_argument("--competition", default="epl")
+        if name in {"match-inspect", "pit-inspect", "evidence-inspect"}:
             sub.add_argument("--match-id", required=True, type=UUID)
         if name in {"source-inspect", "quality-report"}:
             sub.add_argument("--source-key")
@@ -67,6 +81,8 @@ def execute(engine: Engine, settings: Settings, args: argparse.Namespace) -> dic
         return {
             "source_id": register_source(engine, Source.model_validate_json(read_file(args.source)))
         }
+    if args.command == "evidence-import":
+        return supplement(engine, EvidencePacket.model_validate_json(read_file(args.packet)))
     if args.command == "import":
         manifest = Manifest.model_validate_json(read_file(args.manifest))
         store = RawStore(settings.raw_root / manifest.dataset_kind.lower())
@@ -81,6 +97,10 @@ def execute(engine: Engine, settings: Settings, args: argparse.Namespace) -> dic
             upstream=read_file(args.upstream) if args.upstream else None,
         )
     namespace = Namespace(args.namespace)
+    if args.command == "evidence-coverage":
+        return coverage(engine, namespace, args.competition)
+    if args.command == "evidence-inspect":
+        return inspect_evidence(engine, namespace, args.match_id)
     if args.command == "raw-verify":
         content = RawStore(settings.raw_root / namespace.lower()).get(args.sha)
         return {"namespace": namespace, "sha256": args.sha, "byte_size": len(content)}

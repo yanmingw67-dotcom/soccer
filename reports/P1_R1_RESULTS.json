@@ -1,0 +1,189 @@
+{
+  "after": {
+    "2023-24": {
+      "d_plus_2_result": 9,
+      "exclusion_disputed": 1,
+      "exclusion_replay": 1,
+      "exclusion_rescheduled": 2,
+      "historical_targets": 9,
+      "matches": 380,
+      "missing_result_time_evidence": 0,
+      "missing_target_schedule": 371,
+      "normal_finish": 380,
+      "not_regulation_finished": 0,
+      "strict_or_d_plus_2_result": 380,
+      "strict_result": 380
+    },
+    "2024-25": {
+      "d_plus_2_result": 193,
+      "exclusion_corrected": 1,
+      "exclusion_rescheduled": 179,
+      "historical_targets": 254,
+      "matches": 380,
+      "missing_result_time_evidence": 0,
+      "missing_target_schedule": 126,
+      "normal_finish": 380,
+      "not_regulation_finished": 0,
+      "strict_or_d_plus_2_result": 380,
+      "strict_result": 380
+    }
+  },
+  "after_combined": {
+    "d_plus_2_result": 202,
+    "exclusion_corrected": 1,
+    "exclusion_disputed": 1,
+    "exclusion_replay": 1,
+    "exclusion_rescheduled": 181,
+    "historical_targets": 263,
+    "matches": 760,
+    "missing_result_time_evidence": 0,
+    "missing_target_schedule": 497,
+    "normal_finish": 760,
+    "not_regulation_finished": 0,
+    "strict_or_d_plus_2_result": 760,
+    "strict_result": 760
+  },
+  "baseline": "128fdb51de2de63771af6bc82b3395934c17f559",
+  "before": {
+    "2023-24": {
+      "d_plus_2_result": 9,
+      "historical_targets": 9,
+      "matches": 380,
+      "missing_result_time_evidence": 371,
+      "missing_target_schedule": 371,
+      "normal_finish": 380,
+      "not_regulation_finished": 0,
+      "strict_or_d_plus_2_result": 9,
+      "strict_result": 0
+    },
+    "2024-25": {
+      "d_plus_2_result": 10,
+      "historical_targets": 10,
+      "matches": 380,
+      "missing_result_time_evidence": 370,
+      "missing_target_schedule": 370,
+      "normal_finish": 380,
+      "not_regulation_finished": 0,
+      "strict_or_d_plus_2_result": 10,
+      "strict_result": 0
+    }
+  },
+  "competition": "epl",
+  "namespace": "REAL",
+  "p1_05": {
+    "human_status": "BLOCKED",
+    "independent_ai_samples": 32
+  },
+  "public_time_distribution": [
+    {
+      "public_by": "2024-08-28 10:00:12+00",
+      "results": 380
+    },
+    {
+      "public_by": "2024-10-08 05:10:34+00",
+      "results": 70
+    },
+    {
+      "public_by": "2024-10-22 05:11:02+00",
+      "results": 9
+    },
+    {
+      "public_by": "2025-01-08 05:10:53+00",
+      "results": 120
+    },
+    {
+      "public_by": "2025-03-11 05:23:51+00",
+      "results": 81
+    },
+    {
+      "public_by": "2025-04-08 05:25:50+00",
+      "results": 28
+    },
+    {
+      "public_by": "2025-06-01 05:26:19+00",
+      "results": 72
+    }
+  ],
+  "supplement_first": {
+    "counts": {
+      "D_PLUS_2": 183,
+      "EXCLUSION": 184,
+      "SCHEDULE": 244,
+      "STRICT_RESULT": 760
+    },
+    "namespace": "REAL",
+    "rejected": {}
+  },
+  "supplement_repeat": {
+    "counts": {
+      "reused": 1371
+    },
+    "namespace": "REAL",
+    "rejected": {}
+  },
+  "windows": [
+    {
+      "archived_matches": 29,
+      "d2_mode_input_range": [
+        450,
+        464
+      ],
+      "d2_mode_positive_targets": 29,
+      "end": "2024-11-03",
+      "matches_by_round": {
+        "Matchday 10": 9,
+        "Matchday 8": 10,
+        "Matchday 9": 10
+      },
+      "start": "2024-10-19",
+      "strict_input_range": [
+        450,
+        459
+      ],
+      "strict_positive_targets": 29,
+      "targets_with_prematch_evidence": 29
+    },
+    {
+      "archived_matches": 30,
+      "d2_mode_input_range": [
+        579,
+        588
+      ],
+      "d2_mode_positive_targets": 30,
+      "end": "2025-01-26",
+      "matches_by_round": {
+        "Matchday 21": 10,
+        "Matchday 22": 10,
+        "Matchday 23": 10
+      },
+      "start": "2025-01-14",
+      "strict_input_range": [
+        579,
+        579
+      ],
+      "strict_positive_targets": 30,
+      "targets_with_prematch_evidence": 30
+    },
+    {
+      "archived_matches": 27,
+      "d2_mode_input_range": [
+        660,
+        665
+      ],
+      "d2_mode_positive_targets": 14,
+      "end": "2025-04-06",
+      "matches_by_round": {
+        "Matchday 29": 8,
+        "Matchday 30": 10,
+        "Matchday 31": 9
+      },
+      "start": "2025-03-15",
+      "strict_input_range": [
+        660,
+        660
+      ],
+      "strict_positive_targets": 14,
+      "targets_with_prematch_evidence": 14
+    }
+  ]
+}
