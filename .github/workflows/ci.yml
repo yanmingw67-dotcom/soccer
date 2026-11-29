@@ -1,4 +1,4 @@
-name: P1 CI
+name: FRA CI
 
 on:
   push:

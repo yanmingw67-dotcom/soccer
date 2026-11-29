@@ -64,6 +64,8 @@ class Fit:
             ah, dh = teams.get(home, (0, 0))
             aa, da = teams.get(away, (0, 0))
             mu, advantage = self.artifact["league"]
+            if not all(math.isfinite(v) for v in (ah, dh, aa, da, mu, advantage)):
+                raise InputError("MODEL_INVALID_PARAMETERS")
             lh, la = (
                 math.exp(min(math.log(CONFIG["max_rate"]), max(math.log(CONFIG["min_rate"]), x)))
                 for x in (mu + (0 if neutral is True else advantage) + ah - da, mu + aa - dh)

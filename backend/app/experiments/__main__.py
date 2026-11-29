@@ -25,7 +25,7 @@ from backend.app.features.pit import ALLOWED_MODES, STRICT_POLICY, PitQuery
 from backend.app.features.training import PublicationCatalog, freeze_training
 from backend.app.ingest.__main__ import JsonArgumentParser
 from backend.app.ingest.contracts import POLICY_VERSION, InputError, Namespace, json_text
-from backend.app.ingest.evidence_read import coverage
+from backend.app.ingest.p2_coverage import data_coverage
 from backend.app.modeling.baselines import FAMILIES
 from backend.app.prediction.research import predict
 from backend.app.registry.research import Table, inspect
@@ -48,7 +48,7 @@ def arguments() -> argparse.Namespace:
         if command in {"model-train", "predict", "evaluate", "backtest"}:
             sub.add_argument("--code-commit", required=True)
         if command in {"model-train", "predict", "data-coverage"}:
-            sub.add_argument("--competition", default="epl")
+            sub.add_argument("--competition", default=None if command == "data-coverage" else "epl")
         if command in {"model-train", "predict", "backtest"}:
             sub.add_argument("--receipts", type=Path, required=True)
         if command in {"model-train", "predict"}:
@@ -111,7 +111,7 @@ def execute(args: argparse.Namespace, settings: Settings) -> dict[str, Any]:
             )
         reader = connect(reader_role)
         if args.command == "data-coverage":
-            return coverage(reader, ns, args.competition)
+            return data_coverage(reader, ns, args.competition)
         proof = PublicationCatalog.load(args.receipts)
         if args.command == "backtest":
             manifest = json.loads(args.manifest.read_bytes())

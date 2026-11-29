@@ -8,6 +8,9 @@ export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
 export FRA_MIGRATION_PASSWORD="$(openssl rand -hex 24)"
 export FRA_DB_PASSWORD="$(openssl rand -hex 24)"
 export FRA_IMPORT_PASSWORD="$(openssl rand -hex 24)"
+export FRA_MODEL_PASSWORD="$(openssl rand -hex 24)"
+export FRA_EVAL_PASSWORD="$(openssl rand -hex 24)"
+export FRA_MODELTEST_PASSWORD="$(openssl rand -hex 24)"
 export FRA_API_PORT=0
 fixture_input="$(mktemp -d)"
 export FRA_INPUT_DIR="$(cd "$fixture_input" && pwd -P)"
@@ -68,7 +71,7 @@ check_revision() {
   local revision
   revision="$(db_query 'SELECT version_num FROM fra.alembic_version')" || return
   printf 'PostgreSQL persisted revision: %s\n' "$revision"
-  [[ "$revision" == "0004_p2_research" ]]
+  [[ "$revision" == "0005_p2_test_roles" ]]
 }
 
 check_cluster() {

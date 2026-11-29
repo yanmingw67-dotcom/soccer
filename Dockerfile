@@ -17,7 +17,7 @@ COPY alembic.ini ./
 COPY backend ./backend
 COPY tests ./tests
 USER fra
-CMD ["pytest", "-v", "-p", "no:cacheprovider", "tests/integration/test_postgres.py", "tests/integration/test_p1_history.py", "tests/integration/test_p1_evidence.py"]
+CMD ["pytest", "-v", "-p", "no:cacheprovider", "tests/integration/test_postgres.py", "tests/integration/test_p1_history.py", "tests/integration/test_p1_evidence.py", "tests/integration/test_p2_research.py"]
 
 FROM base AS runtime
 USER root

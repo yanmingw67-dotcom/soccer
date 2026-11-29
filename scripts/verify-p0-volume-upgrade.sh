@@ -58,7 +58,7 @@ run dc exec -T postgres sh /opt/fra/provision-importer.sh
 run dc exec -T postgres sh /opt/fra/provision-p2.sh
 run dc run --no-deps --rm -T migrate alembic upgrade head
 run db_query 'SELECT version_num FROM fra.alembic_version; SELECT id FROM fra.p0_volume_probe;'
-test "$(db_query 'SELECT version_num FROM fra.alembic_version')" = 0004_p2_research
+test "$(db_query 'SELECT version_num FROM fra.alembic_version')" = 0005_p2_test_roles
 test "$(db_query 'SELECT id FROM fra.p0_volume_probe')" = 17
 test "$(db_query 'SELECT system_identifier FROM pg_control_system()')" = "$cluster"
 printf 'P0 physical cluster preserved: %s\n' "$cluster"

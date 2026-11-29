@@ -141,7 +141,7 @@ def freeze_training(
                 "goals_home": row["goals_home"],
                 "goals_away": row["goals_away"],
                 "age_days": (query.cutoff - when).total_seconds() / 86400,
-                "neutral": None,
+                "neutral": row["history_neutral"],
             }
         )
         provenance.append(dict(row, publication_receipt=catalog.receipt(row)))
@@ -162,7 +162,7 @@ def freeze_training(
                     "lineups": True,
                     "market": True,
                     "xg": True,
-                    "historical_venue": True,
+                    "historical_venue": any(row["neutral"] is None for row in observations),
                     "target_neutral": schedule["neutral"] is None,
                     "target_clock": schedule["kickoff_utc"] is None,
                 },

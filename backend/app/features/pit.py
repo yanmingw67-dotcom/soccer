@@ -163,6 +163,7 @@ def inspect_pit(
         LEFT JOIN fra.historical_evidence he ON (he.namespace,he.id)=(v.namespace,v.id)
         LEFT JOIN fra.p2_evidence_revocations revoke
             ON (revoke.namespace,revoke.revision_id)=(v.namespace,v.id)
+            AND (NOT :live OR revoke.created_at<=:cutoff)
     """
         if evidence_gate
         else ""
@@ -170,6 +171,21 @@ def inspect_pit(
     season_ref = ",sn.season_key" if evidence_gate else ""
     season_join = (
         "JOIN fra.seasons sn ON (sn.namespace,sn.id)=(m.namespace,m.season_id)"
+        if evidence_gate
+        else ""
+    )
+    neutral_ref = ",venues.neutral AS history_neutral" if evidence_gate else ""
+    neutral_join = (
+        """
+        LEFT JOIN LATERAL (
+            SELECT sr.neutral FROM fra.match_revisions sr
+            WHERE (sr.namespace,sr.match_id,sr.raw_id)=(v.namespace,v.match_id,v.raw_id)
+              AND sr.neutral IS NOT NULL AND sr.available_at<=:cutoff
+              AND (NOT :live OR sr.observed_at<=:cutoff)
+              AND sr.available_at<=v.available_at
+            ORDER BY sr.available_at DESC,sr.revision DESC LIMIT 1
+        ) venues ON v.availability_basis='FIRST_OBSERVED'
+    """
         if evidence_gate
         else ""
     )
@@ -220,11 +236,12 @@ def inspect_pit(
         candidates = rows(
             conn,
             f"""
-            SELECT v.*,{REFS},m.home_id,m.away_id,m.competition_id{extended_refs}{season_ref}
+            SELECT v.*,{REFS},m.home_id,m.away_id,m.competition_id
+                   {extended_refs}{season_ref}{neutral_ref}
             FROM ({RESULT_VERSIONS}) v {PROVENANCE} {evidence_join}
             JOIN fra.matches m ON (m.namespace,m.id)=(v.namespace,v.match_id)
             JOIN fra.competitions c ON (c.namespace,c.id)=(m.namespace,m.competition_id)
-            {season_join}
+            {season_join} {neutral_join}
             WHERE v.namespace=:ns AND v.match_id<>:target
               AND v.available_at<=:cutoff AND (NOT :live OR v.observed_at<=:cutoff)
               AND (
@@ -294,7 +311,11 @@ def inspect_pit(
         if latest["status"] != "FINISHED":
             excluded["non_regulation_result"] += 1
             continue
-        accepted.append(projected(latest, RESULT_FIELDS + p2_fields))
+        accepted.append(
+            projected(
+                latest, RESULT_FIELDS + p2_fields + (("history_neutral",) if evidence_gate else ())
+            )
+        )
 
     accepted.sort(
         key=lambda row: (
