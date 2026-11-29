@@ -35,17 +35,17 @@ class Claim(Contract):
     away: Key
     local_date: date
     kickoff_utc: AwareDatetime | None
-    score: tuple[Goal, Goal]
     raw_sha256: Hash
     raw_line_sha256: Hash
     ref: Text
     review: Text
 
-    def match_values(self) -> tuple[Any, ...]:
-        return self.local_date, self.kickoff_utc, *self.score
+
+class ScoredClaim(Claim):
+    score: tuple[Goal, Goal]
 
 
-class ResultClaim(Claim):
+class ResultClaim(ScoredClaim):
     kind: Literal["D_PLUS_2"]
     normal_finish: Literal[True]
     date_verified: Literal[True]
@@ -56,18 +56,27 @@ class ResultClaim(Claim):
 
 
 class PublishedClaim(Claim):
-    kind: Literal["SCHEDULE", "STRICT_RESULT"]
     available_at: AwareDatetime
     publication_ref: Text
 
 
-class Exclusion(Claim):
+class ScheduleClaim(PublishedClaim):
+    kind: Literal["SCHEDULE"]
+    # Version 1 packets may retain this archive corroboration in the audit store.
+    score: tuple[Goal, Goal] | None = None
+
+
+class StrictResultClaim(PublishedClaim, ScoredClaim):
+    kind: Literal["STRICT_RESULT"]
+
+
+class Exclusion(ScoredClaim):
     kind: Literal["EXCLUSION"]
     reason: Literal["RESCHEDULED", "DISPUTED", "REPLAY", "CORRECTED", "UNRESOLVED"]
 
 
 EvidenceClaim = Annotated[
-    ResultClaim | PublishedClaim | Exclusion, Field(union_mode="left_to_right")
+    ResultClaim | ScheduleClaim | StrictResultClaim | Exclusion, Field(union_mode="left_to_right")
 ]
 
 
@@ -138,9 +147,12 @@ def get_base(conn: Connection, packet: EvidencePacket, claim: EvidenceClaim) -> 
     )
     if base is None or base["status"] != "FINISHED":
         raise InputError("EVIDENCE_NO_REGULATION_RESULT")
-    if claim.match_values() != tuple(
-        base[key] for key in ("local_date", "kickoff_utc", "goals_home", "goals_away")
-    ) or (claim.raw_sha256, claim.raw_line_sha256) != (base["sha256"], base["line_hash"]):
+    if (
+        (claim.local_date, claim.kickoff_utc) != (base["local_date"], base["kickoff_utc"])
+        or claim.score is not None
+        and claim.score != (base["goals_home"], base["goals_away"])
+        or (claim.raw_sha256, claim.raw_line_sha256) != (base["sha256"], base["line_hash"])
+    ):
         raise InputError("EVIDENCE_BASE_MISMATCH")
     return base
 
@@ -239,6 +251,8 @@ def supplement(engine: Engine, packet: EvidencePacket) -> dict[str, Any]:
                     "reviewed_by": packet.reviewed_by,
                     "raw_availability_basis": base["availability_basis"],
                 }
+                if isinstance(claim, ScheduleClaim) and claim.score is None:
+                    payload.pop("score")
                 checksum = json_hash(payload)
                 reused = one(
                     conn,

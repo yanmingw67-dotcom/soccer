@@ -2,17 +2,15 @@
 
 import json
 from dataclasses import asdict
-from datetime import datetime
 from importlib.metadata import version
 from platform import machine, python_version
 from time import perf_counter
 from typing import Any
-from uuid import UUID
 
 from sqlalchemy import Engine
 
 from backend.app.features.training import TrainingSnapshot
-from backend.app.ingest.contracts import Namespace, json_hash, json_text
+from backend.app.ingest.contracts import json_hash, json_text
 from backend.app.modeling.baselines import CONFIG, VERSION, Family, fit_forecast
 from backend.app.registry.research import write
 
@@ -36,20 +34,20 @@ def predict(
 ) -> dict[str, Any]:
     content = snapshot.content
     data = snapshot.observations()
-    target = content["target"]
-    cutoff = datetime.fromisoformat(content["query"]["cutoff"])
-    ns = Namespace(content["query"]["namespace"])
-    match = UUID(target["id"])
+    target = snapshot.envelope.features.target
+    cutoff = target.cutoff
+    ns = target.namespace
+    match = target.match_id
     start = perf_counter()
     fitted, dist = fit_forecast(
-        family, data, target["home_id"], target["away_id"], target["schedule"]["neutral"]
+        family, data, str(target.home_id), str(target.away_id), target.schedule.neutral
     )
     elapsed = perf_counter() - start
-    dates = [row["local_date"] for row in content["training_results"]]
+    dates = [row.local_date for row in snapshot.envelope.features.observations]
     training_range = [min(dates), max(dates)] if dates else []
     counts = [
         sum(team in (obs.home, obs.away) for obs in data)
-        for team in (target["home_id"], target["away_id"])
+        for team in (str(target.home_id), str(target.away_id))
     ]
     probabilities = {
         **asdict(dist),
@@ -72,7 +70,8 @@ def predict(
                 "parameter_version": VERSION,
                 "research_state": "RESEARCH",
                 "training_window": training_range,
-                "input_sha256": snapshot.sha256,
+                "input_sha256": snapshot.feature_sha256,
+                "snapshot_payload_sha256": snapshot.sha256,
                 "code_commit": code_commit,
                 "environment": environment(),
                 "seed": seed,
@@ -97,6 +96,7 @@ def predict(
                 {
                     "state": "FROZEN",
                     "distribution": probabilities,
+                    "distribution_contract": "p2-joint-poisson-dc-v1",
                     "fallback": fitted.fallback,
                     "distribution_sha256": json_hash(probabilities),
                 },
@@ -112,7 +112,8 @@ def predict(
             json_text(
                 {
                     "prediction_id": prediction,
-                    "input_sha256": snapshot.sha256,
+                    "input_sha256": snapshot.feature_sha256,
+                    "snapshot_payload_sha256": snapshot.sha256,
                     "model_id": model,
                     "snapshot_id": feature,
                     "effective_family": fitted.effective,

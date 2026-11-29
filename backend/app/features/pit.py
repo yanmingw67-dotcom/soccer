@@ -115,6 +115,42 @@ def select_visible(candidates: list[RowMapping], values: tuple[str, ...]) -> Row
     return latest
 
 
+def select_revision(candidates: list[RowMapping], values: tuple[str, ...]) -> RowMapping | None:
+    """Resolve admitted facts by their anchored revision, with ambiguity isolated."""
+    if not candidates:
+        return None
+    groups: defaultdict[int, list[RowMapping]] = defaultdict(list)
+    for candidate in candidates:
+        groups[candidate["revision"]].append(candidate)
+    current = None
+    current_bound = None
+    for revision in sorted(groups):
+        entries = groups[revision]
+        latest = select_visible(entries, values)
+        assert latest is not None
+        # A direct transition describes the value's own upper bound. A supplemental
+        # publication only witnesses the anchored value, perhaps much later.
+        direct = [e for e in entries if e["effective_upper_bound"] is not None]
+        if direct:
+            latest = select_visible(direct, values)
+            assert latest is not None
+            bound = latest["effective_upper_bound"]
+        else:
+            bound = min(e["available_at"] for e in entries)
+        if (
+            current is not None
+            and current_bound is not None
+            and any(current[key] != latest[key] for key in values)
+        ):
+            if direct and current["effective_upper_bound"] is None:
+                # A direct correction supersedes an older archived witness.
+                pass
+            elif bound <= current_bound:
+                raise InputError("PIT_UNRESOLVED_REVISION_ORDER")
+        current, current_bound = latest, bound
+    return current
+
+
 def team_summary(results: list[dict[str, Any]], team: UUID, count: int) -> dict[str, Any]:
     chosen = [row for row in results if team in (row["home_id"], row["away_id"])][-count:]
     home = [row for row in chosen if row["home_id"] == team]
@@ -137,6 +173,7 @@ def inspect_pit(
     query: PitQuery,
     *,
     evidence_gate: Callable[[RowMapping], bool] | None = None,
+    receipt_hash: Callable[[RowMapping], str | None] | None = None,
 ) -> dict[str, Any]:
     params = {
         "ns": query.namespace,
@@ -153,7 +190,9 @@ def inspect_pit(
         """
         ,he.id AS evidence_id,he.payload_sha256 AS evidence_sha256,he.payload AS evidence_payload,
         he.result_id AS anchored_result_id,he.schedule_id AS anchored_schedule_id,
-        src.terms_ref AS evidence_terms_ref, revoke.revision_id IS NOT NULL AS revoked
+        revoke.revision_id IS NOT NULL AS revoked,
+        CASE WHEN he.id IS NULL AND v.availability_basis <> 'CONSERVATIVE_ASSUMPTION'
+             THEN v.available_at END AS effective_upper_bound
     """
         if evidence_gate
         else ""
@@ -189,6 +228,7 @@ def inspect_pit(
         if evidence_gate
         else ""
     )
+    resolver = select_revision if evidence_gate else select_visible
     with engine.connect().execution_options(isolation_level="REPEATABLE READ") as conn:
         target = one(
             conn,
@@ -216,7 +256,7 @@ def inspect_pit(
         """,
             **params,
         )
-        schedule = select_visible(
+        schedule = resolver(
             [r for r in schedule_candidates if evidence_gate is None or evidence_gate(r)],
             ("local_date", "source_timezone", "kickoff_utc", "status", "venue", "neutral"),
         )
@@ -281,10 +321,9 @@ def inspect_pit(
         (
             "evidence_id",
             "evidence_sha256",
-            "evidence_payload",
+            "effective_upper_bound",
             "anchored_result_id",
             "anchored_schedule_id",
-            "evidence_terms_ref",
         )
         if evidence_gate
         else ()
@@ -292,7 +331,7 @@ def inspect_pit(
     accepted: list[dict[str, Any]] = []
     for revisions in grouped.values():
         try:
-            latest = select_visible(
+            latest = resolver(
                 revisions,
                 (
                     "goals_home",
@@ -304,18 +343,25 @@ def inspect_pit(
                     "event_at",
                 ),
             )
-        except InputError:
-            excluded["simultaneous_conflict"] += 1
+        except InputError as error:
+            reason = (
+                "unresolved_revision_order"
+                if error.code == "PIT_UNRESOLVED_REVISION_ORDER"
+                else "simultaneous_conflict"
+            )
+            excluded[reason] += 1
             continue
         assert latest is not None
         if latest["status"] != "FINISHED":
             excluded["non_regulation_result"] += 1
             continue
-        accepted.append(
-            projected(
-                latest, RESULT_FIELDS + p2_fields + (("history_neutral",) if evidence_gate else ())
-            )
+        projected_result = projected(
+            latest, RESULT_FIELDS + p2_fields + (("history_neutral",) if evidence_gate else ())
         )
+        if evidence_gate:
+            projected_result.pop("evidence")
+            projected_result["receipt_sha256"] = receipt_hash(latest) if receipt_hash else None
+        accepted.append(projected_result)
 
     accepted.sort(
         key=lambda row: (
@@ -323,6 +369,11 @@ def inspect_pit(
             str(row["match_id"]),
         )
     )
+    projected_schedule = projected(schedule, SCHEDULE_FIELDS + p2_fields)
+    if evidence_gate:
+        for field in ("evidence", "venue", "anchored_result_id"):
+            projected_schedule.pop(field)
+        projected_schedule["receipt_sha256"] = receipt_hash(schedule) if receipt_hash else None
     snapshot = {
         "query": query.model_dump(mode="json"),
         "target": {
@@ -333,7 +384,7 @@ def inspect_pit(
                     if k not in {"competition_key", "season_key"} or evidence_gate
                 }
             ),
-            "schedule": projected(schedule, SCHEDULE_FIELDS + p2_fields),
+            "schedule": projected_schedule,
             "virtual_date_cutoff": kickoff is None,
         },
         "results": accepted,

@@ -1,28 +1,26 @@
-"""Offline P2 research commands, using separate reader, model and evaluator credentials."""
+"""Offline research stages. Reader, predictor and evaluator use disjoint logins."""
 
 import argparse
 import json
-import os
 import re
 import resource
 import sys
-from contextlib import ExitStack
+from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
 from time import perf_counter
 from typing import Any
 from uuid import UUID
 
-from pydantic import SecretStr, ValidationError
-from sqlalchemy import Engine
+from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 
 from backend.app.config.settings import Settings
 from backend.app.db.connection import build_engine
 from backend.app.evaluation.research import evaluate
-from backend.app.experiments.rolling import run_backtest
+from backend.app.experiments.rolling import predict_backtest, prepare_backtest, score_backtest
 from backend.app.features.pit import ALLOWED_MODES, STRICT_POLICY, PitQuery
-from backend.app.features.training import PublicationCatalog, freeze_training
+from backend.app.features.training import PublicationCatalog, TrainingSnapshot, freeze_training
 from backend.app.ingest.__main__ import JsonArgumentParser
 from backend.app.ingest.contracts import POLICY_VERSION, InputError, Namespace, json_text
 from backend.app.ingest.p2_coverage import data_coverage
@@ -36,95 +34,99 @@ LOOKUPS: dict[str, Table] = {
     "snapshot-inspect": "feature_snapshots",
     "backtest-inspect": "backtest_runs",
     "backtest-result-inspect": "backtest_results",
+    "evaluation-inspect": "evaluations",
 }
+READER = {*LOOKUPS, "data-coverage", "prepare", "backtest-prepare"}
+MODEL = {"model-train", "predict", "backtest-predict"}
+EVALUATOR = {"evaluate", "backtest-score"}
 
 
 def arguments() -> argparse.Namespace:
     cli = JsonArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="command", required=True)
-    for command in (*LOOKUPS, "model-train", "predict", "evaluate", "backtest", "data-coverage"):
+    for command in sorted(READER | MODEL | EVALUATOR):
         sub = commands.add_parser(command)
         sub.add_argument("--namespace", choices=(Namespace.REAL, Namespace.TEST), default="REAL")
-        if command in {"model-train", "predict", "evaluate", "backtest"}:
+        if command in {"model-train", "predict", "evaluate", "backtest-prepare"}:
             sub.add_argument("--code-commit", required=True)
-        if command in {"model-train", "predict", "data-coverage"}:
+        if command in {"prepare", "data-coverage"}:
             sub.add_argument("--competition", default=None if command == "data-coverage" else "epl")
-        if command in {"model-train", "predict", "backtest"}:
+        if command in {"prepare", "backtest-prepare"}:
             sub.add_argument("--receipts", type=Path, required=True)
         if command in {"model-train", "predict"}:
             sub.add_argument("--family", choices=FAMILIES, required=True)
+            sub.add_argument("--seed", type=int, default=72189)
+        if command == "prepare":
             sub.add_argument("--match-id", type=UUID, required=True)
             sub.add_argument("--cutoff", required=True)
             sub.add_argument("--mode", choices=ALLOWED_MODES, default="HISTORICAL_REPLAY")
             sub.add_argument(
                 "--policy", choices=(STRICT_POLICY, POLICY_VERSION), default=STRICT_POLICY
             )
-            sub.add_argument("--seed", type=int, default=72189)
         if command in {*LOOKUPS, "evaluate"}:
             sub.add_argument("--id", type=UUID, required=True)
         if command == "evaluate":
             sub.add_argument("--as-of", required=True)
-        if command == "backtest":
+        if command == "backtest-prepare":
             sub.add_argument("--manifest", type=Path, required=True)
     return cli.parse_args()
 
 
-def execute(args: argparse.Namespace, settings: Settings) -> dict[str, Any]:
+def records() -> Iterator[dict[str, Any]]:
+    for line in sys.stdin:
+        yield dict(json.loads(line))
+
+
+def execute(args: argparse.Namespace, settings: Settings) -> dict[str, Any] | None:
     ns = Namespace(args.namespace)
+    command = args.command
     if hasattr(args, "code_commit") and not re.fullmatch("[0-9a-f]{40}", args.code_commit):
         raise InputError("INVALID_CODE_COMMIT")
-    with ExitStack() as clean:
-
-        def connect(role: str | None = None) -> Engine:
-            selected = settings
-            if role is not None:
-                password = os.getenv(f"FRA_{role.upper()}_PASSWORD")
-                if not password:
-                    raise InputError("ROLE_CONFIGURATION_MISSING", role)
-                selected = settings.model_copy(
-                    update={
-                        "db_user": f"fra_{role}",
-                        "db_password": SecretStr(password),
-                    }
-                )
-            engine = build_engine(selected)
-            clean.callback(engine.dispose)
-            return engine
-
-        reader_role = "import" if ns == Namespace.TEST else None
-        worker_role = "modeltest" if ns == Namespace.TEST else "model"
-        evaluator_role = "modeltest" if ns == Namespace.TEST else "eval"
-        if args.command == "evaluate":
+    role = (
+        ("fra_import" if ns == Namespace.TEST else "fra_api")
+        if command in READER
+        else "fra_modeltest"
+        if ns == Namespace.TEST
+        else "fra_model"
+        if command in MODEL
+        else "fra_eval"
+    )
+    if settings.db_user != role:
+        raise InputError("RESEARCH_ROLE_MISMATCH")
+    engine = build_engine(settings)
+    try:
+        if command == "evaluate":
             return evaluate(
-                connect(evaluator_role),
-                ns,
-                args.id,
-                datetime.fromisoformat(args.as_of),
+                engine, ns, args.id, datetime.fromisoformat(args.as_of), args.code_commit
+            )
+        if command in LOOKUPS:
+            return inspect(engine, LOOKUPS[command], ns, args.id)
+        if command == "data-coverage":
+            return data_coverage(engine, ns, args.competition)
+        if command == "backtest-score":
+            return score_backtest(engine, records(), ns)
+        if command == "backtest-predict":
+            for entry in predict_backtest(engine, records(), ns):
+                print(json_text(entry))
+            return None
+        if command in {"model-train", "predict"}:
+            snapshot = TrainingSnapshot.from_wire(json.load(sys.stdin))
+            if snapshot.envelope.features.target.namespace != ns:
+                raise InputError("PREDICTION_NAMESPACE_MISMATCH")
+            return predict(
+                engine,
+                snapshot,
+                args.family,
                 args.code_commit,
+                args.seed,
+                train_only=command == "model-train",
             )
-        if args.command in LOOKUPS:
-            return inspect(
-                connect(worker_role if ns == Namespace.TEST else None),
-                LOOKUPS[args.command],
-                ns,
-                args.id,
-            )
-        reader = connect(reader_role)
-        if args.command == "data-coverage":
-            return data_coverage(reader, ns, args.competition)
         proof = PublicationCatalog.load(args.receipts)
-        if args.command == "backtest":
+        if command == "backtest-prepare":
             manifest = json.loads(args.manifest.read_bytes())
-            if manifest["namespace"] != ns:
-                raise InputError("BACKTEST_NAMESPACE_MISMATCH")
-            return run_backtest(
-                reader,
-                connect(worker_role),
-                connect(evaluator_role),
-                manifest,
-                proof,
-                args.code_commit,
-            )
+            for entry in prepare_backtest(engine, manifest, proof, args.code_commit, ns):
+                print(json_text(entry))
+            return None
         query = PitQuery(
             target_match_id=args.match_id,
             cutoff=args.cutoff,
@@ -132,15 +134,10 @@ def execute(args: argparse.Namespace, settings: Settings) -> dict[str, Any]:
             policy_version=args.policy,
             namespace=ns,
         )
-        snapshot = freeze_training(reader, query, args.competition, proof)
-        return predict(
-            connect(worker_role),
-            snapshot,
-            args.family,
-            args.code_commit,
-            args.seed,
-            train_only=args.command == "model-train",
-        )
+        print(json_text(freeze_training(engine, query, args.competition, proof).content))
+        return None
+    finally:
+        engine.dispose()
 
 
 def main() -> int:
@@ -148,12 +145,13 @@ def main() -> int:
     try:
         args = arguments()
         output = execute(args, Settings())
-        peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        output["process"] = {
-            "elapsed_seconds": perf_counter() - started,
-            "peak_rss_kib": peak // 1024 if sys.platform == "darwin" else peak,
-        }
-        print(json_text(output))
+        if output is not None:
+            peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+            output["process"] = {
+                "elapsed_seconds": perf_counter() - started,
+                "peak_rss_kib": peak // 1024 if sys.platform == "darwin" else peak,
+            }
+            print(json_text(output))
     except InputError as error:
         print(json_text({"error_code": error.code, "fields": error.fields}))
         return 2

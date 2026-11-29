@@ -13,7 +13,7 @@
   "label_as_of": "2026-11-29T11:15:00Z",
   "cutoff_rule": "exact_utc_kickoff_prematch_schedule_matching_final_archive",
   "training": "expanding_same_competition_visible_regulation_results_only",
-  "cohort": "all archived EPL fixtures in each window, with rejected cases retained",
+  "cohort": "all archived Bundesliga fixtures in each window, with rejected cases retained",
   "windows": [
     {
       "id": "DE1",

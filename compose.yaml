@@ -108,16 +108,37 @@ services:
     profiles: [tools]
     image: ${FRA_RUNTIME_IMAGE:-fra-p1-api:local}
     build: {context: ., target: runtime}
-    environment:
-      <<: *app-env
-      FRA_MODEL_PASSWORD: ${FRA_MODEL_PASSWORD-}
-      FRA_EVAL_PASSWORD: ${FRA_EVAL_PASSWORD-}
+    environment: *app-env
     entrypoint: ["python", "-m", "backend.app.experiments"]
     volumes:
       - ./docs:/research-docs:ro
     depends_on:
       postgres: {condition: service_healthy}
       migrate: {condition: service_completed_successfully}
+    mem_limit: 768m
+
+  evaluator:
+    <<: *app-security
+    profiles: [tools]
+    image: ${FRA_RUNTIME_IMAGE:-fra-p1-api:local}
+    build: {context: ., target: runtime}
+    environment:
+      <<: *app-env
+      FRA_DB_USER: fra_eval
+      FRA_DB_PASSWORD: ${FRA_EVAL_PASSWORD-}
+    entrypoint: ["python", "-m", "backend.app.experiments"]
+    mem_limit: 768m
+
+  predictor:
+    <<: *app-security
+    profiles: [tools]
+    image: ${FRA_RUNTIME_IMAGE:-fra-p1-api:local}
+    build: {context: ., target: runtime}
+    environment:
+      <<: *app-env
+      FRA_DB_USER: fra_model
+      FRA_DB_PASSWORD: ${FRA_MODEL_PASSWORD-}
+    entrypoint: ["python", "-m", "backend.app.experiments"]
     mem_limit: 768m
 
   verify:

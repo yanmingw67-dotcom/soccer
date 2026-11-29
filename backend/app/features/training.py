@@ -11,7 +11,16 @@ from sqlalchemy import Engine
 from sqlalchemy.engine import RowMapping
 
 from backend.app.features.pit import STRICT_POLICY, PitQuery, inspect_pit
-from backend.app.ingest.contracts import InputError, Namespace, date_cutoff, json_hash, json_text
+from backend.app.features.prematch import (
+    EvidenceReference,
+    HistoricalObservation,
+    PrematchContext,
+    SafeFeatures,
+    SafeSchedule,
+    SnapshotAudit,
+    SnapshotEnvelope,
+)
+from backend.app.ingest.contracts import InputError, Namespace, date_cutoff, json_hash
 from backend.app.ingest.review_scope import P1_EPL
 from backend.app.modeling.baselines import Observation
 
@@ -93,18 +102,55 @@ class PublicationCatalog:
 
 @dataclass(frozen=True, slots=True)
 class TrainingSnapshot:
-    serialized: str
+    envelope: SnapshotEnvelope
+
+    @classmethod
+    def from_wire(cls, payload: dict[str, Any]) -> "TrainingSnapshot":
+        return cls(SnapshotEnvelope.model_validate(payload))
 
     @property
     def content(self) -> dict[str, Any]:
-        return dict(json.loads(self.serialized))
+        return self.envelope.model_dump(mode="json")
 
     @property
     def sha256(self) -> str:
         return json_hash(self.content)
 
+    @property
+    def feature_sha256(self) -> str:
+        return json_hash(self.envelope.features.model_dump(mode="json"))
+
     def observations(self) -> tuple[Observation, ...]:
-        return tuple(Observation(**row) for row in self.content["observations"])
+        return tuple(
+            Observation(
+                str(row.home),
+                str(row.away),
+                row.goals_home,
+                row.goals_away,
+                row.age_days,
+                row.neutral,
+            )
+            for row in self.envelope.features.observations
+        )
+
+
+def evidence_reference(row: dict[str, Any]) -> EvidenceReference:
+    return EvidenceReference(
+        version_id=row["id"],
+        revision=row["revision"],
+        raw_id=row["raw_id"],
+        raw_sha256=row["sha256"],
+        line_sha256=row["line_hash"],
+        evidence_id=row["evidence_id"],
+        evidence_sha256=row["evidence_sha256"],
+        anchor_revision_id=row["anchored_schedule_id"]
+        or row.get("anchored_result_id")
+        or row["id"],
+        available_at=row["available_at"],
+        observed_at=row["observed_at"],
+        effective_upper_bound=row["effective_upper_bound"],
+        receipt_sha256=row["receipt_sha256"],
+    )
 
 
 def freeze_training(
@@ -119,8 +165,16 @@ def freeze_training(
         competition != P1_EPL.competition or query.mode != "HISTORICAL_REPLAY"
     ):
         raise InputError("PIT_D2_NOT_APPROVED")
+
+    def receipt_hash(row: RowMapping) -> str | None:
+        receipt = catalog.receipt(row)
+        return str(receipt["receipt_sha256"]) if receipt else None
+
     raw = inspect_pit(
-        engine, query, evidence_gate=lambda row: catalog.allows(row, live=query.mode == "LIVE")
+        engine,
+        query,
+        evidence_gate=lambda row: catalog.allows(row, live=query.mode == "LIVE"),
+        receipt_hash=receipt_hash,
     )
     target = raw["target"]
     if target["competition_key"] != competition:
@@ -129,43 +183,52 @@ def freeze_training(
         raise InputError("PIT_D2_NOT_APPROVED")
     schedule = target["schedule"]
     observations = []
-    provenance = []
+    references = []
     for row in raw["results"]:
         when = row["kickoff_utc"] or date_cutoff(row["local_date"], row["source_timezone"])
         if when >= query.cutoff:
             raise InputError("PIT_FUTURE_TRAINING_MATCH")
         observations.append(
-            {
-                "home": str(row["home_id"]),
-                "away": str(row["away_id"]),
-                "goals_home": row["goals_home"],
-                "goals_away": row["goals_away"],
-                "age_days": (query.cutoff - when).total_seconds() / 86400,
-                "neutral": row["history_neutral"],
-            }
+            HistoricalObservation(
+                match_id=row["match_id"],
+                home=row["home_id"],
+                away=row["away_id"],
+                local_date=row["local_date"],
+                goals_home=row["goals_home"],
+                goals_away=row["goals_away"],
+                age_days=(query.cutoff - when).total_seconds() / 86400,
+                neutral=row["history_neutral"],
+            )
         )
-        provenance.append(dict(row, publication_receipt=catalog.receipt(row)))
+        references.append(evidence_reference(row))
+    context = PrematchContext(
+        match_id=target["id"],
+        home_id=target["home_id"],
+        away_id=target["away_id"],
+        competition=competition,
+        season=target["season_key"],
+        namespace=query.namespace,
+        cutoff=query.cutoff,
+        mode=query.mode,
+        policy=query.policy_version,
+        schedule=SafeSchedule(
+            local_date=schedule["local_date"],
+            kickoff_utc=schedule["kickoff_utc"],
+            time_precision=schedule["time_precision"],
+            neutral=schedule["neutral"],
+            status=schedule["status"],
+        ),
+    )
     return TrainingSnapshot(
-        json_text(
-            {
-                "schema_version": 1,
-                "query": query.model_dump(mode="json"),
-                "competition": competition,
-                "target": target,
-                "observations": observations,
-                "training_results": provenance,
-                "target_publication_receipt": catalog.receipt(schedule),
-                "evidence_catalog_sha256": json_hash(catalog.receipts),
-                "training_sort": "historical kickoff UTC or local date start UTC, then match UUID",
-                "visible_exclusions": raw["visible_exclusion_counts"],
-                "missing": {
-                    "lineups": True,
-                    "market": True,
-                    "xg": True,
-                    "historical_venue": any(row["neutral"] is None for row in observations),
-                    "target_neutral": schedule["neutral"] is None,
-                    "target_clock": schedule["kickoff_utc"] is None,
-                },
-            }
+        SnapshotEnvelope(
+            schema_version=2,
+            missing={"xg": True, "lineups": True, "market": True},
+            features=SafeFeatures(target=context, observations=tuple(observations)),
+            audit=SnapshotAudit(
+                schedule=evidence_reference(schedule),
+                training_results=tuple(references),
+                catalog_sha256=json_hash(catalog.receipts),
+                visible_exclusions=raw["visible_exclusion_counts"],
+            ),
         )
     )

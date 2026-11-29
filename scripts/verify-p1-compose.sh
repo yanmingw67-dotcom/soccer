@@ -71,7 +71,7 @@ check_revision() {
   local revision
   revision="$(db_query 'SELECT version_num FROM fra.alembic_version')" || return
   printf 'PostgreSQL persisted revision: %s\n' "$revision"
-  [[ "$revision" == "0005_p2_test_roles" ]]
+  [[ "$revision" == "0006_p2_r1_role_boundary" ]]
 }
 
 check_cluster() {

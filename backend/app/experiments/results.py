@@ -70,6 +70,18 @@ def calibration(scored: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return output
 
 
+def averages(records: list[dict[str, Any]]) -> dict[str, Any]:
+    return {
+        "n": len(records),
+        "scores": (
+            {key: mean(row["metrics"][key] for row in records) for key in records[0]["metrics"]}
+            if records
+            else {}
+        ),
+        "calibration": calibration(records),
+    }
+
+
 def summarize(items: list[dict[str, Any]], spec: dict[str, Any], seed: int) -> dict[str, Any]:
     common = [
         item
@@ -86,21 +98,20 @@ def summarize(items: list[dict[str, Any]], spec: dict[str, Any], seed: int) -> d
         records = [item["models"].get(family, {}) for item in items]
         scored = [m for m in records if m.get("metrics")]
         predictions = [m for m in records if m.get("prediction_id")]
-        mean_metrics = (
-            {k: mean(m["metrics"][k] for m in scored) for k in scored[0]["metrics"]}
-            if scored
-            else {}
-        )
+        overall = averages(scored)
         models[family] = {
             "predicted": len(predictions),
-            "scored": len(scored),
+            "scored": overall["n"],
+            "archive_denominator": len(items),
             "prediction_coverage": len(predictions) / len(items) if items else None,
-            "scores": mean_metrics,
+            "scores": overall["scores"],
+            "three_model_common": averages([item["models"][family] for item in common]),
+            "three_model_native_common": averages([item["models"][family] for item in native]),
             "native": sum(m["effective_family"] == family for m in predictions),
             "fallback": sum(m["effective_family"] != family for m in predictions),
             "cold_start": sum(m["cold_start"] for m in predictions),
             "failure_codes": dict(Counter(m["error_code"] for m in records if m.get("error_code"))),
-            "calibration": calibration(scored),
+            "calibration": overall["calibration"],
         }
     sample_sizes = [item["observations"] for item in items if item.get("snapshot_id")]
     return {
@@ -112,11 +123,11 @@ def summarize(items: list[dict[str, Any]], spec: dict[str, Any], seed: int) -> d
         "native_common_scored": len(native),
         "models": models,
         "paired": [
-            paired(common, first, second, spec, seed, False)
+            paired(items, first, second, spec, seed, False)
             for first, second in combinations(FAMILIES, 2)
         ],
         "paired_native": [
-            paired(native, first, second, spec, seed, True)
+            paired(items, first, second, spec, seed, True)
             for first, second in combinations(FAMILIES, 2)
         ],
     }

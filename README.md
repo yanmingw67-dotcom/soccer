@@ -183,46 +183,43 @@ done > data/p2/import-text-results.jsonl
 dc run --no-deps --rm -T research data-coverage > data/p2/coverage.json
 ```
 
-### 回放、单场预测及评分
+### P2-R1 回放、单场预测及评分
 
-从已运行的物理卷复跑可以比较完整输入哈希。新库使用导入时的新 UUID 和真实观察时间，
-应保持原始赛果和概率可比，实验输入或队列哈希可能随这些元数据不同。报告中的固定
-`label_as_of` 是既有实验的评价时点。新装库请复制 manifest，为新实验填写实际导入后
-的评价时点，保留原 manifest 和结果，记录新实验哈希。
+从已升级的研究卷复跑时保留原 manifest 的评价时点。新装库的 UUID 和实际观察时间会改变，
+应复制 manifest 并填写真实导入后的评价时点，从而生成单独版本。发布的旧评分快照仍可
+按 ID 读回。新评分读取冻结网格及其历史尾部契约，写入独立评价记录。
+
+定时或人工回放由可信主机运行脚本。三个容器分别使用只读资料角色、预测角色和评分角色。
+脚本在私有临时目录传递 JSONL，预测容器只取得白名单输入和不可变证据引用。评分容器在
+预测阶段全部退出成功后启动，并从数据库读回冻结的概率。
 
 ```bash
-export FRA_CODE=ffc1536d2c36f0d39c02cbfd4b0444ce93049e0d
-export FRA_RUNTIME_IMAGE="fra-p2-research:${FRA_CODE:0:12}"
-# 从 FRA_CODE 的源码构建；包含验收材料的后继提交使用同一个 P2 统计引擎。
+export FRA_CODE="$(git rev-parse HEAD)"
+export FRA_RUNTIME_IMAGE="fra-p2-r1:${FRA_CODE:0:12}"
 dc build research
-receipts=/research-docs/sources/p2-public-push-receipts.json
-dc run --rm --no-deps -T research backtest \
-  --manifest /research-docs/experiments/p2-baseline-manifest.json --receipts "$receipts" \
-  --code-commit "$FRA_CODE" > data/p2/backtest-epl.json
-dc run --rm --no-deps -T research backtest \
-  --manifest /research-docs/experiments/p2-bundesliga-manifest.json --receipts "$receipts" \
-  --code-commit "$FRA_CODE" > data/p2/backtest-de.json
+bash scripts/p2-r1-backtest.sh p2-baseline-manifest.json "$FRA_CODE" > data/p2/backtest-epl-r1.json
+bash scripts/p2-r1-backtest.sh p2-bundesliga-manifest.json "$FRA_CODE" > data/p2/backtest-de-r1.json
 ```
 
-从回放结果的 `samples.B0`、`items` 或只读 API 取 `match_id` 和截止时间，将其设为
-`MATCH_ID`、`CUTOFF`。回放 JSON 中的 `run_id`、`model_id` 和
-`prediction_id` 可用于读取已冻结产物。两种模式为 `HISTORICAL_REPLAY` 和 `LIVE`，
-且 `LIVE` 要求来源已实际观察。英超 D+2 仅用于原批准的赛季和行项目。
+单场预测先生成同一白名单格式的安全输入，可将 `prepare` 的 `--mode` 设为 `LIVE`
+以执行实时观察时点门禁。英超 D+2 仅用于原批准的历史范围。将回测样本或可信研究接口
+中的已知 ID 赋给对应变量。
 
 ```bash
-dc run --rm --no-deps -T research model-train --competition epl --match-id "$MATCH_ID" \
-  --cutoff "$CUTOFF" --family B1 --seed 72189 --receipts "$receipts" --code-commit "$FRA_CODE"
-dc run --rm --no-deps -T research predict --competition epl --match-id "$MATCH_ID" \
-  --cutoff "$CUTOFF" --family B1 --seed 72189 --receipts "$receipts" --code-commit "$FRA_CODE"
-dc run --rm --no-deps -T research evaluate --id "$PREDICTION_ID" \
-  --as-of "$LABEL_AS_OF" --code-commit "$FRA_CODE"
-dc run --rm --no-deps -T research model-inspect --id "$MODEL_ID"
-dc run --rm --no-deps -T research prediction-inspect --id "$PREDICTION_ID"
-dc run --rm --no-deps -T research backtest-inspect --id "$RUN_ID"
+receipts=/research-docs/sources/p2-public-push-receipts.json
+dc run --no-deps --rm -T research prepare --competition epl --match-id "$MATCH_ID"   --cutoff "$CUTOFF" --receipts "$receipts" > data/p2/safe-input.json
+dc run --no-deps --rm -T predictor model-train --family B1 --seed 72189   --code-commit "$FRA_CODE" < data/p2/safe-input.json
+dc run --no-deps --rm -T predictor predict --family B1 --seed 72189   --code-commit "$FRA_CODE" < data/p2/safe-input.json
+dc run --no-deps --rm -T evaluator evaluate --id "$PREDICTION_ID"   --as-of "$LABEL_AS_OF" --code-commit "$FRA_CODE"
+dc run --no-deps --rm -T research evaluation-inspect --id "$EVALUATION_ID"
+dc run --no-deps --rm -T research model-inspect --id "$MODEL_ID"
+dc run --no-deps --rm -T research prediction-inspect --id "$PREDICTION_ID"
+dc run --no-deps --rm -T research backtest-inspect --id "$RUN_ID"
 uv run --offline --locked pytest tests/unit -v
 bash scripts/verify-p1-compose.sh
 bash scripts/verify-p0-volume-upgrade.sh
 ```
 
-验收记录见 [P2 验收](reports/P2_ACCEPTANCE.md)、[数据覆盖](reports/P2_DATA_COVERAGE.md)
-及 [真实回测](reports/P2_BACKTEST.md)。
+原验收材料见 [P2 验收](reports/P2_ACCEPTANCE.md)、[数据覆盖](reports/P2_DATA_COVERAGE.md)
+及 [真实回测](reports/P2_BACKTEST.md)。整改范围、复跑比较与证据见
+[P2-R1 验收](reports/P2_R1_ACCEPTANCE.md)。
