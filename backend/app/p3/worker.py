@@ -1,0 +1,458 @@
+"""Trusted admission and publication, with an independent least-privilege Agent worker."""
+
+from collections.abc import Callable
+from datetime import datetime, timedelta
+from functools import partial
+from typing import Any
+from uuid import UUID
+
+import httpx
+from sqlalchemy import Connection, Engine, text
+
+from backend.app.db.history import one, rows
+from backend.app.features.pit import PitQuery
+from backend.app.features.training import PublicationCatalog, TrainingSnapshot, freeze_training
+from backend.app.ingest.contracts import InputError, Namespace, json_hash, json_text
+from backend.app.modeling.baselines import FAMILIES
+from backend.app.p3.agent import (
+    NODES,
+    PROMPT_VERSION,
+    AttemptBudget,
+    NodeResult,
+    ResearchAgent,
+    provider,
+    resolve,
+)
+from backend.app.p3.config import P3Settings
+from backend.app.p3.evidence import AgentInput, Evidence, Node, historical_form
+from backend.app.p3.jobs import claim, event, fenced, transition
+from backend.app.p3.predictor import PredictionRequest
+from backend.app.p3.read import LINK, LOTTERY_LATEST
+from backend.app.p3.sources import FactorObservation, fetch, store
+from backend.app.registry.research import address, read, write_training_snapshot
+
+ModelRunner = Callable[[PredictionRequest], dict[str, dict[str, Any]]]
+
+
+def model_rpc(config: P3Settings, request: PredictionRequest) -> dict[str, dict[str, Any]]:
+    try:
+        with httpx.Client(timeout=50, follow_redirects=False, trust_env=False) as client:
+            response = client.post(config.predictor_url, content=request.model_dump_json(),
+                                   headers={"Content-Type": "application/json"})
+            response.raise_for_status()
+            return dict(response.json())
+    except (httpx.HTTPError, ValueError):
+        raise InputError("P3_PREDICTOR_UNAVAILABLE") from None
+
+
+def schedule(
+    conn: Connection, operational: Connection, ns: Namespace, match: UUID,
+) -> dict[str, Any]:
+    found = one(conn, """
+        SELECT m.id,m.home_id,m.away_id,h.name AS home,a.name AS away,
+               c.competition_key,r.status,r.kickoff_utc
+        FROM fra.matches m
+        JOIN fra.competitions c ON (c.namespace,c.id)=(m.namespace,m.competition_id)
+        JOIN fra.teams h ON (h.namespace,h.id)=(m.namespace,m.home_id)
+        JOIN fra.teams a ON (a.namespace,a.id)=(m.namespace,m.away_id)
+        JOIN LATERAL (
+          SELECT status,kickoff_utc FROM fra.match_revisions
+          WHERE namespace=m.namespace AND match_id=m.id ORDER BY revision DESC LIMIT 1
+        ) r ON true
+        WHERE m.namespace=:ns AND m.id=:match
+    """, ns=ns, match=match)
+    if not found or found["status"] != "SCHEDULED" or not found["kickoff_utc"]:
+        raise InputError("P3_SCHEDULE_UNAVAILABLE")
+    revisions = rows(operational, """
+        SELECT DISTINCT ON (o.source,o.external_key) o.kind,o.match_id,o.body
+        FROM fra.p3_observations o JOIN fra.p3_sources s USING(namespace,source)
+        WHERE o.namespace=:ns AND o.match_id=:match AND o.kind IN ('FIXTURE','RESULT')
+          AND s.enabled
+        ORDER BY o.source,o.external_key,o.observed_at DESC,o.id DESC
+    """, ns=ns, match=match)
+    for latest in revisions:
+        if (
+            latest["kind"] == "RESULT" or latest["body"]["status"] != "SCHEDULED"
+            or latest["body"]["kickoff"] is None
+            or datetime.fromisoformat(latest["body"]["kickoff"]) != found["kickoff_utc"]
+        ):
+            raise InputError("P3_SCHEDULE_CHANGED")
+    return dict(found)
+
+
+def collect_factors(
+    conn: Connection, snapshot: TrainingSnapshot, *, for_llm: bool,
+) -> list[Evidence]:
+    target = snapshot.envelope.features.target
+    selected = rows(conn, """
+        SELECT recent.* FROM (
+          SELECT DISTINCT ON (o.source,o.external_key) o.*
+          FROM fra.p3_observations o JOIN fra.p3_sources s USING(namespace,source)
+          WHERE o.namespace=:ns AND o.match_id=:match AND o.kind='FACTOR'
+            AND o.observed_at<=:cutoff AND o.available_at<=:cutoff
+            AND s.enabled AND (NOT :for_llm OR s.llm_allowed)
+          ORDER BY o.source,o.external_key,o.observed_at DESC,o.id DESC
+        ) recent ORDER BY observed_at DESC,id LIMIT 64
+    """, ns=target.namespace, match=target.match_id, cutoff=target.cutoff, for_llm=for_llm)
+    answer: list[Evidence] = []
+    for row in selected:
+        evidence = FactorObservation.model_validate(row["body"])
+        if (
+            evidence.revoked or not evidence.allowed_value or evidence.event_at > target.cutoff
+            or (evidence.published_at is not None and evidence.published_at > target.cutoff)
+            or evidence.factor == "NEWS" and evidence.published_at is None
+            or evidence.team_id not in {target.home_id, target.away_id}
+            or json_hash(row["body"]) != row["sha256"]
+        ):
+            continue
+        inference = evidence.factor in {"NEWS", "TACTICS"} or evidence.value in {
+            "EXPECTED_STARTER", "REPORTED_ABSENT", "UNKNOWN",
+        }
+        if evidence.value == "UNKNOWN":
+            continue
+        answer.append(Evidence(
+            id=row["id"], factor=evidence.factor, source=row["source"],
+            observed_at=row["observed_at"], available_at=row["available_at"],
+            published_at=evidence.published_at, event_at=evidence.event_at,
+            team="HOME" if evidence.team_id == target.home_id else "AWAY",
+            player=evidence.player_id, values={"value": evidence.value},
+            classification="INFERENCE" if inference else "FACT",
+        ))
+        if len(answer) == 24:
+            break
+    return answer
+
+
+def lottery_identity(
+    conn: Connection, ns: Namespace, match: UUID, cutoff: datetime, kickoff: datetime,
+) -> list[dict[str, Any]]:
+    return [dict(row) for row in rows(conn, f"""
+        SELECT o.id,o.source,o.external_key,o.body->>'official_number' AS official_number,
+          o.body->>'business_date' AS business_date,o.observed_at
+        FROM ({LOTTERY_LATEST}) o {LINK}
+        WHERE l.state='MATCHED' AND l.match_id=:match AND o.body->>'sale'='OPEN'
+          AND o.body->>'status'='SCHEDULED'
+          AND (o.body->>'kickoff')::timestamptz=:kickoff
+          AND ((o.body->>'sales_start') IS NULL OR (o.body->>'sales_start')::timestamptz<=:point)
+          AND ((o.body->>'sales_end') IS NULL OR (o.body->>'sales_end')::timestamptz>:point)
+        ORDER BY o.source,o.external_key LIMIT 10
+    """, ns=ns, match=match, point=cutoff, kickoff=kickoff)]
+
+
+class TrustedWorker:
+    def __init__(
+        self, engine: Engine, history: Engine, config: P3Settings, predict: ModelRunner,
+    ) -> None:
+        self.engine, self.history, self.config, self.predict = engine, history, config, predict
+
+    def process(self) -> bool:
+        item = claim(self.engine, self.config, agent=False)
+        if not item:
+            return False
+        try:
+            if item["kind"] == "SOURCE_REFRESH":
+                self._refresh(item)
+            elif item["statistics"] is not None:
+                self._publish(item)
+            else:
+                self._prepare(item)
+        except InputError as error:
+            state = "EXPIRED" if error.code in {"P3_DEADLINE", "P3_SNAPSHOT_EXPIRED"} else (
+                "BLOCKED" if error.code in {
+                    "P3_SOURCE_UNAUTHORIZED", "P3_SCHEDULE_UNAVAILABLE",
+                    "P3_SCHEDULE_CHANGED", "PIT_UNKNOWN_TARGET_SCHEDULE",
+                } else "FAILED"
+            )
+            with self.engine.begin() as conn:
+                if fenced(conn, item, "RUNNING"):
+                    transition(conn, item, state, error=error.code)
+        return True
+
+    def _refresh(self, item: dict[str, Any]) -> None:
+        config = self.config
+        if not (
+            config.source_key and config.source_url and config.source_host
+            and config.source_refresh_enabled
+        ):
+            raise InputError("P3_SOURCE_UNAUTHORIZED")
+        with self.engine.begin() as conn:
+            if not fenced(conn, item, "RUNNING"):
+                return
+            current = one(conn, """
+                SELECT enabled,connected,permission_ref FROM fra.p3_sources
+                WHERE namespace=:ns AND source=:source FOR UPDATE
+            """, ns=config.namespace, source=config.source_key)
+            if not current or not all(current.values()):
+                raise InputError("P3_SOURCE_UNAUTHORIZED")
+            fresh = one(conn, """
+                SELECT at FROM fra.p3_job_events WHERE state='SOURCE_REQUEST'
+                AND at > clock_timestamp() - (:interval * interval '1 second') LIMIT 1
+            """, interval=config.source_min_interval)
+            if fresh:
+                raise InputError("P3_SOURCE_RATE_LIMIT")
+            event(conn, item["id"], item["attempt"], "SOURCE_REQUEST")
+        try:
+            raw = fetch(config.source_url, config.source_host,
+                        config.source_token.get_secret_value() if config.source_token else None)
+        except (httpx.HTTPError, ValueError):
+            raise InputError("P3_SOURCE_UNAVAILABLE") from None
+        with self.engine.begin() as conn:
+            if fenced(conn, item, "RUNNING"):
+                try:
+                    store(conn, config.namespace, config.source_key, raw)
+                except ValueError:
+                    raise InputError("P3_SOURCE_SCHEMA") from None
+                transition(conn, item, "SUCCEEDED")
+
+    def _prepare(self, item: dict[str, Any]) -> None:
+        config, ns = self.config, self.config.namespace
+        with self.history.connect() as history, self.engine.connect() as operational:
+            context = schedule(history, operational, ns, item["match_id"])
+        kickoff = context["kickoff_utc"]
+        deadline = kickoff - timedelta(minutes=config.buffer_minutes)
+        with self.engine.begin() as conn:
+            if not fenced(conn, item, "RUNNING"):
+                return
+            now = conn.exec_driver_sql("SELECT clock_timestamp()").scalar_one()
+            if item["cutoff"] >= deadline or now >= deadline:
+                raise InputError("P3_DEADLINE")
+            conn.execute(text("""
+                UPDATE fra.p3_items SET deadline=:deadline,kickoff=:kickoff WHERE id=:id
+            """), dict(deadline=deadline, kickoff=kickoff, id=item["id"]))
+        catalog = PublicationCatalog.load(config.receipts)
+        query = PitQuery(
+            target_match_id=item["match_id"], cutoff=item["cutoff"], mode="LIVE", namespace=ns,
+        )
+        snapshot = freeze_training(self.history, query, context["competition_key"], catalog)
+        target = snapshot.envelope.features.target
+        if target.schedule.kickoff_utc != kickoff:
+            raise InputError("P3_SCHEDULE_CHANGED")
+        links = {"match_id": target.match_id, "cutoff": target.cutoff}
+        sha, _ = address("feature_snapshots", ns, {"links": links, "payload": snapshot.content})
+        with self.engine.begin() as conn:
+            if not fenced(conn, item, "RUNNING"):
+                return
+            if conn.exec_driver_sql("SELECT clock_timestamp()").scalar_one() >= deadline:
+                raise InputError("P3_DEADLINE")
+            identifier = write_training_snapshot(conn, ns, snapshot.content, **links)
+            conn.execute(text("""
+                INSERT INTO fra.p3_proofs
+                (snapshot_id,namespace,match_id,cutoff,kickoff,deadline,sha256,
+                 mode,policy,admission_version)
+                VALUES (:id,:ns,:match,:cutoff,:kickoff,:deadline,:sha,
+                     'LIVE','p1-strict-v1','p3-pit-v1')
+                ON CONFLICT DO NOTHING
+            """), dict(id=identifier, ns=ns, match=target.match_id, cutoff=target.cutoff,
+                       kickoff=kickoff, deadline=deadline, sha=sha))
+            projected = collect_factors(conn, snapshot, for_llm=item["ai"])
+            historical = historical_form(snapshot)
+            projected.extend(historical)
+            inp = AgentInput(
+                run_id=item["id"], match_id=target.match_id, namespace=ns,
+                cutoff=target.cutoff, deadline=deadline, evidence=tuple(projected),
+            )
+            conn.execute(text("""
+                INSERT INTO fra.p3_agent_inputs(item_id,namespace,deadline,body)
+                VALUES (:id,:ns,:deadline,CAST(:body AS jsonb)) ON CONFLICT DO NOTHING
+            """), dict(id=item["id"], ns=ns, deadline=deadline, body=inp.model_dump_json()))
+        statistics = self.predict(PredictionRequest(
+            code_commit=config.code_commit, snapshot=snapshot.envelope,
+        ))
+        with self.engine.begin() as conn:
+            if not fenced(conn, item, "RUNNING"):
+                return
+            meta = {
+                key: {name: value[name] for name in (
+                    "prediction_id", "model_id", "effective_family", "parameters_sha256",
+                    "distribution_sha256", "fallback", "cold_start", "observations", "team_counts",
+                )}
+                for key, value in statistics.items()
+            }
+            if set(meta) != set(FAMILIES):
+                raise InputError("P3_PREDICTOR_INCOMPLETE")
+            conn.execute(text("""
+                UPDATE fra.p3_items SET snapshot_id=:snap,statistics=CAST(:stats AS jsonb)
+                WHERE id=:id
+            """), dict(snap=identifier, id=item["id"], stats=json_text(meta)))
+            event(conn, item["id"], item["attempt"], "STATISTICS_FROZEN")
+            transition(conn, item, "READY" if item["ai"] else "ANALYZED")
+
+    def _publish(self, item: dict[str, Any]) -> None:
+        ns = self.config.namespace
+        with self.history.connect() as history, self.engine.connect() as operational:
+            context = schedule(history, operational, ns, item["match_id"])
+        if context["kickoff_utc"] != item["kickoff"]:
+            raise InputError("P3_SCHEDULE_CHANGED")
+        with self.engine.begin() as conn:
+            if not fenced(conn, item, "RUNNING"):
+                return
+            now = conn.exec_driver_sql("SELECT clock_timestamp()").scalar_one()
+            if now >= item["deadline"]:
+                raise InputError("P3_DEADLINE")
+            inp = one(conn, """
+                SELECT body FROM fra.p3_agent_inputs WHERE item_id=:id AND namespace=:ns
+            """, id=item["id"], ns=ns)
+            if inp is None:
+                raise InputError("P3_AGENT_INPUT_MISSING")
+            projected = AgentInput.model_validate(inp["body"])
+            checkpoints = rows(conn, """
+                SELECT DISTINCT ON (node) body FROM fra.p3_checkpoints
+                WHERE item_id=:id AND attempt<=:attempt ORDER BY node,attempt DESC
+            """, id=item["id"], attempt=item["attempt"])
+            claims = []
+            failing = []
+            for row in checkpoints:
+                node = NodeResult.model_validate(row["body"])
+                acceptable = resolve(projected, node.node)
+                if node.error:
+                    failing.append(node.error)
+                for selection in node.selections:
+                    ev = acceptable.get(selection.evidence_id)
+                    if ev is None or ev.classification != selection.kind:
+                        raise InputError("P3_CLAIM_UNSUPPORTED")
+                    claims.append({
+                        "node": node.node, "kind": selection.kind, "factor": ev.factor,
+                        "evidence_id": str(ev.id), "team": ev.team, "values": ev.values,
+                    })
+                if not node.selections:
+                    claims.append({"node": node.node, "kind": "UNKNOWN"})
+            used = rows(conn, """
+                SELECT provider,model,count(*) AS calls,
+                    COALESCE(sum(input_tokens),0) AS known_input_tokens,
+                    COALESCE(sum(output_tokens),0) AS known_output_tokens,
+                    count(*) FILTER (WHERE input_tokens IS NULL OR output_tokens IS NULL)
+                        AS unknown_usage,
+                    sum(reserved_cost_micros) AS reserved_cost_micros
+                FROM fra.p3_attempts WHERE item_id=:id GROUP BY provider,model
+                ORDER BY provider,model
+            """, id=item["id"])
+            complete = item["ai"] and len(checkpoints) == len(NODES) and not failing
+            if item["ai"] and not used and complete:
+                raise InputError("P3_PROVIDER_ATTEMPT_MISSING")
+            confirmed = lottery_identity(
+                conn, ns, item["match_id"], item["cutoff"], item["kickoff"]
+            )
+            market = []
+            for listing in confirmed:
+                for row in rows(conn, """
+                    SELECT DISTINCT ON (external_key) id,source,body,observed_at
+                    FROM fra.p3_observations
+                    WHERE namespace=:ns AND source=:source AND kind='MARKET'
+                      AND body->>'business_date'=:day
+                      AND CONCAT(body->>'business_date',':',body->>'source_event_id')=:key
+                      AND observed_at<=:cutoff AND available_at<=:cutoff
+                    ORDER BY external_key,observed_at DESC,id DESC LIMIT 24
+                """, ns=ns, source=listing["source"], day=listing["business_date"],
+                    key=listing["external_key"], cutoff=item["cutoff"]):
+                    market.append(dict(row))
+            predictions = {}
+            for family in FAMILIES:
+                value = item["statistics"][family]
+                result = read(conn, "predictions", ns, UUID(value["prediction_id"]))
+                payload = result["content"]["payload"]
+                if (
+                    result["family"] != family or result["snapshot_id"] != item["snapshot_id"]
+                    or result["match_id"] != item["match_id"] or result["cutoff"] != item["cutoff"]
+                    or result["model_id"] != UUID(value["model_id"])
+                    or payload["distribution_sha256"] != value["distribution_sha256"]
+                    or json_hash(payload["distribution"]) != value["distribution_sha256"]
+                ):
+                    raise InputError("P3_PREDICTION_LINK_MISMATCH")
+                predictions[family] = {**value, "distribution": payload["distribution"]}
+            body = {
+                "status": "COMPLETE" if complete else "STATISTICS_ONLY",
+                "mode": "LIVE", "namespace": ns, "prompt_version": PROMPT_VERSION,
+                "data_policy": "p3-pit-v1", "job_id": item["job_id"],
+                "teams": [context["home"], context["away"]],
+                "competition": context["competition_key"], "kickoff": item["kickoff"],
+                "deadline": item["deadline"], "predictions": predictions,
+                "lottery": confirmed, "market": market, "claims": claims,
+                "provider_usage": [dict(row) for row in used],
+                "evidence": [row.model_dump(mode="json") for row in projected.evidence],
+                "limitations": sorted(set(failing)) or (
+                    [] if complete else ["P3_PROVIDER_NOT_ENABLED"] if item["ai"]
+                    else ["P3_STATISTICS_REQUESTED"]
+                ),
+            }
+            # Recheck after assembling to prevent publishing during a deadline crossing.
+            frozen = one(conn, """
+                INSERT INTO fra.p3_reports
+                (item_id,namespace,match_id,cutoff,snapshot_id,body,sha256,created_at)
+                SELECT :id,:ns,:match,:cutoff,:snap,CAST(:body AS jsonb),:sha,point
+                FROM (SELECT clock_timestamp() AS point) now WHERE point<:deadline
+                ON CONFLICT DO NOTHING RETURNING item_id
+            """, id=item["id"], ns=ns, match=item["match_id"], cutoff=item["cutoff"],
+                snap=item["snapshot_id"], body=json_text(body), sha=json_hash(body),
+                deadline=item["deadline"])
+            if not frozen:
+                raise InputError("P3_DEADLINE")
+            transition(conn, item, "SUCCEEDED" if complete or not item["ai"] else "PARTIAL")
+
+
+class AgentWorker:
+    def __init__(
+        self, engine: Engine, config: P3Settings,
+        service_factory: Callable[[P3Settings], Any] = provider,
+    ) -> None:
+        self.engine, self.config, self.service_factory = engine, config, service_factory
+
+    def process(self) -> bool:
+        # A non-pooled session lock keeps the service's total graph concurrency at one.
+        with self.engine.connect() as lock:
+            allowed = lock.exec_driver_sql("SELECT pg_try_advisory_lock(801109)").scalar_one()
+            if not allowed:
+                return False
+            try:
+                return self._run()
+            finally:
+                lock.exec_driver_sql("SELECT pg_advisory_unlock(801109)")
+
+    def _run(self) -> bool:
+        item = claim(self.engine, self.config, agent=True)
+        if not item:
+            return False
+        with self.engine.connect() as conn:
+            inp = one(conn, """
+                SELECT body FROM fra.p3_agent_inputs WHERE item_id=:id AND namespace=:ns
+            """, id=item["id"], ns=self.config.namespace)
+        if not inp:
+            with self.engine.begin() as conn:
+                if fenced(conn, item, "AGENT"):
+                    transition(conn, item, "ANALYZED", agent=True, error="P3_AGENT_INPUT_MISSING")
+            return True
+        inputs = AgentInput.model_validate(inp["body"])
+
+        def checkpoint(node: Node, compute: Callable[[], NodeResult]) -> NodeResult:
+            with self.engine.connect() as conn:
+                old = one(conn, """
+                    SELECT body FROM fra.p3_checkpoints WHERE item_id=:id AND node=:node
+                     AND body->>'error' IS NULL ORDER BY attempt DESC LIMIT 1
+                """, id=item["id"], node=node)
+            output = NodeResult.model_validate(old["body"]) if old else compute()
+            with self.engine.begin() as conn:
+                if not fenced(conn, item, "AGENT"):
+                    raise InputError("P3_AGENT_FENCE_OR_DEADLINE")
+                conn.execute(text("""
+                    INSERT INTO fra.p3_checkpoints(item_id,attempt,node,body)
+                    VALUES (:id,:attempt,:node,CAST(:body AS jsonb)) ON CONFLICT DO NOTHING
+                """), dict(id=item["id"], attempt=item["attempt"], node=node,
+                           body=output.model_dump_json()))
+                event(conn, item["id"], item["attempt"], node, output.error)
+            return output
+        try:
+            try:
+                service = self.service_factory(self.config)
+            except InputError as error:
+                for node in NODES:
+                    unavailable = NodeResult(node=node, selections=(), error=error.code)
+                    checkpoint(node, partial(NodeResult.model_validate, unavailable))
+            else:
+                ResearchAgent(
+                    service, AttemptBudget(self.engine, self.config), checkpoint, item["attempt"],
+                ).run(inputs)
+        except InputError:
+            return True
+        with self.engine.begin() as conn:
+            if fenced(conn, item, "AGENT"):
+                transition(conn, item, "ANALYZED", agent=True)
+        return True

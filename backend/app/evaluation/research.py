@@ -33,6 +33,16 @@ def evaluate_frozen(
     as_of: datetime,
     code_commit: str,
 ) -> dict[str, Any]:
+    stored_prediction = read(conn, "predictions", ns, UUID(str(prediction["id"])))
+    if stored_prediction != prediction:
+        raise InputError("EVALUATION_PREDICTION_NOT_AUTHORITATIVE")
+    model = read(conn, "model_versions", ns, stored_prediction["model_id"])
+    keys = ("match_id", "snapshot_id", "family", "cutoff")
+    if any(model[key] != stored_prediction[key] for key in keys):
+        raise InputError("EVALUATION_MODEL_LINK_MISMATCH")
+    distribution = stored_prediction["content"]["payload"]["distribution"]
+    if model["content"]["payload"]["effective_family"] != distribution["effective_family"]:
+        raise InputError("EVALUATION_MODEL_LINK_MISMATCH")
     as_of = utc(as_of)
     if as_of < prediction["cutoff"]:
         raise InputError("EVALUATION_AS_OF_BEFORE_CUTOFF")

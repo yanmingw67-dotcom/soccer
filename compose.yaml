@@ -34,9 +34,11 @@ services:
       FRA_MODEL_PASSWORD: ${FRA_MODEL_PASSWORD-}
       FRA_EVAL_PASSWORD: ${FRA_EVAL_PASSWORD-}
       FRA_MODELTEST_PASSWORD: ${FRA_MODELTEST_PASSWORD-}
+      FRA_AGENT_PASSWORD: ${FRA_AGENT_PASSWORD-}
+      FRA_P3_TRUSTED_PASSWORD: ${FRA_P3_TRUSTED_PASSWORD-}
       TZ: UTC
     command: ["postgres", "-c", "timezone=UTC", "-c", "log_timezone=UTC"]
-    networks: [default, predictor_private]
+    networks: [default, predictor_private, agent_db]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 2s
@@ -47,6 +49,7 @@ services:
       - ./scripts/init-postgres.sh:/docker-entrypoint-initdb.d/10-fra.sh:ro
       - ./scripts/provision-importer.sh:/opt/fra/provision-importer.sh:ro
       - ./scripts/provision-p2.sh:/opt/fra/provision-p2.sh:ro
+      - ./scripts/provision-p3.sh:/opt/fra/provision-p3.sh:ro
     restart: unless-stopped
     mem_limit: 1536m
     logging:
@@ -67,7 +70,14 @@ services:
     <<: *app-security
     image: ${FRA_RUNTIME_IMAGE:-fra-p1-api:local}
     build: {context: ., target: runtime}
-    environment: *app-env
+    environment:
+      <<: *app-env
+      FRA_P3_WEB_TOKEN: ${FRA_P3_WEB_TOKEN-}
+      FRA_P3_ORIGIN: ${FRA_P3_ORIGIN:-http://127.0.0.1:4173}
+      FRA_P3_QUEUE_LIMIT: ${FRA_P3_QUEUE_LIMIT:-200}
+      FRA_P3_BUFFER_MINUTES: ${FRA_P3_BUFFER_MINUTES:-5}
+      FRA_P3_MODEL_ENABLED: ${FRA_P3_MODEL_ENABLED:-false}
+      FRA_P3_SCHEDULED: ${FRA_P3_SCHEDULED:-false}
     depends_on:
       postgres: {condition: service_healthy}
       migrate: {condition: service_completed_successfully}
@@ -143,6 +153,97 @@ services:
     networks: [predictor_private]
     mem_limit: 768m
 
+  p3-trusted:
+    <<: *app-security
+    profiles: [p3]
+    image: ${FRA_RUNTIME_IMAGE:-fra-p1-api:local}
+    build: {context: ., target: runtime}
+    environment:
+      <<: *app-env
+      FRA_DB_USER: fra_p3_trusted
+      FRA_DB_PASSWORD: ${FRA_P3_TRUSTED_PASSWORD-}
+      FRA_P3_CODE_COMMIT: ${FRA_P3_CODE_COMMIT:-0000000000000000000000000000000000000000}
+      FRA_P3_BUFFER_MINUTES: ${FRA_P3_BUFFER_MINUTES:-5}
+      FRA_P3_QUEUE_LIMIT: ${FRA_P3_QUEUE_LIMIT:-200}
+      FRA_P3_MODEL_ENABLED: ${FRA_P3_MODEL_ENABLED:-false}
+      FRA_P3_SCHEDULED: ${FRA_P3_SCHEDULED:-false}
+      FRA_P3_SCHEDULED_HOUR: ${FRA_P3_SCHEDULED_HOUR:-20}
+      FRA_P3_SCHEDULED_MINUTE: ${FRA_P3_SCHEDULED_MINUTE:-30}
+      FRA_P3_SCHEDULED_HOURS_AHEAD: ${FRA_P3_SCHEDULED_HOURS_AHEAD:-24}
+      FRA_P3_SOURCE_KEY: ${FRA_P3_SOURCE_KEY-}
+      FRA_P3_SOURCE_HOST: ${FRA_P3_SOURCE_HOST-}
+      FRA_P3_SOURCE_URL: ${FRA_P3_SOURCE_URL-}
+      FRA_P3_SOURCE_TOKEN: ${FRA_P3_SOURCE_TOKEN-}
+      FRA_P3_SOURCE_MIN_INTERVAL: ${FRA_P3_SOURCE_MIN_INTERVAL:-300}
+      FRA_P3_SOURCE_REFRESH_ENABLED: ${FRA_P3_SOURCE_REFRESH_ENABLED:-false}
+    command: ["python", "-m", "backend.app.p3", "trusted"]
+    networks: [default, predictor_private]
+    volumes:
+      - ./docs/sources/p2-public-push-receipts.json:/app/docs/sources/p2-public-push-receipts.json:ro
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      p3-predictor: {condition: service_started}
+    restart: unless-stopped
+    mem_limit: 512m
+
+  p3-predictor:
+    <<: *app-security
+    profiles: [p3]
+    image: ${FRA_RUNTIME_IMAGE:-fra-p1-api:local}
+    build: {context: ., target: runtime}
+    environment:
+      <<: *app-env
+      FRA_DB_USER: fra_model
+      FRA_DB_PASSWORD: ${FRA_MODEL_PASSWORD-}
+    command: ["uvicorn", "backend.app.p3.predictor:create_model_app", "--factory",
+              "--host", "0.0.0.0", "--port", "8001", "--limit-concurrency", "3"]
+    networks: [predictor_private]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    restart: unless-stopped
+    mem_limit: 768m
+
+  p3-agent:
+    <<: *app-security
+    profiles: [p3]
+    image: ${FRA_RUNTIME_IMAGE:-fra-p1-api:local}
+    build: {context: ., target: runtime}
+    environment:
+      <<: *app-env
+      FRA_DB_USER: fra_agent
+      FRA_DB_PASSWORD: ${FRA_AGENT_PASSWORD-}
+      FRA_P3_MODEL_ENABLED: ${FRA_P3_MODEL_ENABLED:-false}
+      FRA_P3_MODEL_ID: ${FRA_P3_MODEL_ID-}
+      FRA_P3_MODEL_HOST: ${FRA_P3_MODEL_HOST-}
+      FRA_P3_MODEL_URL: ${FRA_P3_MODEL_URL-}
+      FRA_P3_MODEL_KEY: ${FRA_P3_MODEL_KEY-}
+      FRA_P3_MODEL_APPROVAL: ${FRA_P3_MODEL_APPROVAL-}
+      FRA_P3_MODEL_PROXY: http://p3-egress:8890
+      FRA_P3_MODEL_TIMEOUT: ${FRA_P3_MODEL_TIMEOUT:-12}
+      FRA_P3_MAX_INPUT_TOKENS: ${FRA_P3_MAX_INPUT_TOKENS:-6000}
+      FRA_P3_MAX_OUTPUT_TOKENS: ${FRA_P3_MAX_OUTPUT_TOKENS:-350}
+      FRA_P3_DAILY_CALLS: ${FRA_P3_DAILY_CALLS:-0}
+      FRA_P3_DAILY_TOKENS: ${FRA_P3_DAILY_TOKENS:-0}
+      FRA_P3_DAILY_COST_MICROS: ${FRA_P3_DAILY_COST_MICROS:-0}
+      FRA_P3_CALL_COST_MICROS: ${FRA_P3_CALL_COST_MICROS:-0}
+    command: ["python", "-m", "backend.app.p3", "agent"]
+    networks: [agent_db, agent_egress]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    restart: unless-stopped
+    mem_limit: 512m
+
+  p3-egress:
+    <<: *app-security
+    profiles: [p3-provider]
+    image: ${FRA_RUNTIME_IMAGE:-fra-p1-api:local}
+    build: {context: ., target: runtime}
+    environment:
+      FRA_P3_MODEL_HOST: ${FRA_P3_MODEL_HOST-}
+    command: ["python", "-m", "backend.app.p3.egress"]
+    networks: [agent_egress, egress_public]
+    mem_limit: 128m
+
   verify:
     <<: *app-security
     profiles: [test]
@@ -171,3 +272,9 @@ volumes:
 networks:
   predictor_private:
     internal: true
+
+  agent_db:
+    internal: true
+  agent_egress:
+    internal: true
+  egress_public: {}

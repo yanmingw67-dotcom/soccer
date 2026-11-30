@@ -18,3 +18,5 @@ COMMIT;
 SQL
 /opt/fra/provision-importer.sh
 /opt/fra/provision-p2.sh
+
+/opt/fra/provision-p3.sh

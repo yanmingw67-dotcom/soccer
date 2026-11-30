@@ -5,7 +5,9 @@ description = "Football Research Agent infrastructure"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic",
+    "apscheduler>=3.11,<4",
     "fastapi",
+    "langgraph>=1,<2",
     "numpy>=2.5.5",
     "psycopg[binary]",
     "pydantic-settings",

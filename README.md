@@ -223,3 +223,57 @@ bash scripts/verify-p0-volume-upgrade.sh
 原验收材料见 [P2 验收](reports/P2_ACCEPTANCE.md)、[数据覆盖](reports/P2_DATA_COVERAGE.md)
 及 [真实回测](reports/P2_BACKTEST.md)。整改范围、复跑比较与证据见
 [P2-R1 验收](reports/P2_R1_ACCEPTANCE.md)。
+
+## P3 中文研究工作台
+
+复制 .env.example 为本地 .env，生成独立随机密码和至少 32 字符的工作台令牌，并将 FRA_P3_CODE_COMMIT 设为当前 Git Commit。保持来源和 Provider 开关关闭即可完成本地复现。启动后访问 http://127.0.0.1:4173 并输入本地令牌。
+
+```bash
+docker compose --profile p3 up -d --build
+npm --prefix frontend ci
+npm --prefix frontend run dev
+```
+
+API 更换宿主机端口时，设置 FRA_API_TARGET。停止时中断 Vite 并运行 docker compose --profile p3 --profile p3-provider stop。默认 API 绑定宿主机环回地址。
+
+### 升级 P2-R1 保留卷
+
+备份原数据库和数据卷，保持原项目及基础角色密码。在原项目 .env 填写 P3 角色密码，重建 PostgreSQL 容器加载新脚本和环境，再配置附加角色并执行追加迁移。
+
+```bash
+docker compose up -d --wait postgres
+docker compose exec -T postgres sh /opt/fra/provision-p3.sh
+docker compose build migrate
+docker compose run --rm -T migrate alembic upgrade head
+docker compose --profile p3 up -d --build
+```
+
+运行 scripts/verify-p2-volume-p3.sh 并传入 PostgreSQL 源容器名，可在 0007 数据库副本上校验迁移和冻结记录指纹。
+
+### 接入数据和运行研究
+
+用可信角色登记授权来源。竞彩及 P3 赛事观测使用归一化 JSON，字段见 backend/app/p3/sources.py。运营命令如下，文件在可信进程中读取。
+
+```bash
+python -m backend.app.p3 register SOURCE LOTTERY APPROVAL_REF
+python -m backend.app.p3 import SOURCE FILE
+python -m backend.app.p3 probe SOURCE
+```
+
+全球新赛事实体和历史样本继续通过 P1 来源契约导入。P3 FIXTURE 和 RESULT 关联已验证的内部赛事 UUID。真实采集经授权并验证归一化 HTTPS 源后启用。默认候选日程为北京时间 20:30，研究未来 24 小时已确认开售的目标，默认关闭。真实 Provider 配置须包含批准记录、HTTPS 域名和 API 地址、模型、密钥及已获批额度。完成后启动 p3-provider profile 中的出口中继。认证和权限详见 [P3 架构](docs/p3-architecture.md)。
+
+### 复现验收
+
+```bash
+uv sync --locked
+npm --prefix frontend ci
+npm --prefix frontend exec -- playwright install chromium
+uv run --offline --locked ruff check .
+uv run --offline --locked mypy
+uv run --offline --locked pytest tests/unit
+bash scripts/verify-p1-compose.sh
+bash scripts/verify-p0-volume-upgrade.sh
+bash scripts/verify-p3.sh
+```
+
+P3 脚本为浏览器和 PostgreSQL 测试创建独立项目和临时登录。安装依赖和浏览器后可离线运行。设置 FRA_P3_EVIDENCE_DIR 可保留截图和 TEST 审计。

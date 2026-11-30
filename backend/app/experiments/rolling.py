@@ -245,14 +245,20 @@ def score_backtest(
     header, predictions = exchange(records, ns)
     manifest = header["manifest"]
     code_commit = header["code_commit"]
+    if ns == Namespace.REAL:
+        authoritative_queue = candidates(evaluator, manifest)
+        if json_hash(authoritative_queue) != header["queue_sha256"]:
+            raise InputError("BACKTEST_EXCHANGE_QUEUE_NOT_AUTHORITATIVE")
     started = perf_counter()
     items = []
     sample = {}
-    stage_runtime = {}
+    stage_runtime: dict[str, Any] = {}
     for entry in predictions:
         if entry.pop("kind") == "end":
-            sample = entry.pop("samples")
-            stage_runtime = entry
+            stage_runtime = {
+                key: entry[key] for key in ("freeze_seconds", "prediction_seconds", "model_seconds")
+                if key in entry
+            }
         else:
             if set(entry["models"]) != set(FAMILIES):
                 raise InputError("BACKTEST_INCOMPLETE_PREDICTIONS")
@@ -267,6 +273,7 @@ def score_backtest(
         "code_commit": code_commit,
         "environment": header["environment"],
         "protocol": header["protocol"],
+        "audit_version": "p3-authoritative-backtest-v1",
     }
     with evaluator.begin() as conn:
         run = write(conn, "backtest_runs", ns, content, state="FROZEN")
@@ -277,8 +284,10 @@ def score_backtest(
             evaluator.connect().execution_options(isolation_level="REPEATABLE READ") as conn,
             conn.begin(),
         ):
-            for family, result in item["models"].items():
-                prediction_id = result.get("prediction_id")
+            for family, supplied in item["models"].items():
+                prediction_id = supplied.get("prediction_id")
+                result: dict[str, Any] = {"error_code": "BACKTEST_PREDICTION_UNAVAILABLE"}
+                item["models"][family] = result
                 if prediction_id:
                     frozen = read(conn, "predictions", ns, UUID(prediction_id))
                     payload = frozen["content"]["payload"]
@@ -287,10 +296,49 @@ def score_backtest(
                         or frozen["family"] != family
                         or str(frozen["snapshot_id"]) != item["snapshot_id"]
                         or frozen["cutoff"] != datetime.fromisoformat(item["kickoff_utc"])
-                        or payload["distribution_sha256"] != result["distribution_sha256"]
+                        or payload["distribution_sha256"] != supplied.get("distribution_sha256")
+                        or payload["distribution_sha256"] != json_hash(payload["distribution"])
                     ):
                         raise InputError("BACKTEST_EXCHANGE_PREDICTION_MISMATCH")
-                    result["wdl"] = payload["distribution"]["derived"]["wdl_home_draw_away"]
+                    version = read(conn, "model_versions", ns, frozen["model_id"])
+                    model = version["content"]["payload"]
+                    snapshot = read(conn, "feature_snapshots", ns, frozen["snapshot_id"])
+                    admitted = TrainingSnapshot.from_wire(snapshot["content"]["payload"])
+                    target = admitted.envelope.features.target
+                    if (
+                        target.match_id != frozen["match_id"] or target.namespace != ns
+                        or target.cutoff != frozen["cutoff"] or target.policy != item["policy"]
+                        or target.season != manifest["season"]
+                        or target.competition != manifest["competition"]
+                        or target.mode != manifest["mode"]
+                        or model["input_sha256"] != admitted.feature_sha256
+                        or model["snapshot_payload_sha256"] != admitted.sha256
+                    ):
+                        raise InputError("BACKTEST_EXCHANGE_SNAPSHOT_MISMATCH")
+                    result.clear()
+                    result.update({
+                        k: model[k] for k in ("effective_family", "parameters_sha256",
+                            "fallback", "cold_start")
+                    })
+                    result.update(
+                        prediction_id=prediction_id, snapshot_id=str(frozen["snapshot_id"]),
+                        model_id=str(frozen["model_id"]), input_sha256=admitted.feature_sha256,
+                        snapshot_payload_sha256=admitted.sha256,
+                        distribution_sha256=payload["distribution_sha256"],
+                        observations=len(admitted.observations()),
+                        team_counts=model["target_team_training_counts"],
+                        wdl=payload["distribution"]["derived"]["wdl_home_draw_away"],
+                    )
+                    item["observations"] = result["observations"]
+                    if item["policy"] == "p1-strict-v1" and family not in sample:
+                        sample[family] = {
+                            "prediction_id": prediction_id, "match_id": str(frozen["match_id"]),
+                            "cutoff": item["kickoff_utc"],
+                            "distribution_sha256": payload["distribution_sha256"],
+                            "schedule": admitted.envelope.audit.schedule.model_dump(mode="json"),
+                            "distribution": {key: payload["distribution"][key] for key in
+                                ("home_rate", "away_rate", "rho", "tail_mass", "derived")},
+                        }
                     try:
                         result.update(
                             evaluate_frozen(
@@ -352,7 +400,7 @@ def score_backtest(
         "items": items,
         "samples": sample,
     }
-    runtime = dict(stage_runtime, evaluation_seconds=after_evaluation - started)
+    runtime = {**stage_runtime, "evaluation_seconds": after_evaluation - started}
     with evaluator.begin() as conn:
         prior = one(
             conn,

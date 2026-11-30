@@ -9,10 +9,11 @@ from typing import Any
 
 from sqlalchemy import Engine
 
+from backend.app.db.history import one
 from backend.app.features.training import TrainingSnapshot
-from backend.app.ingest.contracts import json_hash, json_text
+from backend.app.ingest.contracts import InputError, json_hash, json_text
 from backend.app.modeling.baselines import CONFIG, VERSION, Family, fit_forecast
-from backend.app.registry.research import write, write_training_snapshot
+from backend.app.registry.research import address, write, write_training_snapshot
 
 
 def environment() -> dict[str, str]:
@@ -38,6 +39,22 @@ def predict(
     cutoff = target.cutoff
     ns = target.namespace
     match = target.match_id
+    if target.mode == "LIVE":
+        sha, proof_id = address(
+            "feature_snapshots", ns,
+            {"links": {"match_id": match, "cutoff": cutoff}, "payload": content},
+        )
+        with worker.connect() as conn:
+            admission = one(conn, """
+                SELECT snapshot_id FROM fra.p3_proofs
+                WHERE snapshot_id=:id AND namespace=:ns AND match_id=:match
+                  AND cutoff=:cutoff AND kickoff=:kickoff AND sha256=:sha
+                  AND mode='LIVE' AND policy=:policy AND admission_version='p3-pit-v1'
+                  AND issuer='fra_p3_trusted' AND deadline > clock_timestamp()
+            """, id=proof_id, ns=ns, match=match, cutoff=cutoff,
+                kickoff=target.schedule.kickoff_utc, sha=sha, policy=target.policy)
+        if admission is None:
+            raise InputError("P3_SNAPSHOT_UNAUTHORIZED")
     start = perf_counter()
     fitted, dist = fit_forecast(
         family, data, str(target.home_id), str(target.away_id), target.schedule.neutral
@@ -58,6 +75,11 @@ def predict(
     with worker.begin() as conn:
         links = {"match_id": match, "cutoff": cutoff}
         feature = write_training_snapshot(conn, ns, content, **links)
+        if target.mode == "LIVE" and one(conn, """
+            SELECT snapshot_id FROM fra.p3_proofs
+            WHERE snapshot_id=:id AND deadline > clock_timestamp()
+        """, id=feature) is None:
+            raise InputError("P3_SNAPSHOT_EXPIRED")
         model = write(
             conn,
             "model_versions",

@@ -32,3 +32,24 @@ jobs:
         run: bash scripts/verify-p1-compose.sh
       - name: Upgrade a P0 PostgreSQL volume in place
         run: bash scripts/verify-p0-volume-upgrade.sh
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build Chinese workbench and install Chromium
+        run: |
+          npm --prefix frontend ci
+          npm --prefix frontend run build
+          npm --prefix frontend exec -- playwright install --with-deps chromium
+      - name: P3 PostgreSQL, network isolation and browser
+        run: |
+          export FRA_P3_EVIDENCE_DIR="$RUNNER_TEMP/fra-p3-evidence"
+          bash scripts/verify-p3.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fra-p3-test-evidence
+          path: ${{ runner.temp }}/fra-p3-evidence
+          if-no-files-found: ignore

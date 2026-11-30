@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "checked_date_shanghai": "2026-11-30",
+  "sources": [
+    {
+      "id": "sporttery-official",
+      "organization": "国家体育总局体育彩票管理中心",
+      "kind": "LOTTERY",
+      "entrypoints": ["https://www.sporttery.cn/jc/zqszsc/", "https://www.sporttery.cn/jc/zqsgkj/"],
+      "fields_seen_in_public_index": ["official_number", "league", "home", "away", "kickoff", "sale", "wdl", "handicap"],
+      "probe": {"method": "HEAD", "status": [200, 200], "browser_tool_direct_fetch": "TIMEOUT"},
+      "coverage": null,
+      "frequency": null,
+      "approval": "BLOCKED",
+      "authorized_uses": [],
+      "price": null,
+      "credential_requirement": "UNKNOWN",
+      "imported_real_observations": 0
+    },
+    {
+      "id": "user-licensed-lottery-file",
+      "kind": "LOTTERY",
+      "authorization": "WRITTEN_PERMISSION_AND_FILE_REQUIRED",
+      "approval": "BLOCKED",
+      "coverage": null,
+      "imported_real_observations": 0
+    },
+    {
+      "id": "football-data-org",
+      "kind": "FIXTURE",
+      "entrypoints": ["https://www.football-data.org/coverage", "https://api.football-data.org/v4/competitions"],
+      "probe": {"method": "HEAD", "status": 200},
+      "lottery_identity": false,
+      "verified_coverage": null,
+      "credential_requirement": "API_TOKEN_FOR_AUTHENTICATED_USE",
+      "approval": "BLOCKED",
+      "imported_real_observations": 0
+    },
+    {
+      "id": "openfootball-p2",
+      "kind": "HISTORY",
+      "entrypoints": ["https://github.com/openfootball/football.json"],
+      "approval": "EXISTING_P2_SCOPE",
+      "lottery_identity": false,
+      "coverage_evidence": "../../reports/P2_R1_ACCEPTANCE.md"
+    }
+  ]
+}
