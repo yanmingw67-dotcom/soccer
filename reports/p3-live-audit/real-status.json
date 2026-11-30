@@ -1,5 +1,5 @@
 {
-  "base_commit": "5a199ef2db3ce1e802f46e8627ebab8ddd7cdf77",
+  "base_commit": "d7dc4636881e1cbdcd4827a95e45656a75c79bed",
   "checked_date": "2026-11-30",
   "timezone": "Asia/Shanghai",
   "namespace": "REAL",
@@ -31,7 +31,39 @@
   "collection_failures": [],
   "downgrades": [],
   "rejections": [],
-  "public_document_checks": [
+  "gates": [
+    {
+      "id": "L01",
+      "status": "BLOCKED",
+      "reason": "APPROVED_NATIVE_DATA_RIGHTS_AND_CREDENTIALS_PENDING"
+    },
+    {
+      "id": "L02",
+      "status": "BLOCKED",
+      "reason": "DEEPSEEK_CALL_DATA_EGRESS_AND_BUDGET_APPROVAL_PENDING"
+    },
+    {
+      "id": "L03",
+      "status": "BLOCKED",
+      "reason": "AUTHORIZED_LIVE_INPUTS_AND_IDENTITY_MAPPINGS_PENDING"
+    },
+    {
+      "id": "L04",
+      "status": "BLOCKED",
+      "reason": "AUTHORIZED_PREMATCH_DATA_AND_PROVIDER_RUNS_PENDING"
+    },
+    {
+      "id": "L05",
+      "status": "BLOCKED",
+      "reason": "LIVE_ACCEPTANCE_EVIDENCE_PENDING"
+    }
+  ],
+  "model_candidate": {
+    "provider": "DEEPSEEK",
+    "model_id": "deepseek-flash",
+    "approval": "PENDING"
+  },
+  "public_document_checks_previous_round": [
     {
       "url": "https://www.sporttery.cn/jc/zqszsc/",
       "outcome": "BROWSER_FETCH_TIMEOUT",
@@ -43,11 +75,17 @@
       "fixture_rows_verified": 0
     }
   ],
-  "gates": [
-    {"id": "L01", "status": "BLOCKED", "reason": "PROVIDER_DATA_RIGHTS_AND_PROJECT_APPROVAL_PENDING"},
-    {"id": "L02", "status": "BLOCKED", "reason": "MODEL_SELECTION_CREDENTIALS_DATA_EGRESS_AND_BUDGET_PENDING"},
-    {"id": "L03", "status": "BLOCKED", "reason": "AUTHORIZED_LIVE_INPUTS_AND_IDENTITY_MAPPINGS_PENDING"},
-    {"id": "L04", "status": "BLOCKED", "reason": "AUTHORIZED_PREMATCH_DATA_AND_PROVIDER_RUNS_PENDING"},
-    {"id": "L05", "status": "BLOCKED", "reason": "LIVE_ACCEPTANCE_EVIDENCE_PENDING"}
-  ]
+  "global_research_requires_lottery": false,
+  "lottery_acceptance": {
+    "C01": "BLOCKED",
+    "C02": "BLOCKED"
+  },
+  "offline_regression": {
+    "baseline_passed": 133,
+    "new_unit_passed": 23,
+    "new_postgres_passed": 2,
+    "total_passed": 158,
+    "fixture_namespace": "TEST",
+    "provider_http": "MOCK"
+  }
 }

@@ -1,0 +1,10 @@
+{
+  "source_key": "demo-fdo-fixtures",
+  "namespace": "TEST",
+  "name": "Synthetic contract example",
+  "terms_status": "FIXTURE",
+  "terms_ref": "urn:fra:synthetic:fdo",
+  "verified_at": "2099-08-01T00:00:00Z",
+  "allowed_use": "synthetic offline tests",
+  "coverage": "synthetic competition"
+}

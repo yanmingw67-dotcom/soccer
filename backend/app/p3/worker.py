@@ -16,6 +16,7 @@ from backend.app.features.training import PublicationCatalog, TrainingSnapshot, 
 from backend.app.ingest.contracts import InputError, Namespace, json_hash, json_text
 from backend.app.modeling.baselines import FAMILIES
 from backend.app.p3.agent import (
+    DEEPSEEK_PROMPT_VERSION,
     PROMPT_VERSION,
     AttemptBudget,
     NodeResult,
@@ -47,7 +48,8 @@ def model_rpc(config: P3Settings, request: PredictionRequest) -> dict[str, dict[
 
 
 def schedule(
-    conn: Connection, operational: Connection, ns: Namespace, match: UUID,
+    conn: Connection, operational: Connection, ns: Namespace, match: UUID, *,
+    for_llm: bool = False,
 ) -> dict[str, Any]:
     found = one(conn, """
         SELECT m.id,m.home_id,m.away_id,h.name AS home,a.name AS away,
@@ -75,7 +77,10 @@ def schedule(
         WHERE l.namespace=:ns AND l.match_id=:match
     """, ns=ns, match=match)
     feeds = rows(operational, """
-        SELECT s.enabled,s.last_error, EXISTS(
+        SELECT s.source,s.enabled,s.last_error,s.llm_allowed, EXISTS(
+            SELECT 1 FROM fra.p3_source_attempts a
+            WHERE (a.namespace,a.source)=(s.namespace,s.source) AND a.native_provider IS NOT NULL
+        ) AS native, EXISTS(
             SELECT 1 FROM fra.p3_source_receipts r
             WHERE (r.namespace,r.source)=(s.namespace,s.source)
               AND COALESCE(r.source_as_of,r.observed_at) >
@@ -93,6 +98,12 @@ def schedule(
     if feeds and not any(feed["enabled"] and not feed["last_error"] and feed["current"]
                          for feed in feeds):
         raise InputError("P3_FIXTURE_SOURCE_STALE")
+    for feed in feeds:
+        if feed["source"] == found["source_key"] and feed["native"]:
+            if not feed["enabled"] or feed["last_error"] or not feed["current"]:
+                raise InputError("P3_FIXTURE_SOURCE_STALE")
+            if for_llm and not feed["llm_allowed"]:
+                raise InputError("P3_FIXTURE_EGRESS_NOT_AUTHORIZED")
     revisions = rows(operational, """
         SELECT DISTINCT ON (o.source,o.external_key) o.kind,o.match_id,o.body
         FROM fra.p3_observations o JOIN fra.p3_sources s USING(namespace,source)
@@ -108,6 +119,31 @@ def schedule(
         ):
             raise InputError("P3_SCHEDULE_CHANGED")
     return dict(found)
+
+
+def check_training_egress(
+    history: Connection, operational: Connection, ns: Namespace, versions: list[UUID],
+) -> None:
+    if not versions:
+        return
+    blocked = rows(operational, """
+        SELECT s.source FROM fra.p3_sources s WHERE s.namespace=:ns
+          AND (NOT s.enabled OR NOT s.llm_allowed)
+          AND EXISTS(SELECT 1 FROM fra.p3_source_attempts a
+                     WHERE (a.namespace,a.source)=(s.namespace,s.source)
+                       AND a.native_provider IS NOT NULL)
+    """, ns=ns)
+    if blocked and one(history, """
+        SELECT 1 FROM fra.match_results r
+        JOIN fra.raw_records raw ON (raw.namespace,raw.id)=(r.namespace,r.raw_id)
+        JOIN fra.import_batches b ON (b.namespace,b.id)=(raw.namespace,raw.batch_id)
+        JOIN fra.raw_artifacts a ON (a.namespace,a.id)=(b.namespace,b.artifact_id)
+        JOIN fra.data_sources s ON (s.namespace,s.id)=(a.namespace,a.source_id)
+        WHERE r.namespace=:ns AND r.id=ANY(:versions) AND s.source_key=ANY(:sources)
+        LIMIT 1
+    """, ns=ns, versions=versions, sources=[row["source"] for row in blocked]):
+        # FORM and model projections can both derive from native results.
+        raise InputError("P3_FIXTURE_EGRESS_NOT_AUTHORIZED")
 
 
 def collect_factors(
@@ -200,6 +236,7 @@ class TrustedWorker:
                     "P3_SOURCE_UNAUTHORIZED", "P3_SCHEDULE_UNAVAILABLE",
                     "P3_SCHEDULE_CHANGED", "PIT_UNKNOWN_TARGET_SCHEDULE",
                     "P3_FIXTURE_SOURCE_STALE", "P3_LOTTERY_SOURCE_STALE",
+                    "P3_FIXTURE_EGRESS_NOT_AUTHORIZED", "P3_NATIVE_ACCESS_NOT_CONFIGURED",
                 } else "FAILED"
             )
             with self.engine.begin() as conn:
@@ -244,7 +281,9 @@ class TrustedWorker:
     def _prepare(self, item: dict[str, Any]) -> None:
         config, ns = self.config, self.config.namespace
         with self.history.connect() as history, self.engine.connect() as operational:
-            context = schedule(history, operational, ns, item["match_id"])
+            context = schedule(
+                history, operational, ns, item["match_id"], for_llm=item["ai"],
+            )
         kickoff = context["kickoff_utc"]
         deadline = kickoff - timedelta(minutes=config.buffer_minutes)
         with self.engine.begin() as conn:
@@ -262,6 +301,11 @@ class TrustedWorker:
             target_match_id=item["match_id"], cutoff=item["cutoff"], mode="LIVE", namespace=ns,
         )
         snapshot = freeze_training(self.history, query, context["competition_key"], catalog)
+        if item["ai"]:
+            with self.history.connect() as history, self.engine.connect() as operational:
+                check_training_egress(history, operational, ns, [
+                    ref.version_id for ref in snapshot.envelope.audit.training_results
+                ])
         target = snapshot.envelope.features.target
         if target.schedule.kickoff_utc != kickoff:
             raise InputError("P3_SCHEDULE_CHANGED")
@@ -365,7 +409,9 @@ class TrustedWorker:
     def _publish(self, item: dict[str, Any]) -> None:
         ns = self.config.namespace
         with self.history.connect() as history, self.engine.connect() as operational:
-            context = schedule(history, operational, ns, item["match_id"])
+            context = schedule(
+                history, operational, ns, item["match_id"], for_llm=item["ai"],
+            )
         if context["kickoff_utc"] != item["kickoff"]:
             raise InputError("P3_SCHEDULE_CHANGED")
         with self.engine.begin() as conn:
@@ -478,9 +524,12 @@ class TrustedWorker:
                 ):
                     raise InputError("P3_PREDICTION_LINK_MISMATCH")
                 predictions[family] = {**value, "distribution": payload["distribution"]}
+            prompt_version = (DEEPSEEK_PROMPT_VERSION if any(
+                row["provider"] == "DEEPSEEK" for row in used
+            ) else PROMPT_VERSION)
             body = {
                 "status": research_status,
-                "mode": "LIVE", "namespace": ns, "prompt_version": PROMPT_VERSION,
+                "mode": "LIVE", "namespace": ns, "prompt_version": prompt_version,
                 "data_policy": "p3-pit-v1", "job_id": item["job_id"],
                 "teams": [context["home"], context["away"]],
                 "competition": context["competition_key"], "kickoff": item["kickoff"],

@@ -187,13 +187,18 @@ def approved_endpoint(url: str, host: str) -> bool:
     )
 
 
-def fetch(url: str, host: str, token: str | None, *, timeout: float = 8) -> bytes:
+def fetch(
+    url: str, host: str, token: str | None, *, timeout: float = 8,
+    auth_header: str = "Authorization", params: dict[str, str] | None = None,
+) -> bytes:
     """Fixed operator destination. No redirects, proxies, or client-supplied targets."""
     if not approved_endpoint(url, host):
         raise InputError("P3_ENDPOINT_NOT_APPROVED")
-    headers = {} if token is None else {"Authorization": f"Bearer {token}"}
+    headers = {}
+    if token is not None:
+        headers[auth_header] = f"Bearer {token}" if auth_header == "Authorization" else token
     with httpx.Client(timeout=timeout, follow_redirects=False, trust_env=False) as client:
-        with client.stream("GET", url, headers=headers) as response:
+        with client.stream("GET", url, headers=headers, params=params) as response:
             response.raise_for_status()
             data = bytearray()
             for chunk in response.iter_bytes(chunk_size=65536):

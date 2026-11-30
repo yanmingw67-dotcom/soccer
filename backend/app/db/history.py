@@ -6,7 +6,7 @@ from sqlalchemy.engine import RowMapping
 
 from backend.app.ingest.contracts import json_text
 
-SCHEMA_HEAD = "0009_p3_r1_sources"
+SCHEMA_HEAD = "0010_p3_native_attempts"
 API_READINESS = """
     SELECT
         (SELECT array_agg(version_num) FROM fra.alembic_version) = ARRAY[:head]::varchar[]

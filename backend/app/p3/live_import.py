@@ -93,7 +93,22 @@ class LiveImporter:
         self.engine, self.raw = engine, raw
         self.mappings = mappings
 
-    def load(self, ns: Namespace, source: str, permission: str, raw: bytes) -> dict[str, Any]:
+    def admits_scope(
+        self, ns: Namespace, source: str, permission: str, league: str, season: str,
+    ) -> bool:
+        return any(
+            m.manifest.dataset_kind == ns and m.manifest.source_key == source
+            and m.manifest.authorization_ref == permission
+            and m.manifest.provider_competition == league and m.manifest.provider_season == season
+            for m in self.mappings
+        )
+
+    def load(
+        self, ns: Namespace, source: str, permission: str, raw: bytes, *,
+        upstream: bytes | None = None,
+    ) -> dict[str, Any]:
+        native_capture = upstream is not None
+        upstream = raw if upstream is None else upstream
         packet = FixtureBatch.model_validate_json(raw)
         mappings = {
             (m.manifest.provider_competition, m.manifest.provider_season): m for m in self.mappings
@@ -144,13 +159,20 @@ class LiveImporter:
                 if row.regulation_score:
                     first, second = row.regulation_score
                     result = "H" if first > second else "A" if second > first else "D"
+                finished_at = row.finished_at
+                if native_capture and finished_at is not None:
+                    # Keep the first trustworthy finish bound for this source/kickoff.
+                    # The official result's availability remains this import's observation.
+                    prior = self.first_finish(ns, source, row)
+                    if prior is not None:
+                        finished_at = prior
                 values = {
                     fields.division: row.league_id, fields.date: local.date().isoformat(),
                     fields.time: local.strftime("%H:%M"), fields.home: row.home_name,
                     fields.away: row.away_name, fields.match_id: row.event_id,
                     fields.status: Status(row.status), fields.goals_home: home,
                     fields.goals_away: away, fields.result: result,
-                    fields.result_event: row.finished_at.isoformat() if row.finished_at else "",
+                    fields.result_event: finished_at.isoformat() if finished_at else "",
                     fields.revision_evidence: binding.manifest.uri,
                 }
                 writer.writerow({key: value for key, value in values.items() if key is not None})
@@ -159,13 +181,13 @@ class LiveImporter:
                 continue
             csv_body = output.getvalue().encode()
             manifest = binding.manifest.model_copy(update={
-                "csv_sha256": digest(csv_body), "upstream_sha256": digest(raw),
+                "csv_sha256": digest(csv_body), "upstream_sha256": digest(upstream),
                 "upstream_uri": binding.manifest.uri,
                 "encoding": "utf-8", "date_format": "%Y-%m-%d", "time_precision": "MINUTE",
                 "status_semantics": "EXPLICIT",
             })
             report = import_csv(self.engine, self.raw, manifest, csv_body, observed,
-                                upstream=raw, verified_live=True)
+                                upstream=upstream, verified_live=True)
             accepted.append(report)
             if not report.get("counts", {}).get("rejected"):
                 for row in staged:
@@ -174,6 +196,29 @@ class LiveImporter:
                         confirmed.add(match)
         return {"imports": accepted, "quarantined": rejected, "observed_at": observed,
                 "event_keys": sorted(map(str, confirmed))}
+
+    def first_finish(
+        self, ns: Namespace, source: str, fixture: ExternalFixture,
+    ) -> datetime | None:
+        match = source_match(
+            self.engine, ns, source, fixture.league_id, fixture.season_id, fixture.event_id,
+        )
+        if not match:
+            return None
+        with self.engine.connect() as conn:
+            first = one(conn, """
+                SELECT min(r.event_at) AS first_finish FROM fra.match_results r
+                JOIN fra.raw_records raw ON (raw.namespace,raw.id)=(r.namespace,r.raw_id)
+                JOIN fra.import_batches b ON (b.namespace,b.id)=(raw.namespace,raw.batch_id)
+                JOIN fra.raw_artifacts a ON (a.namespace,a.id)=(b.namespace,b.artifact_id)
+                JOIN fra.data_sources s ON (s.namespace,s.id)=(a.namespace,a.source_id)
+                WHERE r.namespace=:ns AND r.match_id=:match AND r.status='FINISHED'
+                  AND s.source_key=:source AND r.kickoff_utc=:kickoff
+                  AND r.event_at BETWEEN :minimum AND :observed
+            """, ns=ns, match=match, source=source, kickoff=fixture.kickoff,
+                minimum=fixture.kickoff + timedelta(minutes=90), observed=fixture.finished_at)
+        bound = first["first_finish"] if first else None
+        return bound if isinstance(bound, datetime) else None
 
 
 def source_match(

@@ -1,0 +1,114 @@
+[
+  {
+    "manifest": {
+      "adapter": "mapped-csv",
+      "mapping_version": "demo-v1",
+      "source_key": "demo-fdo-fixtures",
+      "dataset_kind": "TEST",
+      "competition_key": "demo-league",
+      "country": "Synthetic",
+      "season_key": "2099-00",
+      "starts_on": "2099-08-01",
+      "ends_on": "2100-06-30",
+      "expected_matches": 2,
+      "provider_competition": "900",
+      "provider_season": "901",
+      "source_timezone": "UTC",
+      "date_format": "%Y-%m-%d",
+      "time_precision": "MINUTE",
+      "status_semantics": "EXPLICIT",
+      "identity": "PROVIDER_ID",
+      "filename": "native-fixtures.csv",
+      "identity_evidence": "urn:fra:synthetic:identity",
+      "authorization_ref": "urn:fra:synthetic:fdo",
+      "uri": "urn:fra:synthetic:fdo:fixtures",
+      "aliases": [
+        {
+          "alias": "Synthetic Home",
+          "team_key": "synthetic-home",
+          "name": "Synthetic Home",
+          "valid_from": "2099-08-01",
+          "valid_to": "2100-06-30",
+          "reviewed_by": "synthetic-reviewer",
+          "evidence": "urn:fra:synthetic:identity"
+        },
+        {
+          "alias": "Synthetic Away",
+          "team_key": "synthetic-away",
+          "name": "Synthetic Away",
+          "valid_from": "2099-08-01",
+          "valid_to": "2100-06-30",
+          "reviewed_by": "synthetic-reviewer",
+          "evidence": "urn:fra:synthetic:identity"
+        }
+      ]
+    },
+    "format": "DOUBLE_ROUND_ROBIN_REGULAR_SEASON",
+    "teams": [
+      {
+        "provider_id": "10",
+        "team_key": "synthetic-home"
+      },
+      {
+        "provider_id": "20",
+        "team_key": "synthetic-away"
+      }
+    ]
+  },
+  {
+    "manifest": {
+      "adapter": "mapped-csv",
+      "mapping_version": "demo-v1",
+      "source_key": "demo-apif-fixtures",
+      "dataset_kind": "TEST",
+      "competition_key": "demo-league",
+      "country": "Synthetic",
+      "season_key": "2099-00",
+      "starts_on": "2099-08-01",
+      "ends_on": "2100-06-30",
+      "expected_matches": 2,
+      "provider_competition": "900",
+      "provider_season": "2099",
+      "source_timezone": "UTC",
+      "date_format": "%Y-%m-%d",
+      "time_precision": "MINUTE",
+      "status_semantics": "EXPLICIT",
+      "identity": "PROVIDER_ID",
+      "filename": "native-fixtures.csv",
+      "identity_evidence": "urn:fra:synthetic:identity",
+      "authorization_ref": "urn:fra:synthetic:apif",
+      "uri": "urn:fra:synthetic:apif:fixtures",
+      "aliases": [
+        {
+          "alias": "Synthetic Home",
+          "team_key": "synthetic-home",
+          "name": "Synthetic Home",
+          "valid_from": "2099-08-01",
+          "valid_to": "2100-06-30",
+          "reviewed_by": "synthetic-reviewer",
+          "evidence": "urn:fra:synthetic:identity"
+        },
+        {
+          "alias": "Synthetic Away",
+          "team_key": "synthetic-away",
+          "name": "Synthetic Away",
+          "valid_from": "2099-08-01",
+          "valid_to": "2100-06-30",
+          "reviewed_by": "synthetic-reviewer",
+          "evidence": "urn:fra:synthetic:identity"
+        }
+      ]
+    },
+    "format": "DOUBLE_ROUND_ROBIN_REGULAR_SEASON",
+    "teams": [
+      {
+        "provider_id": "10",
+        "team_key": "synthetic-home"
+      },
+      {
+        "provider_id": "20",
+        "team_key": "synthetic-away"
+      }
+    ]
+  }
+]

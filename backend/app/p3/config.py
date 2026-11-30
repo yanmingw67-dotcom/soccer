@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -21,6 +22,10 @@ class P3Settings(BaseSettings):
     code_commit: str = Field(default="0" * 40, pattern=r"^[a-f0-9]{40}$")
     predictor_url: str = "http://p3-predictor:8001/predict"
     model_enabled: bool = False
+    model_protocol: Literal["openai-compatible", "deepseek"] = "openai-compatible"
+    deepseek_thinking: bool = False
+    deepseek_input_micros_per_million: int = Field(default=0, ge=0)
+    deepseek_output_micros_per_million: int = Field(default=0, ge=0)
     model_id: str = Field(default="", max_length=120)
     model_host: str = ""
     model_url: str = ""
@@ -38,6 +43,10 @@ class P3Settings(BaseSettings):
     scheduled_hour: int = Field(default=20, ge=0, le=23)
     scheduled_minute: int = Field(default=30, ge=0, le=59)
     scheduled_hours_ahead: int = Field(default=24, ge=1, le=48)
+    football_data_key: SecretStr | None = None
+    football_data_daily_requests: int = Field(default=0, ge=0, le=10000)
+    api_football_key: SecretStr | None = None
+    api_football_daily_requests: int = Field(default=0, ge=0, le=10000)
     feeds_file: Path | None = None
     live_mappings_file: Path | None = None
     source_key: str = ""

@@ -23,4 +23,4 @@
 
 技术参考：[Football-Data Match](https://docs.football-data.org/general/v4/match.html) · [Competition 和积分榜](https://docs.football-data.org/general/v4/competition.html) · [API-Football v3](https://www.api-football.com/documentation-v3) · [英超官方赛程与结果](https://www.premierleague.com/en/matches/premier-league/2026-27) · [现有 FRA 多源契约](../docs/sources/p3-r1-integration.md)
 
-FRA 当前可导入已授权并符合契约的文件，也可以用固定 HTTPS 入口读取 FRA 格式数据包。两家 API 的请求头、查询参数、响应包、身份、结果和因子到 FRA 的原生适配均未实现。没有已部署的外部归一化服务。实现及验证需使用有授权的样本；源时钟、实际接收时间、原始响应摘要、分页完整性和拒绝记录须能追溯。含商业限制的源响应、合同及密钥留在授权环境。
+本次后续推进已用合成响应验证两家 API 的原生鉴权、查询参数和 FRA 格式转换。可信进程在保留源响应摘要、拒绝原因和实际采集时间的同时复用正式入库。账户覆盖、许可引用、赛季和实体映射、实际延迟仍须用授权样本复核。竞彩格式与权限仍待提供。含商业限制的源响应、合同及密钥留在授权环境。[原生接入指南](../docs/p3-live-configuration.md)

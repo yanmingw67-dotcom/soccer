@@ -18,6 +18,7 @@ from backend.app.db.connection import build_engine
 from backend.app.db.history import rows
 from backend.app.ingest.contracts import InputError, Namespace, json_hash, json_text
 from backend.app.ingest.storage import RawStore
+from backend.app.p3.agent import provider
 from backend.app.p3.config import P3Settings
 from backend.app.p3.feeds import Feed, FeedRunner, configured, ingest_payload
 from backend.app.p3.jobs import JobSubmission, create_job
@@ -93,7 +94,7 @@ def run_worker(
                 timer.start()
             worker: TrustedWorker | AgentWorker = TrustedWorker(
                 engine, engine, config, lambda request: model_rpc(config, request),
-                feeds, FeedRunner(engine, config.namespace, live),
+                feeds, FeedRunner(engine, config.namespace, live, config=config),
             )
         else:
             worker = AgentWorker(engine, config)
@@ -122,6 +123,8 @@ def run_worker(
 def arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    check = sub.add_parser("check-config")
+    check.add_argument("component", choices=["feeds", "model"])
     for name in ("trusted", "agent", "daily"):
         sub.add_parser(name)
     for name in ("register", "import", "probe", "disable"):
@@ -145,6 +148,23 @@ def execute(
         run_worker(engine, config, args.command, live)
     if args.command == "daily":
         return {"job_id": submit_daily(engine, config)}
+    if args.command == "check-config":
+        feeds = configured(config.feeds_file, config)
+        runner = FeedRunner(engine, ns, live, config=config)
+        checked = []
+        for feed in feeds:
+            if feed.native:
+                runner.native_access(feed.native)
+                if feed.native.resource == "fixtures" and (
+                    not live or not live.admits_scope(
+                        ns, feed.key, feed.native.approval_ref, str(feed.native.league),
+                        str(feed.native.season_id or feed.native.season),
+                    )
+                ):
+                    raise InputError("P3_LIVE_IMPORTER_NOT_CONFIGURED")
+            checked.append({"key": feed.key,
+                            "provider": feed.native.provider if feed.native else "normalized"})
+        return {"status": "CONFIGURED", "feeds": checked}
     if args.command == "register":
         if not args.permission_ref.strip() or len(args.permission_ref) > 500:
             raise InputError("P3_SOURCE_UNAUTHORIZED")
@@ -165,10 +185,10 @@ def execute(
         return {"status": "DISABLED"}
     if args.command == "probe":
         feeds = configured(config.feeds_file, config)
-        feed = next((f for f in feeds if f.key == args.source), None)
-        if feed is None or ns != Namespace.REAL:
+        selected = next((f for f in feeds if f.key == args.source), None)
+        if selected is None or ns != Namespace.REAL:
             raise InputError("P3_SOURCE_UNAUTHORIZED")
-        return FeedRunner(engine, ns, live).refresh(feed, probe=True)
+        return FeedRunner(engine, ns, live, config=config).refresh(selected, probe=True)
     with args.file.open("rb") as stream:
         payload = stream.read(MAX_BODY + 1)
     return ingest_payload(engine, ns, args.source, payload, args.mode, live=live)
@@ -200,12 +220,19 @@ def live_importer(settings: Settings, config: P3Settings) -> LiveImporter | None
 def main() -> int:
     try:
         args = arguments()
+        config = P3Settings()
         settings = Settings()
+        if args.command == "check-config" and args.component == "model":
+            if settings.db_user != "fra_agent" or config.namespace != Namespace.REAL:
+                raise InputError("P3_WORKER_ROLE_MISMATCH")
+            service = provider(config)
+            print(json_text({"status": "CONFIGURED", "provider": service.name,
+                             "model": service.model}))
+            return 0
         expected = "fra_agent" if args.command == "agent" else "fra_p3_trusted"
         if settings.db_user != expected:
             raise InputError("P3_WORKER_ROLE_MISMATCH")
         engine = build_engine(settings)
-        config = P3Settings()
         live = live_importer(settings, config) if expected == "fra_p3_trusted" else None
         try:
             print(json_text(execute(engine, config, args, live)))

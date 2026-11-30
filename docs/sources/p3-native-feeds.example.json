@@ -1,0 +1,146 @@
+[
+  {
+    "key": "demo-fdo-fixtures",
+    "mode": "FULL",
+    "interval": 300,
+    "freshness": 1800,
+    "daily_requests": 3,
+    "native": {
+      "provider": "football-data-v4",
+      "resource": "fixtures",
+      "approval_ref": "urn:fra:synthetic:fdo",
+      "league": 900,
+      "season": 2099,
+      "season_id": 901
+    }
+  },
+  {
+    "key": "demo-fdo-standings",
+    "mode": "FULL",
+    "interval": 3600,
+    "freshness": 14400,
+    "daily_requests": 3,
+    "native": {
+      "provider": "football-data-v4",
+      "resource": "standings",
+      "approval_ref": "urn:fra:synthetic:fdo",
+      "league": 900,
+      "season": 2099,
+      "season_id": 901,
+      "competition_key": "demo-league",
+      "season_key": "2099-00",
+      "targets": [
+        {
+          "fixture": 500,
+          "match": "00000000-0000-0000-0000-000000000101",
+          "kickoff": "2099-09-19T14:00:00Z",
+          "home": 10,
+          "away": 20,
+          "home_id": "00000000-0000-0000-0000-000000000102",
+          "away_id": "00000000-0000-0000-0000-000000000103"
+        }
+      ]
+    }
+  },
+  {
+    "key": "demo-apif-fixtures",
+    "mode": "FULL",
+    "interval": 900,
+    "freshness": 3600,
+    "daily_requests": 3,
+    "native": {
+      "provider": "api-football-v3",
+      "resource": "fixtures",
+      "approval_ref": "urn:fra:synthetic:apif",
+      "league": 900,
+      "season": 2099
+    }
+  },
+  {
+    "key": "demo-apif-standings",
+    "mode": "FULL",
+    "interval": 3600,
+    "freshness": 14400,
+    "daily_requests": 3,
+    "native": {
+      "provider": "api-football-v3",
+      "resource": "standings",
+      "approval_ref": "urn:fra:synthetic:apif",
+      "league": 900,
+      "season": 2099,
+      "competition_key": "demo-league",
+      "season_key": "2099-00",
+      "targets": [
+        {
+          "fixture": 500,
+          "match": "00000000-0000-0000-0000-000000000101",
+          "kickoff": "2099-09-19T14:00:00Z",
+          "home": 10,
+          "away": 20,
+          "home_id": "00000000-0000-0000-0000-000000000102",
+          "away_id": "00000000-0000-0000-0000-000000000103"
+        }
+      ]
+    }
+  },
+  {
+    "key": "demo-apif-lineups",
+    "mode": "FULL",
+    "interval": 900,
+    "freshness": 1800,
+    "daily_requests": 3,
+    "native": {
+      "provider": "api-football-v3",
+      "resource": "lineups",
+      "approval_ref": "urn:fra:synthetic:apif",
+      "league": 900,
+      "season": 2099,
+      "competition_key": "demo-league",
+      "season_key": "2099-00",
+      "targets": [
+        {
+          "fixture": 500,
+          "match": "00000000-0000-0000-0000-000000000101",
+          "kickoff": "2099-09-19T14:00:00Z",
+          "home": 10,
+          "away": 20,
+          "home_id": "00000000-0000-0000-0000-000000000102",
+          "away_id": "00000000-0000-0000-0000-000000000103",
+          "players": {
+            "1": "00000000-0000-0000-0000-000000000104"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "key": "demo-apif-injuries",
+    "mode": "FULL",
+    "interval": 14400,
+    "freshness": 43200,
+    "daily_requests": 3,
+    "native": {
+      "provider": "api-football-v3",
+      "resource": "injuries",
+      "approval_ref": "urn:fra:synthetic:apif",
+      "league": 900,
+      "season": 2099,
+      "competition_key": "demo-league",
+      "season_key": "2099-00",
+      "targets": [
+        {
+          "fixture": 500,
+          "match": "00000000-0000-0000-0000-000000000101",
+          "kickoff": "2099-09-19T14:00:00Z",
+          "home": 10,
+          "away": 20,
+          "home_id": "00000000-0000-0000-0000-000000000102",
+          "away_id": "00000000-0000-0000-0000-000000000103",
+          "players": {
+            "1": "00000000-0000-0000-0000-000000000104"
+          }
+        }
+      ]
+    }
+  }
+]

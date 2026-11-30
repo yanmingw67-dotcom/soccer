@@ -260,7 +260,7 @@ python -m backend.app.p3 import SOURCE FILE
 python -m backend.app.p3 probe SOURCE
 ```
 
-全球新赛事实体和历史样本继续通过 P1 来源契约导入。P3 FIXTURE 和 RESULT 关联已验证的内部赛事 UUID。真实采集经授权并验证归一化 HTTPS 源后启用。默认候选日程为北京时间 20:30，研究未来 24 小时已确认开售的目标，默认关闭。真实 Provider 配置须包含批准记录、HTTPS 域名和 API 地址、模型、密钥及已获批额度。完成后启动 p3-provider profile 中的出口中继。认证和权限详见 [P3 架构](docs/p3-architecture.md)。
+全球新赛事通过 P1 正式契约入库。Football-Data.org v4 和 API-Football v3 可由原生适配器直接接入，经授权后使用普通赛事入口研究。每日竞彩任务仍使用已确认开售的名单，默认关闭。DeepSeek Flash 和原有兼容协议均以本地授权、模型配置和预算启用，通过独立出口中继发出请求。见 [P3-LIVE 配置与操作](docs/p3-live-configuration.md) 和 [P3 架构](docs/p3-architecture.md)。
 
 ### 复现验收
 
