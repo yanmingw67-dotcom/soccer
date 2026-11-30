@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "stage": "P3-R1",
+  "branch": "p3-review",
+  "baseline_commit": "df2868c794b720acb238d10ff2124763cd35a08c",
+  "implementation_commit": "d7df5b82fd247b592998d8955a27cbe54f20f1c7",
+  "verified_at": "2026-11-30T13:31:45+08:00",
+  "migration": "0009_p3_r1_sources",
+  "engineering": "PASS",
+  "overall": "BLOCKED",
+  "test_counts": {
+    "original": 119,
+    "added": 9,
+    "total": 128,
+    "unit": 69,
+    "postgres_original": 44,
+    "postgres_p3": 14,
+    "browser": 1
+  },
+  "test_audit": {
+    "provider": "FAKE",
+    "namespace": "TEST",
+    "runs": 3,
+    "unique_targets": 2,
+    "provider_calls": 12
+  },
+  "real": {
+    "lottery_loaded": 0,
+    "forward_research": 0,
+    "forward_required": 10,
+    "provider_calls": 0,
+    "actual_billing": null
+  },
+  "checks": [
+    {
+      "id": "R01",
+      "status": "PASS",
+      "evidence": "LangGraph 专项和综合节点提交结构化机制、方向和支持／反证。可信解释器复核同源事实、关系、身份和时间，生成中文结论。"
+    },
+    {
+      "id": "R02",
+      "status": "PASS",
+      "evidence": "真实 PG 验证外部 ID 到新赛事、重复导入、正式改期、自动关联、冻结、完赛结果准入、取消、杯赛隔离及旧报告不变。"
+    },
+    {
+      "id": "R03",
+      "status": "PASS",
+      "evidence": "提供球队实体、联赛赛季、PIT 历史、对手历史场均得分、时效、阵容伤停、战术、只读模型和获准市场信息。空结果降为证据不足。"
+    },
+    {
+      "id": "R04",
+      "status": "PASS",
+      "evidence": "多源独立健康、每源限流与额度、FULL 与 DELTA、过期和失联清单阻断。供应商授权和生产联调另列 BLOCKED。"
+    },
+    {
+      "id": "R05",
+      "status": "PASS",
+      "evidence": "P3-R1 新增 5 项单元、4 项真实 PG 专项。现有权限、模型哈希、Provider 错误处理及浏览器重新验证。"
+    },
+    {
+      "id": "R06",
+      "status": "PASS",
+      "evidence": "119 项原有回归通过，新增 9 项通过。保留原总纲及证据；提交验收矩阵、截图及可核对审计。"
+    },
+    {
+      "id": "R05-01/D03",
+      "status": "PASS",
+      "evidence": "两个精确候选，AMBIGUOUS 且 match_id 为空。"
+    },
+    {
+      "id": "R05-02",
+      "status": "PASS",
+      "evidence": "以来源赛事、赛季和球队 ID 从零创建正式赛事。"
+    },
+    {
+      "id": "R05-03",
+      "status": "PASS",
+      "evidence": "重复包复用，改期保留同一内部赛事及不同版本。"
+    },
+    {
+      "id": "R05-04",
+      "status": "PASS",
+      "evidence": "正式赛果首次观测前被排除，之后可供另一比赛训练。"
+    },
+    {
+      "id": "R05-05",
+      "status": "PASS",
+      "evidence": "双来源独立额度、失联、陈旧包、全量缺席、未知销售状态及已排队自动研究的二次校验均测试。"
+    },
+    {
+      "id": "R05-06",
+      "status": "PASS",
+      "evidence": "实际 LangGraph 试运行形成近期方向、名单冲突、战术对照及替代解释；浏览器打开反证。"
+    },
+    {
+      "id": "R05-07",
+      "status": "PASS",
+      "evidence": "合法引用也不能支持错误事实、反向方向或不同球员的证据。非法工具和结果字段拒绝。"
+    },
+    {
+      "id": "R05-08",
+      "status": "PASS",
+      "evidence": "所有四个节点返回空分析时，真实 PG 冻结的研究状态为 EVIDENCE_INSUFFICIENT。"
+    },
+    {
+      "id": "R05-09",
+      "status": "PASS",
+      "evidence": "容器网络及 PostgreSQL 登录拒绝历史比分、RAW、评价、旧预测或未授权快照。"
+    },
+    {
+      "id": "R05-10",
+      "status": "PASS",
+      "evidence": "同一已准入训练快照下核对 B0、B1、B2 参数及分布哈希。"
+    },
+    {
+      "id": "PROVIDER-CONTRACT",
+      "status": "PASS",
+      "evidence": "本地 HTTP 桩与 FakeProvider 验证授权拒绝、状态码、超时、有限重试、调用及费用预留上限、未知用量标记；计费账单仍无实测。"
+    },
+    {
+      "id": "REG119",
+      "status": "PASS",
+      "evidence": "原 64 单元、44 P0–P2 PostgreSQL、10 P3 PostgreSQL 与 1 浏览器用例，共 119 项。"
+    },
+    {
+      "id": "P3-01-REAL",
+      "status": "BLOCKED",
+      "evidence": "实际真实模型调用 0 次，真实研究 0/10。"
+    },
+    {
+      "id": "C01",
+      "status": "BLOCKED",
+      "evidence": "竞彩授权批量获取、留存及衍生使用条件未获批。"
+    },
+    {
+      "id": "C02",
+      "status": "BLOCKED",
+      "evidence": "本轮无真实竞彩入库或真实逐场独立源对照。"
+    },
+    {
+      "id": "REAL01",
+      "status": "BLOCKED",
+      "evidence": "待真实来源、Provider 凭据、域名、模型与费用额度审批。"
+    }
+  ],
+  "local_commands": [
+    {
+      "command": "uv run --offline --locked ruff check .",
+      "exit_code": 0,
+      "result": "静态检查通过"
+    },
+    {
+      "command": "uv run --offline --locked mypy",
+      "exit_code": 0,
+      "result": "91 个文件通过"
+    },
+    {
+      "command": "uv run --offline --locked pytest tests/unit -q",
+      "exit_code": 0,
+      "result": "69 通过（64 原有、5 新增）"
+    },
+    {
+      "command": "npm --prefix frontend run build",
+      "exit_code": 0,
+      "result": "TypeScript 与 Vite 构建通过"
+    },
+    {
+      "command": "bash scripts/verify-p3.sh",
+      "exit_code": 0,
+      "result": "14 项真实 PG 和 1 项 Chromium；容器隔离及 PG 停机恢复"
+    },
+    {
+      "command": "bash scripts/verify-p1-compose.sh",
+      "exit_code": 0,
+      "result": "44 项原 PostgreSQL 回归与容器生命周期"
+    },
+    {
+      "command": "bash scripts/verify-p0-volume-upgrade.sh",
+      "exit_code": 0,
+      "result": "原 P0 物理卷升级成功"
+    },
+    {
+      "command": "bash scripts/verify-p2-volume-p3.sh fra-p1-real-final-postgres-1",
+      "exit_code": 0,
+      "result": "P2-R1 副本升级到 0009，六组冻结/历史指纹一致"
+    }
+  ],
+  "github_actions_branch": "https://github.com/yanmingw67-dotcom/soccer/actions?query=branch%3Ap3-review"
+}
