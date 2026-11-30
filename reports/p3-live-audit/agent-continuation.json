@@ -1,0 +1,362 @@
+{
+  "base_commit": "0ee452ac56ca90acfc5b94359d0977cd6fa2f69d",
+  "namespace": "REAL",
+  "statistical_reruns": [
+    {
+      "league": "epl",
+      "prior_frozen_verified": 20,
+      "new_frozen_verified": 20,
+      "families_before_downgrades": {
+        "B0": 0,
+        "B1": 6,
+        "B2": 6
+      },
+      "families_after_downgrades": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0
+      },
+      "cases": [
+        {
+          "run_id": "5ba2fc03-9354-4fc0-8268-0047ea587861",
+          "snapshot_id": "90822de5-0554-5ae3-8e60-b9e1fe4c688e",
+          "report_sha256": "25f0fdb9e139483e5929a96c9e80472286c9cf88875eaebd85ed42faf360e98a",
+          "cutoff": "2026-11-30T14:28:02.249853Z",
+          "frozen_at": "2026-11-30T14:28:05.337616Z"
+        },
+        {
+          "run_id": "c4096111-4a1e-4fff-b5c1-2661d908c126",
+          "snapshot_id": "b147844e-0a64-5f65-9a9f-55282626ba99",
+          "report_sha256": "7ceb0d97764a02d4d53e32ae3ac12844a909fc05981d39061e12e095094bd98b",
+          "cutoff": "2026-11-30T14:28:02.249853Z",
+          "frozen_at": "2026-11-30T14:28:05.350422Z"
+        },
+        {
+          "run_id": "fa8a0829-b0cb-4a8b-b7a8-8d3d00ba57f3",
+          "snapshot_id": "fa2bd832-0006-5e20-b153-22eedffc8244",
+          "report_sha256": "473c1cedc9dc936ed7fa6211f412eeb5958c5b1ff0ea01bdd43e1462730d5c3e",
+          "cutoff": "2026-11-30T14:28:02.249853Z",
+          "frozen_at": "2026-11-30T14:28:05.321734Z"
+        },
+        {
+          "run_id": "278e3a77-3245-45de-bd4c-30e75a7fd176",
+          "snapshot_id": "4253d3c2-b0b3-5561-a1ff-aa26e22db116",
+          "report_sha256": "0578e12de166e1eb97e0fbead3f758e7170d493e17e92bed6b6a7aaae9960784",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.377168Z"
+        },
+        {
+          "run_id": "3b817169-2bbc-4e0d-a379-86b17422002f",
+          "snapshot_id": "c5ec7a24-4c65-5ea9-ae24-f8a9f0c61689",
+          "report_sha256": "0861a421b410e5643dd397a9b91d1f18356c94b430510f9c31eeab42a4734cc2",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.284534Z"
+        },
+        {
+          "run_id": "419069db-bff4-4823-9739-e47d20c9f447",
+          "snapshot_id": "08f2e842-6fdf-5c7a-bb10-cc249bcc20ff",
+          "report_sha256": "b1f23d7018b426b851f0184509f38ef0970290fb76de2422fdded6469210a8d9",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.363184Z"
+        },
+        {
+          "run_id": "50b935bf-9e60-488e-b7ee-c356e8b4e734",
+          "snapshot_id": "f791bbe9-286d-53e2-a1c9-8b8b5d83e9bf",
+          "report_sha256": "cf8df62ae3db54172e6c101cccf8523e5ab7968710919ec1ba1f036c1400e820",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.186795Z"
+        },
+        {
+          "run_id": "65485737-e4d0-4d43-8be5-f7f14c1a1258",
+          "snapshot_id": "e6776066-1c05-57c9-a724-89efabe2c1a5",
+          "report_sha256": "7d3494466f92aa62f4e285d4d20e0e7a951e2ebe07c71daf6381eb94b0dc4740",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.315548Z"
+        },
+        {
+          "run_id": "6ece9d68-4b5e-41a6-911a-eb0014597991",
+          "snapshot_id": "f54b56e5-b8a2-57ce-8f97-3073d93e57e9",
+          "report_sha256": "d823fdac27c110508c0c31b4cffe116bf289a9356ed1f0771b9d775017084fca",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.155644Z"
+        },
+        {
+          "run_id": "78da0d33-b217-416e-920a-ac69bc49acad",
+          "snapshot_id": "b6c11f55-cb46-5415-a33f-734dfabb1a5f",
+          "report_sha256": "0667e960c0d170c616f58030d513059d869ab921f01605aeb0de19a84fa9ba3a",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.348788Z"
+        },
+        {
+          "run_id": "7e84a8be-8d5f-4579-b3a5-b51838bfda4d",
+          "snapshot_id": "500558df-512f-5a8e-8fed-3102edc4a377",
+          "report_sha256": "2fe7c8635acebabd845b9b3da183a91d4182de0d69eb2e577c88da3d4a794f59",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.172635Z"
+        },
+        {
+          "run_id": "95df3fa2-4dc1-4085-87a9-c972f15c9bc0",
+          "snapshot_id": "ca929924-8749-5362-9ee8-0841397dc7e9",
+          "report_sha256": "75c2accc0f7cebbb815cc2d1384cfdbd5326a3cf8abbd70ae0107a91ef1a29d6",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.202984Z"
+        },
+        {
+          "run_id": "a0297996-04b6-40b5-ac92-7655d4ad4fc2",
+          "snapshot_id": "6bd51d21-240e-5054-a469-2fff7c5095af",
+          "report_sha256": "e8ab84eb12f6ffba2c069c89270f6f5aae2fd94c829d9bcea22692aac4f88ea0",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.220191Z"
+        },
+        {
+          "run_id": "a708cc58-c200-4495-ae74-b0bd4b8915b4",
+          "snapshot_id": "10ac7d1b-4198-548c-8d9c-2ce02ad080e5",
+          "report_sha256": "c65befef430707fc3547ae988dbfd13c2e85831da371a23439bcf63a95549cd6",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.405880Z"
+        },
+        {
+          "run_id": "ac629a0f-4d06-4917-8a87-38073b73cc9e",
+          "snapshot_id": "3bed52c2-9f91-5343-b753-68a283b908d9",
+          "report_sha256": "acc3bb6926dc519493553463e3837106a33360587a0653a73b09d10856bf7d90",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.268366Z"
+        },
+        {
+          "run_id": "b309159e-352b-474d-97c2-3565a57a5464",
+          "snapshot_id": "af9aba5f-9e3d-529d-932c-69ca288d3df8",
+          "report_sha256": "61b8129260e420d2d0d4c5061303ef257a2cd1c2ec4b214f3fc7cba0cdbc121b",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.300062Z"
+        },
+        {
+          "run_id": "b48e7cdc-4d23-4b34-83bf-47accb7c1d82",
+          "snapshot_id": "c76d59dc-14a0-5b31-a163-2409bb33bded",
+          "report_sha256": "708e95b45f2c01d7020d62c24032fea947d41dd8c3d4bff845d55e2f85531178",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.390924Z"
+        },
+        {
+          "run_id": "bc176c20-4079-433a-8037-4cf1587a3073",
+          "snapshot_id": "a80b7152-62ca-5248-ad9b-e30c099328ac",
+          "report_sha256": "270719c0158ceb1554a7fa926139d39541a686d84a4a0dd0e299a70ba5264de1",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.333837Z"
+        },
+        {
+          "run_id": "d038d984-0b57-4a25-89ec-72e1e10cd710",
+          "snapshot_id": "d268bf9a-8dc7-5b5a-8397-7d74018e0b00",
+          "report_sha256": "a3a7ed2a0ac017909d7e24c08836437320c1aa33aa1afb5b6b4fd35108a20fa2",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.237919Z"
+        },
+        {
+          "run_id": "f484d8c7-7239-4147-be4e-72fa62e92169",
+          "snapshot_id": "e32ef47c-92e8-531f-8b0c-b4c38d0a94b1",
+          "report_sha256": "b065401b1f258941f17c8e90b53c5eb7ac304f3030e3a752bd671013e10c4bfd",
+          "cutoff": "2026-11-30T14:28:06.341735Z",
+          "frozen_at": "2026-11-30T14:28:18.252924Z"
+        }
+      ],
+      "report_export_sha256": "8695629cbbc50ff563b79a5557945afb94517f5e4e631cdecd3c55b84a9cf9d9"
+    },
+    {
+      "league": "laliga",
+      "prior_frozen_verified": 14,
+      "new_frozen_verified": 14,
+      "families_before_downgrades": {
+        "B0": 0,
+        "B1": 2,
+        "B2": 2
+      },
+      "families_after_downgrades": {
+        "B0": 0,
+        "B1": 0,
+        "B2": 0
+      },
+      "cases": [
+        {
+          "run_id": "84023c0e-55ff-4841-a7be-3f7dd11d877a",
+          "snapshot_id": "5cbfce37-f251-5da0-af24-228607904f26",
+          "report_sha256": "38185e98365f273c111e58bb0b2f54afb3e1c35c03a2fb6a0c6b1f16621c9dc2",
+          "cutoff": "2026-11-30T14:28:19.106286Z",
+          "frozen_at": "2026-11-30T14:28:21.298493Z"
+        },
+        {
+          "run_id": "a7fc7446-49a3-42b2-8410-ac721f20870b",
+          "snapshot_id": "c8daffd7-96d4-5813-92a8-b2d8be11f4bd",
+          "report_sha256": "f71e76b2693a783767b2ebdad144916d678ea71381b9b13094df41dcf6577273",
+          "cutoff": "2026-11-30T14:28:19.106286Z",
+          "frozen_at": "2026-11-30T14:28:21.317791Z"
+        },
+        {
+          "run_id": "cac105f8-8b32-4073-be27-84123ee08ea8",
+          "snapshot_id": "b2d092a8-1806-5392-b9b0-234149441943",
+          "report_sha256": "aa70ec964035f7379ab8e8338e520d1b05be66b78c94f76b8f4fae0fdbdcea78",
+          "cutoff": "2026-11-30T14:28:19.106286Z",
+          "frozen_at": "2026-11-30T14:28:21.333406Z"
+        },
+        {
+          "run_id": "29875c9c-8833-4004-bcb9-22a75d69b727",
+          "snapshot_id": "34891dd2-79cc-5bd7-8c12-363bd7c0c594",
+          "report_sha256": "afcf893f01327c60aa4001a5f75e50d98dd1a02d203e9adb6b88c90de5ce0b70",
+          "cutoff": "2026-11-30T14:28:22.180752Z",
+          "frozen_at": "2026-11-30T14:28:29.709291Z"
+        },
+        {
+          "run_id": "6b6bc98e-e1cf-4f6b-a562-905e32db45ed",
+          "snapshot_id": "f20da5de-7b83-580a-9e59-32006bd2aae6",
+          "report_sha256": "89272d2583849e26d15126ff54cd7e284c9a77b47fb30672189b0d5c1834e015",
+          "cutoff": "2026-11-30T14:28:22.180752Z",
+          "frozen_at": "2026-11-30T14:28:29.582884Z"
+        },
+        {
+          "run_id": "8c9310a2-7ba7-43ea-b938-08f7041e6aeb",
+          "snapshot_id": "5bcb94e5-1a76-5f63-9903-eb6c56bde8c4",
+          "report_sha256": "ceb6a83ace89d8158da6cd7b8fff19cf8cf691d04edee4dbd48efc3d89f0d5a1",
+          "cutoff": "2026-11-30T14:28:22.180752Z",
+          "frozen_at": "2026-11-30T14:28:29.626870Z"
+        },
+        {
+          "run_id": "8e97e7e2-79e1-4cf9-8cee-fb9ecdbecf76",
+          "snapshot_id": "cc6bc847-5f31-58ab-9d47-8346df8165ad",
+          "report_sha256": "789fee55d2528ea00e6ce2fd98882f97464ec7ad4335a50e414e5f170ce75c93",
+          "cutoff": "2026-11-30T14:28:22.180752Z",
+          "frozen_at": "2026-11-30T14:28:29.613094Z"
+        },
+        {
+          "run_id": "a9770042-f6e7-41a1-bb22-2c345d0a44fb",
+          "snapshot_id": "42addd42-bfd0-5671-a7f9-9eaf9355a41a",
+          "report_sha256": "4fc6f58c9e426d7c694f60c1251f4f50068cfb41760da96da69a76bd0b1ec38c",
+          "cutoff": "2026-11-30T14:28:22.180752Z",
+          "frozen_at": "2026-11-30T14:28:29.598234Z"
+        },
+        {
+          "run_id": "c97e9b78-b189-4c40-9061-7078322ffa02",
+          "snapshot_id": "b301a08d-3c32-5fca-a786-ba7aef07b67b",
+          "report_sha256": "3332f9b0cb18cf2592b149cd440f683a1f3fc42f8c3e7695c6365cf6dc1eaa64",
+          "cutoff": "2026-11-30T14:28:22.180752Z",
+          "frozen_at": "2026-11-30T14:28:29.656431Z"
+        },
+        {
+          "run_id": "cb4e5434-30b5-4467-94f5-2dd04482abd1",
+          "snapshot_id": "7d1e2707-bb8a-596b-9950-cc3d852afdb5",
+          "report_sha256": "2a5928e56aa8212b12a6c600d819b9943dd743bfe6d4e2cdf0f05372a65e8956",
+          "cutoff": "2026-11-30T14:28:22.180752Z",
+          "frozen_at": "2026-11-30T14:28:29.722620Z"
+        },
+        {
+          "run_id": "d69ead61-779f-4bf8-89c2-fb013bf949c6",
+          "snapshot_id": "4fd618bb-3374-58e6-ab30-b7d8026b626c",
+          "report_sha256": "af37ee8f92ce063f88194f528d286bcedf1628b42ef48ea53b367384f57bc349",
+          "cutoff": "2026-11-30T14:28:22.180752Z",
+          "frozen_at": "2026-11-30T14:28:29.681411Z"
+        },
+        {
+          "run_id": "d858903f-068a-4102-8604-d4e33323ae6e",
+          "snapshot_id": "7693c59b-6fb6-503f-bc97-1a771694f404",
+          "report_sha256": "6b993df3e1c73836778697c0a7c46f02a829ff6c7f3fbdcb9e12c3204fdc0805",
+          "cutoff": "2026-11-30T14:28:22.180752Z",
+          "frozen_at": "2026-11-30T14:28:29.695253Z"
+        },
+        {
+          "run_id": "e2ae50a6-c7ae-4cac-8f6a-368df4674b89",
+          "snapshot_id": "2cc47cdd-d4a3-5f64-affc-bd336cde642d",
+          "report_sha256": "79076f67f18b21d3398c1da17476d05f9664568c27c52ebe8d2abe820c90cdc9",
+          "cutoff": "2026-11-30T14:28:22.180752Z",
+          "frozen_at": "2026-11-30T14:28:29.643554Z"
+        },
+        {
+          "run_id": "f7205fbd-93a1-469b-990f-faf548979c9c",
+          "snapshot_id": "689557b5-4eed-560f-9542-50ed60390fc5",
+          "report_sha256": "4e05b0c0f56584de1f61f3d27a8d395bbaf0fd21f23fbb0780b70194caab975f",
+          "cutoff": "2026-11-30T14:28:22.180752Z",
+          "frozen_at": "2026-11-30T14:28:29.669366Z"
+        }
+      ],
+      "report_export_sha256": "1e975667609ffa3936268d38c18a9ad051c9c7fd559b6825bc5e3cbd6cc334fb"
+    }
+  ],
+  "agent_runs": [
+    {
+      "run_id": "1b2eba31-4453-4c9c-a033-5564b8e0f30c",
+      "snapshot_id": "02d9c007-eeac-5cbb-81fd-166846fdeafa",
+      "status": "CALL_FAILED",
+      "report_sha256": "6554efad84bc603084a5e4d06c078c1066175b7707604d5da289dcd0109a82c3",
+      "cutoff": "2026-11-30T14:29:32.669600Z",
+      "frozen_at": "2026-11-30T14:29:42.238771Z",
+      "factors": {
+        "INJURY": 1,
+        "RANK": 2,
+        "FORM": 2,
+        "MODEL": 1
+      },
+      "limitations": [
+        "P3_PROVIDER_AUTHENTICATION"
+      ],
+      "attempts": [
+        {
+          "node": "FORM",
+          "call_no": 1,
+          "outcome": "P3_PROVIDER_AUTHENTICATION",
+          "input_tokens": null,
+          "output_tokens": null,
+          "elapsed_ms": 304,
+          "reserved_micros_cny": 18000
+        },
+        {
+          "node": "SQUAD",
+          "call_no": 1,
+          "outcome": "P3_PROVIDER_AUTHENTICATION",
+          "input_tokens": null,
+          "output_tokens": null,
+          "elapsed_ms": 393,
+          "reserved_micros_cny": 18000
+        },
+        {
+          "node": "TACTICS",
+          "call_no": 1,
+          "outcome": "P3_PROVIDER_AUTHENTICATION",
+          "input_tokens": null,
+          "output_tokens": null,
+          "elapsed_ms": 146,
+          "reserved_micros_cny": 18000
+        },
+        {
+          "node": "SYNTHESIS",
+          "call_no": 1,
+          "outcome": "P3_PROVIDER_AUTHENTICATION",
+          "input_tokens": null,
+          "output_tokens": null,
+          "elapsed_ms": 214,
+          "reserved_micros_cny": 18000
+        }
+      ]
+    }
+  ],
+  "pit": {
+    "checked_training_refs": 109378,
+    "training_time_violations": 0
+  },
+  "seasons": {
+    "epl": {
+      "finished": 120,
+      "new_finished": 110,
+      "team_current_min": 12,
+      "team_current_max": 12
+    },
+    "laliga": {
+      "finished": 138,
+      "new_finished": 129,
+      "team_current_min": 13,
+      "team_current_max": 14,
+      "first_attempt_quarantine": 2,
+      "after_correction_quarantine": 0
+    }
+  },
+  "archived_outcomes": {
+    "original_reports": 34,
+    "official_results_linked": 0,
+    "independent_actual_kickoff": 0
+  }
+}

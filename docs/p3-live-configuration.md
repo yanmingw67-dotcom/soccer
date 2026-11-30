@@ -69,7 +69,12 @@ Football-Data.org 和 API-Football 可接积分榜。API-Football 另接按场�
 
 ## 4. DeepSeek Flash
 
-获批后在同一个本地 `.env` 设置下表。模型出口仍走固定 TLS 中继。
+DeepSeek 密钥通过本地终端隐藏输入，单独写入 Git 忽略的 `secrets/p3-live/model.env`。费用与外送获批后再将独立机密文件加载给模型运行环境。模型出口仍走固定 TLS 中继。
+
+```bash
+python3 scripts/p3-live-enter-data-keys.py --deepseek
+```
+
 
 | 变量 | 值 |
 | --- | --- |
@@ -109,3 +114,14 @@ curl -fsS "${FRA_API_ROOT}/api/v1/jobs" \
 查看 `GET /api/v1/jobs/{id}`，用 item ID 查看 `GET /api/v1/research/runs/{identifier}`。每个不同比赛只累计一次，需真实模型提供四节点可核验的推断、报告 `COMPLETE`、B0/B1/B2 与哈希可核对，且独立实际开球晚于冻结。所有拒绝、降级、来源失联和证据不足样本继续记录。当场没有可核验的阵容推断条件时维持降级，另补选真实场次。
 
 授权环境内可用 `fra.p3_source_attempts` 导出 provider、resource、请求时间、错误、原生 SHA-256 和 `native_issues`，用 `fra.p3_source_receipts` 核对采集与窗口，再用 `fra.p3_items`、`fra.p3_job_events`、`fra.p3_proofs`、`fra.p3_attempts` 和 `fra.p3_reports` 核对冻结、拒绝、模型用量、延迟和预算。原生合同、响应、推理过程和密钥按获批范围管理。提交复验只使用合同允许的脱敏证据、账单摘要及哈希。
+
+
+## 6. 两联赛本机持续更新
+
+`scripts/p3-live-refresh.py` 仅处理 `fra-p3-live` 本地试点项目的英超和西甲。先更新赛程和正式结果，按当前 10 天窗口重绑排名目标，再检查首轮 34 份归档报告。两次供应商请求至少间隔 7 秒。可用 `--archive-only` 只核对冻结哈希和赛后结果关联。
+
+已部署的 macOS LaunchAgent 每 6 小时运行一次，使用 `~/Library/Application Support/FRA/p3-live-refresh` 的配置及结果台账。本机登录且 Docker 在线时执行。只在取得可核验的赛后凭证时，将实际开球写入状态目录的 `continuation/actual-kickoff-proofs.json`，以内部比赛 ID 为键，保留 `actual_kickoff`（带时区）和 `source_url`。供应商给出的计划开球仍保存在独立字段。
+
+```bash
+launchctl print "gui/$(id -u)/com.fra.p3-live.refresh"
+```

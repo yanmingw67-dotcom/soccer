@@ -1,5 +1,5 @@
 {
-  "base_commit": "d518b3fd237ab1812d71e57f0bb2ef5c20cf311c",
+  "base_commit": "0ee452ac56ca90acfc5b94359d0977cd6fa2f69d",
   "checked_date": "2026-11-30",
   "timezone": "Asia/Shanghai",
   "namespace": "REAL",
@@ -7,27 +7,37 @@
   "research_required": 10,
   "counts": {
     "imported_lottery_fixtures": 0,
-    "imported_global_fixtures": 53,
-    "imported_global_results": 19,
-    "imported_factors": 68,
+    "imported_global_fixtures": 292,
+    "imported_global_results": 258,
+    "imported_factors": 205,
     "independently_verified_lottery_fixtures": 0,
-    "eligible_research_targets_attempted": 0,
+    "eligible_research_targets_attempted": 1,
     "complete_research": 0,
     "downgraded_research": 0,
-    "failed_research": 0,
+    "failed_research": 1,
     "rejected_research": 0,
-    "model_attempts": 0,
-    "authenticated_source_request_attempts": 26,
+    "model_attempts": 4,
+    "authenticated_source_request_attempts": 37,
     "statistical_research_targets_attempted": 34,
-    "statistical_reports_frozen": 34
+    "statistical_reports_frozen": 68,
+    "statistical_reruns_attempted": 34,
+    "agent_reports_frozen": 1
   },
   "official_lottery_open_denominator": null,
   "lottery_match_rate": null,
   "billed_cost": null,
   "actual_model_usage": null,
-  "model_provider": null,
-  "run_records": [],
-  "frozen_reports": [],
+  "model_provider": "DEEPSEEK",
+  "run_records": [
+    "1b2eba31-4453-4c9c-a033-5564b8e0f30c"
+  ],
+  "frozen_reports": [
+    {
+      "run_id": "1b2eba31-4453-4c9c-a033-5564b8e0f30c",
+      "status": "CALL_FAILED",
+      "sha256": "6554efad84bc603084a5e4d06c078c1066175b7707604d5da289dcd0109a82c3"
+    }
+  ],
   "model_attempts": [],
   "independent_lottery_comparisons": [],
   "collection_failures": [],
@@ -42,17 +52,17 @@
     {
       "id": "L02",
       "status": "BLOCKED",
-      "reason": "DEEPSEEK_CALL_DATA_EGRESS_AND_BUDGET_APPROVAL_PENDING"
+      "reason": "DEEPSEEK_PROVIDER_AUTHENTICATION_REJECTED"
     },
     {
       "id": "L03",
       "status": "PILOT_PASS",
-      "reason": "53_REAL_FIXTURES_19_REGULATION_RESULTS_68_RANK_FACTORS"
+      "reason": "TWO_SEASONS_BACKFILLED_258_FINISHED_AND_34_STATISTICAL_RERUNS"
     },
     {
       "id": "L04",
       "status": "BLOCKED",
-      "reason": "DEEPSEEK_CALL_DATA_EGRESS_AND_BUDGET_APPROVAL_PENDING; STATISTICAL_REPORTS_SEPARATE"
+      "reason": "REAL_RUN_CALL_FAILED; ZERO_QUALIFYING_RESEARCH"
     },
     {
       "id": "L05",
@@ -63,7 +73,7 @@
   "model_candidate": {
     "provider": "DEEPSEEK",
     "model_id": "deepseek-flash",
-    "approval": "PENDING"
+    "approval": "APPROVED_SINGLE_MATCH_NO_RECHARGE"
   },
   "public_document_checks_previous_round": [
     {
@@ -94,7 +104,9 @@
   "source_failures": {
     "api_football_current_epl_plan_rejections": 2,
     "api_football_historical_lineup_timeouts": 1,
-    "football_data_laliga_catalog_connect_timeouts": 1
+    "football_data_laliga_catalog_connect_timeouts": 1,
+    "laliga_initial_season_day_quarantine_recovered": 2
   },
-  "purchase_count": 0
+  "purchase_count": 0,
+  "continuation_run_manifest": "agent-continuation.json"
 }
