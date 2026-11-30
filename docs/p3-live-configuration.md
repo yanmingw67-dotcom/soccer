@@ -11,13 +11,22 @@
 | 变量 | 本地设置 |
 | --- | --- |
 | `FRA_P3_CODE_COMMIT` | `git rev-parse HEAD` 得到的完整提交 |
-| `FRA_P3_CONFIG_DIR`、`FRA_INPUT_DIR` | `./secrets/p3-live`。该目录被 Git 忽略，设置为 Docker 服务账号可读 |
+| `FRA_P3_CONFIG_DIR`、`FRA_INPUT_DIR` | `./secrets/p3-live/config`。只挂载配置及来源注册文件，机密文件单独保存在宿主机 |
 | `FRA_P3_FEEDS_FILE`、`FRA_P3_LIVE_MAPPINGS_FILE` | `/p3-config/feeds.json`、`/p3-config/mappings.json` |
 | `FRA_P3_LIVE_IMPORT_PASSWORD` | 同一数据库内 `fra_import` 的已有机密值，用于正式赛程与赛果入库 |
 | `FRA_P3_FOOTBALL_DATA_KEY`、`FRA_P3_FOOTBALL_DATA_DAILY_REQUESTS` | 获批后填写 Key 和正整数额度。默认空、0 |
 | `FRA_P3_API_FOOTBALL_KEY`、`FRA_P3_API_FOOTBALL_DAILY_REQUESTS` | 获批后填写 Key 和正整数额度。默认空、0 |
 | `FRA_P3_SCHEDULED`、`FRA_P3_SOURCE_REFRESH_ENABLED` | 首轮手动联调保留 `false`。后一变量用于既有单个归一化来源配置 |
 | `FRA_P3_MODEL_ENABLED` | 默认 `false`，A4 获批且有对应密钥和预算后才设 `true` |
+
+试点的两把数据 Key 支持从本地终端隐藏录入。脚本只写入 Git 忽略的 `secrets/p3-live/provider.env`，以空输入保留已有设置。Compose 依次传入本地运行配置和数据机密文件。读取权限仅对本机当前用户开放。
+
+```bash
+python3 scripts/p3-live-enter-data-keys.py
+docker compose --project-name fra-p3-live \
+  --env-file secrets/p3-live/runtime.env --env-file secrets/p3-live/provider.env \
+  --profile p3 ps
+```
 
 在已有 P3 卷启动数据库后构建并迁移，然后启动 P3 服务。首次部署及 P2-R1 旧卷先按 README 创建或配置 P3 角色。复用已有 Compose 项目名和卷。
 

@@ -1,0 +1,1347 @@
+{
+  "namespace": "REAL",
+  "model_calls": 0,
+  "complete_agent_research": 0,
+  "leagues": [
+    {
+      "league": "epl",
+      "fixture_links": 30,
+      "schedule_versions": 30,
+      "native_results": 10,
+      "native_results_used_in_training": 10,
+      "native_result_time_violations": 0,
+      "reports": 20,
+      "report_time_violations": 0,
+      "factor_time_violations": 0,
+      "rank_observations": 40,
+      "distinct_raw_fixture_bodies": 1,
+      "fixture_attempts": 2,
+      "training_references": 30600,
+      "historical_receipt_references": 15200,
+      "training_time_violations": 0,
+      "self_training_violations": 0,
+      "kickoff_window": [
+        "2026-12-01 20:00:00+00:00",
+        "2026-12-06 16:30:00+00:00"
+      ],
+      "frozen_window": [
+        "2026-11-30T13:58:37.643055Z",
+        "2026-11-30T13:58:51.213373Z"
+      ],
+      "verified_report_hashes": 20,
+      "verified_distribution_hashes": 60,
+      "cold_start_reports": 6,
+      "fallback_reasons": {
+        "B1:B1_INSUFFICIENT_INFORMATION": 12,
+        "B2:B2_INSUFFICIENT_INFORMATION": 6
+      },
+      "player_identities": 550,
+      "player_identity_rejections": 0,
+      "local_report_export_sha256": "4f32da7622767577f062497dcd7ab33e0e81dc78202683320ce7aae231875ee4",
+      "runs": [
+        {
+          "run_id": "6db58da4-57b5-4c2f-955a-bfee9ddd1de0",
+          "snapshot_id": "5ca75034-aef9-532f-97b6-103411d3ccc4",
+          "report_sha256": "ef77d1742ddd241d84bffe7a8ebb67aac97f15b7486960f56c3285921afd5d38",
+          "cutoff": "2026-11-30T13:58:33.812788Z",
+          "frozen_at": "2026-11-30T13:58:37.720501Z",
+          "models": {
+            "B0": {
+              "prediction_id": "87ff1afc-df77-5bf4-aabb-f4a817fb058f",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "19abb73a-eb3d-5a20-9ecb-4ef04f7670c4",
+              "distribution_sha256": "3f896fc041e95535e203f446a2ccaeee0c7b190f25b74f2a36e1ce36031b950a",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "773dc32b-7bcb-5972-96d3-1a2b1dff09da",
+              "distribution_sha256": "ee18e69eb7905147b335ceac08bea9af5f475e2e1541a7b531f6900c0ae20ce0",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "8169ac0e-3ed2-4b76-bf25-a77c69b65651",
+          "snapshot_id": "3adc75c6-33e1-55bc-812f-d67a9ee4afa3",
+          "report_sha256": "38565a6a63be90b66f41fd5651e23429aca3d33413c5cb204d4d845ca5166a5f",
+          "cutoff": "2026-11-30T13:58:33.812788Z",
+          "frozen_at": "2026-11-30T13:58:37.643055Z",
+          "models": {
+            "B0": {
+              "prediction_id": "cf5a9392-fd23-52c6-be15-c3b89c1260ff",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": true
+            },
+            "B1": {
+              "prediction_id": "00268f78-a41a-51f1-a5e1-f7ca16fe0fd7",
+              "distribution_sha256": "2eae1f11cbec7e30d049bbdbe984597a7e74a1adf42bb7d67d46eca17a2bdbbc",
+              "effective_family": "B0",
+              "fallback": [
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            },
+            "B2": {
+              "prediction_id": "56bb9efa-d07e-5432-a257-c49351a2ba65",
+              "distribution_sha256": "a693efe112bcaccb7f303934a2daeca366c779208eeb8093ebd0ba5abfded6c1",
+              "effective_family": "B0",
+              "fallback": [
+                "B2:B2_INSUFFICIENT_INFORMATION",
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            }
+          }
+        },
+        {
+          "run_id": "918a68d0-c991-4430-94a4-da1045632f16",
+          "snapshot_id": "edb175c3-a692-59eb-820b-de964ec8c0b1",
+          "report_sha256": "1f8e1a1fd264cb5cc5d9aa4acf145f016b3b29e5e5bd270710fe4d76d4bba9ae",
+          "cutoff": "2026-11-30T13:58:33.812788Z",
+          "frozen_at": "2026-11-30T13:58:37.662933Z",
+          "models": {
+            "B0": {
+              "prediction_id": "5a215017-876e-5351-9536-57ef45cbae83",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": true
+            },
+            "B1": {
+              "prediction_id": "55e27e03-416c-57b3-bd99-288fb581cb00",
+              "distribution_sha256": "2eae1f11cbec7e30d049bbdbe984597a7e74a1adf42bb7d67d46eca17a2bdbbc",
+              "effective_family": "B0",
+              "fallback": [
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            },
+            "B2": {
+              "prediction_id": "6596a6aa-6c87-5fc0-8eda-1c2d6b1fd9a5",
+              "distribution_sha256": "a693efe112bcaccb7f303934a2daeca366c779208eeb8093ebd0ba5abfded6c1",
+              "effective_family": "B0",
+              "fallback": [
+                "B2:B2_INSUFFICIENT_INFORMATION",
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            }
+          }
+        },
+        {
+          "run_id": "21a3da07-6c65-457d-8e17-9eced422b64c",
+          "snapshot_id": "0e243a2e-256e-5dc2-93fe-dc84bc5c3c0a",
+          "report_sha256": "8b449f5a3e083e1e8882f55b381aa6194463e3cfd28af0e32007ab739725c0f2",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:51.159943Z",
+          "models": {
+            "B0": {
+              "prediction_id": "7707cebc-a297-5f75-937f-a8939c056483",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "01b91bf1-68e6-5db0-a0ba-9d8734e2d276",
+              "distribution_sha256": "b712b05610ea9d46d84c94b7b703b39cfdb89c53e64720522967c137c2fd60be",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "dd6f2280-feec-513a-9d55-bec2dd64e349",
+              "distribution_sha256": "7e9e58f12766313374f0eab6d08678e94fdbbf0164ef90cb7cd4fc1e13540dca",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "312f9f54-a3f4-4a89-8be3-9aaf3c91c395",
+          "snapshot_id": "dff41fb9-4b3d-5f2f-b1d7-5ac4988bd57b",
+          "report_sha256": "df6cd1555e3647255537fa5644133775f97e755cb5c6de6ecd6c17e4916764ae",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:50.992865Z",
+          "models": {
+            "B0": {
+              "prediction_id": "0f1f2a86-24c6-55e6-8caa-7bdcbfba0578",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "ee7d148f-a50c-5ad5-9c54-551f1634245a",
+              "distribution_sha256": "f66140e2112498f26526a5508327fa06d493d9b4ed7e8ceb8088b559a69aca93",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "27dfc1bf-c8ee-5f5b-8f01-ce7e9f177055",
+              "distribution_sha256": "c6fc76217c92d1a2388e8c39675878a9d2a91058c96122606274dc0daadf8d49",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "37893187-4b89-4b0f-8654-3b2e19ecea71",
+          "snapshot_id": "c4b8e1c3-a0c0-5a09-95c3-f680ec015c51",
+          "report_sha256": "af1e66983ce197e1dd67d05f65c1d28a57af683c499af3d1eba6f3fbfca0b802",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:50.816018Z",
+          "models": {
+            "B0": {
+              "prediction_id": "d845d2c4-35b6-54e7-b23c-e0b332c9f974",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": true
+            },
+            "B1": {
+              "prediction_id": "09861b35-a2db-51a1-8bf7-47393429b082",
+              "distribution_sha256": "2eae1f11cbec7e30d049bbdbe984597a7e74a1adf42bb7d67d46eca17a2bdbbc",
+              "effective_family": "B0",
+              "fallback": [
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            },
+            "B2": {
+              "prediction_id": "32d23070-adc2-5a66-b553-7b06dc269ca3",
+              "distribution_sha256": "a693efe112bcaccb7f303934a2daeca366c779208eeb8093ebd0ba5abfded6c1",
+              "effective_family": "B0",
+              "fallback": [
+                "B2:B2_INSUFFICIENT_INFORMATION",
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            }
+          }
+        },
+        {
+          "run_id": "57bfac41-466c-4776-8bd0-bb341f2e69cf",
+          "snapshot_id": "d87e9ba3-8f0a-56d6-b988-256c54e424c8",
+          "report_sha256": "62a2c381bfdbe3428e5faa519ec2faad3b1877005e599adee6f9268e232ed64d",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:50.903919Z",
+          "models": {
+            "B0": {
+              "prediction_id": "12c548ff-748b-5a81-8403-b99dba27f9f3",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "a3a440d7-c797-58f2-8748-dbbcfb18a247",
+              "distribution_sha256": "7457b054675688770768258bfde7ff8fad3475957560c611256dbf0957bf366c",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "a254b8a5-6d45-57a1-907f-93e560efa1cf",
+              "distribution_sha256": "da021032ed42200a8293af3d9df37051a855aae8cd6c7dd892afff98c66a9cdf",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "5de3fda7-d832-43b6-b20d-a691b2a382b3",
+          "snapshot_id": "212dccad-74a3-5fe4-a674-a1fe036b84ba",
+          "report_sha256": "4b082fe33fa28b2c4455bff12a8664df99c9ebf8775a8d8f72497c47045ec1ff",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:50.881103Z",
+          "models": {
+            "B0": {
+              "prediction_id": "36d9d93e-2fc1-5046-aea9-3500744047cf",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "26f861e5-bd6b-5782-b4ec-d4869c2b1711",
+              "distribution_sha256": "5df98243ad71ba43cd0d681190d663f938cc15d1a4228afaf7f698b29a1242a4",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "a8b425f6-e608-5eba-ba83-4cb2740ab77c",
+              "distribution_sha256": "6e5090c8c13c1706624c119e8064654e4a1c3eda3e5ca5b36bc0a0931112b12a",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "6c52d2d9-b999-4315-aa8e-18b23fa70aab",
+          "snapshot_id": "4cb01fed-42cc-5b75-96c7-59cb5b09a73b",
+          "report_sha256": "b372e106099a56ebe7b0c14417e1439f927cf795c5b08c2a429c4712fc4b7480",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:51.065158Z",
+          "models": {
+            "B0": {
+              "prediction_id": "8f768cd9-f19b-5014-bf0f-2b9f8425f323",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "30b4c91d-738e-5f76-aeeb-f751d8e884bf",
+              "distribution_sha256": "b937effc9c8f96f1d5fd76be07719defc1df0691eb1083bad6ca4f05263e2586",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "b05ef56d-b282-5c54-b56d-4f77449c25df",
+              "distribution_sha256": "907c607eabcdd749367c5dbab932f222ffaa60600ad020befdabe605097ee78d",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "72095826-39f2-4523-8daf-f9958968a8f3",
+          "snapshot_id": "ec1c1451-5c82-5c0a-b172-b39487f589bd",
+          "report_sha256": "6e33e710354bdf894a9489496f11d54300450fa6051fdecb6b2473a807392f79",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:50.843947Z",
+          "models": {
+            "B0": {
+              "prediction_id": "1ec859ac-f0c8-5e71-b93d-d9bd66236fb9",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "f9236247-e6ad-51e6-a27a-b5556e0cf848",
+              "distribution_sha256": "8ab8f76f85f24fdc3b9abd209c426a9321a20338150888ce28c4ac159b2be1da",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "c7516a2e-0469-50a6-b5c7-de0d01e64281",
+              "distribution_sha256": "ee8238e15249fc67f38d8373803f27a582a78603874d968af71755b89cceff2a",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "79396a2a-373b-473a-b26c-a5cf806a6cbd",
+          "snapshot_id": "00a559ee-808f-5836-ab8d-48d104f8bb8b",
+          "report_sha256": "eafcf60814449ad30e72a89fd023cb189332a3b6a8a9678e5c38be80b3b84c5b",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:51.213373Z",
+          "models": {
+            "B0": {
+              "prediction_id": "2438af11-8de6-550e-aca4-226fa410ce89",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "a44e6058-31fc-5f8f-ab0b-2c132dd823fb",
+              "distribution_sha256": "4133409637c771996510e60999ed4fbed30cfaed6e8fa6c039606ca584e16c6f",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "6ffa3414-aca4-5c31-878a-4f3cd4534657",
+              "distribution_sha256": "142589290d49717c42c2a768b9f0f39604b78b850877f8517e4a3d52dc9137ed",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "88ed6799-fe88-41df-8d9d-0774dc20c85e",
+          "snapshot_id": "66f564b1-cd47-5e81-a2ac-dad038515337",
+          "report_sha256": "9d58822c6660c860772a7f6e9c727d1fbf2ec8d85d59d2e2e6eb14b9ec8b3191",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:51.044276Z",
+          "models": {
+            "B0": {
+              "prediction_id": "9f36f66c-59d7-589e-b77e-2d0d9ae03d2b",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": true
+            },
+            "B1": {
+              "prediction_id": "a2ca05a7-ed5c-569b-95fa-8a7065880cea",
+              "distribution_sha256": "2eae1f11cbec7e30d049bbdbe984597a7e74a1adf42bb7d67d46eca17a2bdbbc",
+              "effective_family": "B0",
+              "fallback": [
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            },
+            "B2": {
+              "prediction_id": "34c6c8f2-501c-5d98-a084-3dd21768ad7f",
+              "distribution_sha256": "a693efe112bcaccb7f303934a2daeca366c779208eeb8093ebd0ba5abfded6c1",
+              "effective_family": "B0",
+              "fallback": [
+                "B2:B2_INSUFFICIENT_INFORMATION",
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            }
+          }
+        },
+        {
+          "run_id": "a59c5c8c-884d-4490-8879-24ae0391fa0a",
+          "snapshot_id": "163fe812-d509-5dd1-810b-468d61455149",
+          "report_sha256": "45c5ac50a7811947c9ebd6cc13b1fb72b5227889aa20ec72b4f8b137932e0686",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:50.862056Z",
+          "models": {
+            "B0": {
+              "prediction_id": "0edab8f1-a250-5966-994a-8029438bb5ac",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "1adabef6-9e14-575e-b15e-5e3862a19274",
+              "distribution_sha256": "01bbd16830700c925600b8c47ed2fb2444e7d3dccf3137aa3880e0aea66d302a",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "d1a0b030-ca2c-54d1-8a50-bb9a78ce33d0",
+              "distribution_sha256": "bcc678885b257807cd0436f263fac8c203605434538253fe2eeaebfe0a130ef9",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "b692b6f2-8a91-4e98-a42a-eb02df492235",
+          "snapshot_id": "0f4ed44c-7c11-5680-aa47-dd0a4641b066",
+          "report_sha256": "7dd6941853d90af3ed9b93bd646b7c4ed5a7509ac1daa348ed515991b36e2369",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:50.958932Z",
+          "models": {
+            "B0": {
+              "prediction_id": "005b895e-4ac5-5d9e-8046-7d645619bac2",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "99167b74-33c3-5bac-bcbc-ce3656fe591c",
+              "distribution_sha256": "256f1fc1261eeea9e2dbd0c6b7e534417a972dce7435f400185c38d981e3b5f3",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "7d63f34f-8c9b-5065-a72f-83c4483791b9",
+              "distribution_sha256": "fc55f4bf8d9dead7e2825dac23054c3aac288052b4f74449629bbfe43618c25c",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "ba8170df-bd09-4b5a-815e-6c818c7520a5",
+          "snapshot_id": "bade868b-fca1-55c0-a790-8c77ff216201",
+          "report_sha256": "1a9ae9a5029627163801ebffaeaf2eb6348cf8c5028458272beeb1a9a27aa991",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:51.188766Z",
+          "models": {
+            "B0": {
+              "prediction_id": "bfeb75bb-1137-524a-ba56-6c95e5433144",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": true
+            },
+            "B1": {
+              "prediction_id": "79f5236b-9725-528e-81c3-4084e09fa58d",
+              "distribution_sha256": "2eae1f11cbec7e30d049bbdbe984597a7e74a1adf42bb7d67d46eca17a2bdbbc",
+              "effective_family": "B0",
+              "fallback": [
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            },
+            "B2": {
+              "prediction_id": "3755fa4a-df68-58fa-934f-64cfc457f058",
+              "distribution_sha256": "a693efe112bcaccb7f303934a2daeca366c779208eeb8093ebd0ba5abfded6c1",
+              "effective_family": "B0",
+              "fallback": [
+                "B2:B2_INSUFFICIENT_INFORMATION",
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            }
+          }
+        },
+        {
+          "run_id": "c2f3d72f-0a9a-4816-a54c-13d0de81f1da",
+          "snapshot_id": "f0500d71-c096-56db-9147-d7f36e14c48f",
+          "report_sha256": "3b894e0118c7d68614e1eca39511b68f4b2146f7739f0ef2855a092deaac06df",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:51.111537Z",
+          "models": {
+            "B0": {
+              "prediction_id": "45c645d9-8ba4-589c-8e07-9c106dc64ee3",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "9a26e181-eabf-5ea8-9f78-dce3d83cd161",
+              "distribution_sha256": "3c4982232abac307bcf6b52ad7ae60caec2c372439ed2d1eb0e94baa17af12ba",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "6da419c8-dc51-5737-a498-c5b2a921e1ab",
+              "distribution_sha256": "f1de7ddac3e1a2035adf9c5c254f03595a606654f2a9e92d32033f4c6d26f825",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "db3bda12-dfdc-40c5-a4d2-e197f370e904",
+          "snapshot_id": "a3913db5-72fe-5acb-bbcb-fff33a1a745e",
+          "report_sha256": "2df909dbee4556c377d190e5b0d15cb0fe8fc814d39fbed461a151499c1e3784",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:51.086789Z",
+          "models": {
+            "B0": {
+              "prediction_id": "060e9d08-910e-5072-9f01-6e967c242331",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "8cd28e24-fda6-5939-852b-198a9307e8c1",
+              "distribution_sha256": "7a08a49381ded48de204613ab740524a298f4f9d4c05d67d292de22a0947f6e1",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "55e9cd99-09ed-5f1b-bccc-b6e1f24628c8",
+              "distribution_sha256": "af2ffda5d8374538433bd4b14e8e1f9282a90f72c5a915de7ca50306ce639424",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "ebbbd9c0-63cb-44dc-8d11-177ec7f8673f",
+          "snapshot_id": "c086e1d2-4402-5b21-a76c-8e82a062045a",
+          "report_sha256": "56853a05c0befa872799a01143b00cb57c1d04a09c6b538a3ac70f715173da20",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:50.931151Z",
+          "models": {
+            "B0": {
+              "prediction_id": "bfc7aae4-8de7-56df-9a71-dae15c3ecee6",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "6c95353b-c6ca-5852-b144-3aae8b40c0e0",
+              "distribution_sha256": "9df9395ba96e71f7485162ee9a0a2da2bb16c949c7adbaae9a1664e24ea5b156",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "b4103863-3450-5247-bf87-bebb057c6ea7",
+              "distribution_sha256": "3ac436fcfafaaccfe996c7baea8ee5c192229cdbc1f614ad74bf52ba56801a27",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "f0b30229-2e97-47eb-ba03-19f7a41cbe15",
+          "snapshot_id": "d926779d-1e66-547f-82fb-dd5d039ccc5e",
+          "report_sha256": "f249c0698c2a5a7e7803a67d6f1475f4dd17408e7933c8f79f6d28654c182b44",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:51.018245Z",
+          "models": {
+            "B0": {
+              "prediction_id": "2ae83107-3961-557e-b70b-6c432b298789",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": true
+            },
+            "B1": {
+              "prediction_id": "5fdfc20f-0f0c-5479-9c88-f26634ae0d4e",
+              "distribution_sha256": "2eae1f11cbec7e30d049bbdbe984597a7e74a1adf42bb7d67d46eca17a2bdbbc",
+              "effective_family": "B0",
+              "fallback": [
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            },
+            "B2": {
+              "prediction_id": "fc90c5ce-a2c1-57c7-802f-4a0e3c81203d",
+              "distribution_sha256": "a693efe112bcaccb7f303934a2daeca366c779208eeb8093ebd0ba5abfded6c1",
+              "effective_family": "B0",
+              "fallback": [
+                "B2:B2_INSUFFICIENT_INFORMATION",
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            }
+          }
+        },
+        {
+          "run_id": "f6a7346e-9771-48be-a1cf-42eabdbf0988",
+          "snapshot_id": "6695205e-f9fd-5f3e-b18b-654ed12d5fe2",
+          "report_sha256": "fb6ebd3a4f857d9ef79a8c6cde3e605c84ee93c52a19633eca134a65e75ff51f",
+          "cutoff": "2026-11-30T13:58:37.950998Z",
+          "frozen_at": "2026-11-30T13:58:51.135692Z",
+          "models": {
+            "B0": {
+              "prediction_id": "0329e816-b1b5-5b93-be08-0c3a05e0a08a",
+              "distribution_sha256": "eaf57092360585b2233c14c1a22fac1513261051cf405c2961717c48aa3e64a6",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "9b1ffcbd-6299-52de-9ffe-0527e80b49a5",
+              "distribution_sha256": "72f88756eb069074f216957674ed706733ca47aa288c931c060ed799019bf478",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "325abbb1-f3a7-5e6a-aa12-bf73609c65ad",
+              "distribution_sha256": "486e828eafce2f80c44ab71399bf830dd3663b8cd07a23e0ba9a8176eaffd046",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "league": "laliga",
+      "fixture_links": 23,
+      "schedule_versions": 23,
+      "native_results": 9,
+      "native_results_used_in_training": 9,
+      "native_result_time_violations": 0,
+      "reports": 14,
+      "report_time_violations": 0,
+      "factor_time_violations": 0,
+      "rank_observations": 28,
+      "distinct_raw_fixture_bodies": 1,
+      "fixture_attempts": 2,
+      "training_references": 21266,
+      "historical_receipt_references": 0,
+      "training_time_violations": 0,
+      "self_training_violations": 0,
+      "kickoff_window": [
+        "2026-11-30 20:00:00+00:00",
+        "2026-12-09 19:00:00+00:00"
+      ],
+      "frozen_window": [
+        "2026-11-30T14:06:09.876841Z",
+        "2026-11-30T14:06:18.560636Z"
+      ],
+      "verified_report_hashes": 14,
+      "verified_distribution_hashes": 42,
+      "cold_start_reports": 2,
+      "fallback_reasons": {
+        "B1:B1_INSUFFICIENT_INFORMATION": 4,
+        "B2:B2_INSUFFICIENT_INFORMATION": 2
+      },
+      "player_identities": 528,
+      "player_identity_rejections": 0,
+      "local_report_export_sha256": "005e87d97dc02029e864cc9b0be115ab72bf509e81bd130a871a724f9621c128",
+      "runs": [
+        {
+          "run_id": "1927c1e2-0673-4542-aec4-89efa9903872",
+          "snapshot_id": "11d33bc7-1f7e-56f9-8e97-98f67d2de08d",
+          "report_sha256": "178dbc440f1fdac95664f7024f92eede4e4a48e15e7d8377e92003c9a5e059f7",
+          "cutoff": "2026-11-30T14:06:05.258202Z",
+          "frozen_at": "2026-11-30T14:06:09.993467Z",
+          "models": {
+            "B0": {
+              "prediction_id": "e49f8f5e-b61b-5423-97d7-210d95d9b648",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "cc523f1a-cffd-5c00-8be3-871031b7ab3c",
+              "distribution_sha256": "d9a208f11cdf822a0bf34f36bd4d3c27d9e1d5cfc65bbe3fdc286f8a986104a8",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "549539c0-2b69-5437-a21a-b6f67784ddc3",
+              "distribution_sha256": "66a80af748743c46a9730e8d4ceb0397f5ae1a7efa7777c9defa03686b7f98ff",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "7270ddee-d58a-4d1b-aab3-2fbc35741fe7",
+          "snapshot_id": "c5cdc73e-710c-563e-b608-ccd26a068cd8",
+          "report_sha256": "d6f8a9676e62f1e301a9776b9ffe6cd4bff74b035357fa91801030317a01fc33",
+          "cutoff": "2026-11-30T14:06:05.258202Z",
+          "frozen_at": "2026-11-30T14:06:09.876841Z",
+          "models": {
+            "B0": {
+              "prediction_id": "0259692b-f127-547c-95f4-cac670405f48",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "268f45ec-5f2f-502f-b978-e865b06b158a",
+              "distribution_sha256": "d7f2a960e924ef16b2b373828c78224fbcc1fd4bbbfa3037f34cee7ce922d025",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "358817f3-21a5-5267-aec6-539b1a92c295",
+              "distribution_sha256": "5ab449622d91ae561382c841436371f64d345bebf6dcc427cf39d1a67fe978fc",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "fe89c80f-a116-48a5-931d-a5069ee811ec",
+          "snapshot_id": "8dd3ca93-daa5-5668-8062-1459557367cb",
+          "report_sha256": "9b45950826d07da01fece49a913e6f77c03075ac78eeed1af26f7295ab554714",
+          "cutoff": "2026-11-30T14:06:05.258202Z",
+          "frozen_at": "2026-11-30T14:06:09.951667Z",
+          "models": {
+            "B0": {
+              "prediction_id": "880c16a0-bb26-5d75-bdba-6691e8295aec",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "05e78825-ceba-5230-afd4-6785db2ecf2d",
+              "distribution_sha256": "a4585ffe6e5c8632b5f131c1ffd6b62d728beb0b2fd0a61a2dd2877455726307",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "23805fef-e0a8-52a7-93e4-3b94d189ed0c",
+              "distribution_sha256": "67ea1e6ffe0467ac58dc7f0c84e7c112ee39cee2c08dfd9232a00f2f75f1acb8",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "004467d0-1d85-4a66-8684-006c99a2af75",
+          "snapshot_id": "b97e524d-a28a-5f01-b268-3dd5d25a3883",
+          "report_sha256": "e77463d78fabf9abbeabc47d503a61ea8a64313b02a0d6675b74fe07306ef29d",
+          "cutoff": "2026-11-30T14:06:11.164873Z",
+          "frozen_at": "2026-11-30T14:06:18.479114Z",
+          "models": {
+            "B0": {
+              "prediction_id": "c767cdc9-d299-5e29-9688-323ef1d10634",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "40649559-ffd2-5786-b30e-2d74b811e4d3",
+              "distribution_sha256": "c2879a037e01a4629885828470563ad32e2afecf4a5a16a6d16202d23e5522d8",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "14f04643-0b88-5843-b43c-df370f3bae3e",
+              "distribution_sha256": "21b8fd2236cd4a9ad1248b6bb48de3ae2397e562a68a593ee284d727d7a3f93a",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "0099117d-1a77-484c-a4b2-4bf64eddbd5f",
+          "snapshot_id": "3751a418-7baa-57f8-84fd-01afb47128d6",
+          "report_sha256": "e7376069a3ced12608eb9d46f2c4c4d4c87d2c0964aa84686f8f91b6375285c2",
+          "cutoff": "2026-11-30T14:06:11.164873Z",
+          "frozen_at": "2026-11-30T14:06:18.502911Z",
+          "models": {
+            "B0": {
+              "prediction_id": "d47c9f3f-aeb9-580a-b086-cd3901b4a9aa",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "639e2359-f7d9-5180-8f8c-d6bf9aaf1075",
+              "distribution_sha256": "6c7c89e173949ed8c9de40d18ad85405e4b0f730558e9d7de5b43e5a75c35b94",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "f58bec04-1205-571a-950c-6e8fd6aba22f",
+              "distribution_sha256": "38a870d4d44de5eac33bb74990ea87820a6a9eb7d1aa6173d0e61426bc91eabd",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "507b4e3c-169b-45c6-92bf-435820eaea84",
+          "snapshot_id": "b17fe0fe-4a88-5d30-93b5-0cd3bd9594ae",
+          "report_sha256": "5efed205d75fa6f4ab680152799c1b82a0398957204f401c037a82280fa004bd",
+          "cutoff": "2026-11-30T14:06:11.164873Z",
+          "frozen_at": "2026-11-30T14:06:18.491328Z",
+          "models": {
+            "B0": {
+              "prediction_id": "63e7b010-9e29-5db2-a0aa-8ba5bcf40051",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "9d426e15-3fed-5b74-909d-864c65c9d5d5",
+              "distribution_sha256": "4a52654507c283edf8b2c58513eb52b6d5499bdaa55ac46cac2022ac0c282aec",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "84226a52-02bc-57dd-bad8-db1639e04e58",
+              "distribution_sha256": "5f9858b8e9eb96ad7ed81a1cd07957e92de6fd469ccacd68d032ad619ac4ae75",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "50fe74b7-9fc0-408b-a1df-5f95b6eda5a6",
+          "snapshot_id": "628119dd-2076-5788-a05b-0730bcde132a",
+          "report_sha256": "cc59e643177e6881d2a09663a1befb31bc36caaa4a425ace61b500d343c0eef3",
+          "cutoff": "2026-11-30T14:06:11.164873Z",
+          "frozen_at": "2026-11-30T14:06:18.536098Z",
+          "models": {
+            "B0": {
+              "prediction_id": "caac2e8f-a12f-5ebf-9876-6c08ddc6de40",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "937d8543-5d70-54ee-8851-9ce24d8e8207",
+              "distribution_sha256": "fcaa268ea15db55bbbe5f4a272712e7815347d86b2f3782ea2ac476de9a23694",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "c5b4d07c-6455-50db-b002-91d1f7aa6f8e",
+              "distribution_sha256": "14fea1b1b37659c3d7a6baf0724f99fac0099138012084ad7792ab05fddbd822",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "6a5e9812-dc3e-4809-a7b4-6426a1591c44",
+          "snapshot_id": "8a0dff0f-a7a0-54bd-a783-ea791602b06f",
+          "report_sha256": "9b31bc75805ef1e6cb6d444ec05ccade01bdacbfa722695f90c28be40e6e62e3",
+          "cutoff": "2026-11-30T14:06:11.164873Z",
+          "frozen_at": "2026-11-30T14:06:18.525128Z",
+          "models": {
+            "B0": {
+              "prediction_id": "dfc89d06-eccf-5a1a-9ae9-efe21ef5759d",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "c7c9cbc3-8cd5-524e-9432-30709ac556fa",
+              "distribution_sha256": "1839c534ebd22bd64247cbc7477c999cb840275bf2454fbbfb8da75d9f4e96b3",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "3befa99b-e454-59a5-b0b1-b019379f46a2",
+              "distribution_sha256": "df98d16771e9ec98c80028e8dbe7308dc176c4c7d7df938753b982f2d4067ef1",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "81063714-6d4f-43aa-8927-419a424c06bc",
+          "snapshot_id": "f1ff5a5b-e301-577a-a32a-63407c4634ae",
+          "report_sha256": "2742dde59e7d06937e5e863d374760e030c3ad4d92a489d358b2ff80660b94eb",
+          "cutoff": "2026-11-30T14:06:11.164873Z",
+          "frozen_at": "2026-11-30T14:06:18.443712Z",
+          "models": {
+            "B0": {
+              "prediction_id": "6def2450-5a0a-5af1-9a91-fa7945b943c1",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "89267e01-586d-5d4f-84a7-17c843359b49",
+              "distribution_sha256": "8cb56b75f9e2388608a619d6da62f6a6bea9a4c6d653043b22c88a14d1d12c9e",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "ceea506c-166f-5f4e-97a7-fd363deb473e",
+              "distribution_sha256": "5496e86d621306c70650ae64d6de01cec122695af05efb4ebdca821be8ab2fff",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "9745f8bc-69db-4ccd-83a7-427f85eaaa83",
+          "snapshot_id": "71e4f3fe-0408-5cc6-a2d6-81fd2420d36b",
+          "report_sha256": "df1ce7bb6e3154ead3f49eca8203bf0974b63c7807ba028649b470eed9b77f45",
+          "cutoff": "2026-11-30T14:06:11.164873Z",
+          "frozen_at": "2026-11-30T14:06:18.547713Z",
+          "models": {
+            "B0": {
+              "prediction_id": "34959c34-c45e-56ee-bde4-1df9f5f96745",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": true
+            },
+            "B1": {
+              "prediction_id": "dd910144-a151-5c2e-b88c-8b9e0b6ba015",
+              "distribution_sha256": "bc561fe0c0f226bd4a36df1da8814bdd38930c06959e50039ba7f0e8c47ead8b",
+              "effective_family": "B0",
+              "fallback": [
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            },
+            "B2": {
+              "prediction_id": "1c6dbaa5-904d-506e-83b9-050a755127c0",
+              "distribution_sha256": "c16ca58dd91352d29441cc0f000ec56700d280e2e2c051fb71511c82b55b2435",
+              "effective_family": "B0",
+              "fallback": [
+                "B2:B2_INSUFFICIENT_INFORMATION",
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            }
+          }
+        },
+        {
+          "run_id": "c9568715-551c-490f-babe-244bfaf1fc6f",
+          "snapshot_id": "b6cfffaa-644b-5871-870e-bfdc3afea662",
+          "report_sha256": "93e9b00c454ab61cca1480d1152de901442bc49dc1a633a37853099839b52c04",
+          "cutoff": "2026-11-30T14:06:11.164873Z",
+          "frozen_at": "2026-11-30T14:06:18.560636Z",
+          "models": {
+            "B0": {
+              "prediction_id": "9177e2bd-f1cd-5848-8b49-bdfc8bcaf825",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "825fbcf5-4f47-51ed-911f-52cf617f6d8a",
+              "distribution_sha256": "4104626ee1e77f5ab37f52ab140d03fbb2656b47a33fdcff90cef6fa8aab6c46",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "35ee2a42-ca41-5c47-995b-3c1cd5035731",
+              "distribution_sha256": "9700dfa4fc250e96ef4036723281b315b8ba33121d657ce8ea7b3894065758d1",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "e004564f-6665-4836-b5fc-63c16a5932f0",
+          "snapshot_id": "68149587-70bc-5e26-bd35-ba555c17ba49",
+          "report_sha256": "8ff1cb80772458cba5bd6b0f68ffcd884f835e95b06fa04256947aff4649ff36",
+          "cutoff": "2026-11-30T14:06:11.164873Z",
+          "frozen_at": "2026-11-30T14:06:18.514349Z",
+          "models": {
+            "B0": {
+              "prediction_id": "836c5c5a-3f43-5112-90bb-ae523c60016d",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "a6871b34-32f4-5875-98af-e99db298a942",
+              "distribution_sha256": "97a767c0dca9bf3a2ecb99069f983936067bc5e1fd3552bcb3e54e48a0382eab",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "9f06e621-e8e7-576b-9852-341459c134a2",
+              "distribution_sha256": "7ee1b6e7286cb45f3eb336ca811a2dd1bd61ea1eb91547e8202d8d47883a56bf",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        },
+        {
+          "run_id": "f25411e3-9b93-4651-a017-dbf4b371f3d9",
+          "snapshot_id": "9ccc4bb0-b1d2-53d4-bb1b-6caeec174df8",
+          "report_sha256": "0ed7c2174e58b32411cf28543caefaf05b96bda60dd4937436485be4236cf989",
+          "cutoff": "2026-11-30T14:06:11.164873Z",
+          "frozen_at": "2026-11-30T14:06:18.456534Z",
+          "models": {
+            "B0": {
+              "prediction_id": "0e141ad6-614f-545f-85f3-94ad3ef079b5",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": true
+            },
+            "B1": {
+              "prediction_id": "b85ce58a-a810-57c2-90ab-c827d5553430",
+              "distribution_sha256": "bc561fe0c0f226bd4a36df1da8814bdd38930c06959e50039ba7f0e8c47ead8b",
+              "effective_family": "B0",
+              "fallback": [
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            },
+            "B2": {
+              "prediction_id": "5afe30f1-3a06-54c4-b8c6-9d669da69a0e",
+              "distribution_sha256": "c16ca58dd91352d29441cc0f000ec56700d280e2e2c051fb71511c82b55b2435",
+              "effective_family": "B0",
+              "fallback": [
+                "B2:B2_INSUFFICIENT_INFORMATION",
+                "B1:B1_INSUFFICIENT_INFORMATION"
+              ],
+              "cold_start": true
+            }
+          }
+        },
+        {
+          "run_id": "ffeb2745-833b-4299-8d9e-15e1ecec47bd",
+          "snapshot_id": "70ee5bb0-802d-552e-99f6-5ae37c18cbf3",
+          "report_sha256": "50eaa80882b38cb03679a519839f618bc1c490a55f0ce32fac952fd8b28a2ce1",
+          "cutoff": "2026-11-30T14:06:11.164873Z",
+          "frozen_at": "2026-11-30T14:06:18.467854Z",
+          "models": {
+            "B0": {
+              "prediction_id": "c1ac21d9-bc9d-5276-ac04-1d5ac0da0bcb",
+              "distribution_sha256": "092c50665d4668722d042b1f8175930ade7a3b3584d9d5323f4bcf3105ec87cd",
+              "effective_family": "B0",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B1": {
+              "prediction_id": "69081bd4-604c-5e57-a07c-d499b35383c7",
+              "distribution_sha256": "372076943ab8023f8d0e4927a6656b2d8bbd325418ca266532ecb8ee68a86473",
+              "effective_family": "B1",
+              "fallback": [],
+              "cold_start": false
+            },
+            "B2": {
+              "prediction_id": "722c126a-e075-5c34-a2d5-762727ba7304",
+              "distribution_sha256": "f4da3a310de88961b97b5caaadc696268fbc5ab394afd06c0d4268a071b5bf91",
+              "effective_family": "B2",
+              "fallback": [],
+              "cold_start": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "requests": {
+    "football_data_epl": [
+      {
+        "label": "fdo-competitions",
+        "observed_at": "2026-11-30T13:54:27.236599+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-requestcounter-reset": "60",
+          "x-api-version": "v4"
+        }
+      },
+      {
+        "label": "fdo-season",
+        "observed_at": "2026-11-30T13:54:34.239621+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-requestcounter-reset": "54",
+          "x-api-version": "v4"
+        }
+      },
+      {
+        "label": "fdo-teams",
+        "observed_at": "2026-11-30T13:54:41.241786+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-requestcounter-reset": "47",
+          "x-api-version": "v4"
+        }
+      },
+      {
+        "label": "fdo-fixtures",
+        "observed_at": "2026-11-30T13:54:48.246821+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-requestcounter-reset": "40",
+          "x-api-version": "v4"
+        }
+      },
+      {
+        "label": "fdo-standings",
+        "observed_at": "2026-11-30T13:54:55.251594+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-requestcounter-reset": "31",
+          "x-api-version": "v4"
+        }
+      },
+      {
+        "label": "fdo-detail-future",
+        "observed_at": "2026-11-30T13:56:16.399041+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-requestcounter-reset": "47"
+        }
+      },
+      {
+        "label": "fdo-detail-finished",
+        "observed_at": "2026-11-30T13:56:23.399677+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-requestcounter-reset": "42"
+        }
+      }
+    ],
+    "api_football_epl": [
+      {
+        "label": "apif-status",
+        "observed_at": "2026-11-30T13:54:27.235083+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-ratelimit-limit": "10",
+          "x-ratelimit-remaining": "9",
+          "x-ratelimit-requests-limit": "100",
+          "x-ratelimit-requests-remaining": "100"
+        },
+        "retained_body": false
+      },
+      {
+        "label": "apif-league",
+        "observed_at": "2026-11-30T13:54:34.235531+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-ratelimit-limit": "10",
+          "x-ratelimit-remaining": "8",
+          "x-ratelimit-requests-limit": "100",
+          "x-ratelimit-requests-remaining": "98"
+        }
+      },
+      {
+        "label": "apif-fixtures",
+        "observed_at": "2026-11-30T13:54:41.237419+00:00",
+        "status": 200,
+        "quota_headers": {},
+        "error_keys": [
+          "plan"
+        ]
+      },
+      {
+        "label": "apif-standings",
+        "observed_at": "2026-11-30T13:54:48.237910+00:00",
+        "status": 200,
+        "quota_headers": {},
+        "error_keys": [
+          "plan"
+        ]
+      },
+      {
+        "label": "apif-historical-fixtures",
+        "observed_at": "2026-11-30T13:56:16.396845+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-ratelimit-limit": "10",
+          "x-ratelimit-remaining": "9",
+          "x-ratelimit-requests-limit": "100",
+          "x-ratelimit-requests-remaining": "98"
+        }
+      },
+      {
+        "label": "apif-historical-lineups",
+        "observed_at": "2026-11-30T13:56:23.400025+00:00",
+        "transport_or_parse_error": "ReadTimeout"
+      },
+      {
+        "label": "apif-historical-injuries",
+        "observed_at": "2026-11-30T13:56:35.760961+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-ratelimit-limit": "10",
+          "x-ratelimit-remaining": "7",
+          "x-ratelimit-requests-limit": "100",
+          "x-ratelimit-requests-remaining": "96"
+        }
+      },
+      {
+        "label": "apif-historical-standings",
+        "observed_at": "2026-11-30T13:56:42.762334+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-ratelimit-limit": "10",
+          "x-ratelimit-remaining": "6",
+          "x-ratelimit-requests-limit": "100",
+          "x-ratelimit-requests-remaining": "95"
+        }
+      },
+      {
+        "label": "apif-historical-lineups-retry",
+        "observed_at": "2026-11-30T13:59:07.252990+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-ratelimit-limit": "10",
+          "x-ratelimit-remaining": "9",
+          "x-ratelimit-requests-limit": "100",
+          "x-ratelimit-requests-remaining": "94"
+        },
+        "records": 2
+      }
+    ],
+    "football_data_laliga": [
+      {
+        "label": "fdo-laliga-season",
+        "observed_at": "2026-11-30T14:02:03.850643+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-requestcounter-reset": "60",
+          "x-requests-available-minute": "9"
+        }
+      },
+      {
+        "label": "fdo-laliga-teams",
+        "observed_at": "2026-11-30T14:02:16.088406+00:00",
+        "transport_or_parse_error": "ConnectTimeout"
+      },
+      {
+        "label": "fdo-laliga-teams",
+        "observed_at": "2026-11-30T14:03:43.614564+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-requestcounter-reset": "60",
+          "x-requests-available-minute": "9"
+        }
+      },
+      {
+        "label": "fdo-laliga-fixtures",
+        "observed_at": "2026-11-30T14:03:55.148062+00:00",
+        "status": 200,
+        "quota_headers": {
+          "x-requestcounter-reset": "48",
+          "x-requests-available-minute": "9"
+        }
+      }
+    ]
+  },
+  "api_football_account": {
+    "plan": "Free",
+    "active": true,
+    "current": 0,
+    "limit_day": 100
+  },
+  "scope": {
+    "paid_plan_purchases": 0,
+    "allow_llm_egress": false,
+    "c01": "BLOCKED",
+    "c02": "BLOCKED"
+  }
+}
