@@ -55,9 +55,14 @@ class NodeResult(Contract):
 
 
 class ProviderFault(InputError):
-    def __init__(self, code: str, retryable: bool = False) -> None:
+    def __init__(
+        self, code: str, retryable: bool = False, *,
+        input_tokens: int | None = None, output_tokens: int | None = None,
+    ) -> None:
         super().__init__(code)
         self.retryable = retryable
+        self.input_tokens = input_tokens
+        self.output_tokens = output_tokens
 
 
 class LLMProvider(Protocol):
@@ -163,12 +168,23 @@ class OpenAICompatibleProvider:
                         raise ProviderFault("P3_PROVIDER_RESPONSE")
                 body = json.loads(data)
             usage = body.get("usage") or {}
-            content = body["choices"][0]["message"]["content"]
+            in_tokens = token_count(usage.get("prompt_tokens"))
+            out_tokens = token_count(usage.get("completion_tokens"))
+            choice = body["choices"][0]
+            reason = choice.get("finish_reason")
+            if reason != "stop":
+                code = "P3_PROVIDER_RESPONSE"
+                if reason == "length":
+                    code = "P3_PROVIDER_TRUNCATED"
+                elif reason == "content_filter":
+                    code = "P3_PROVIDER_CONTENT_FILTERED"
+                raise ProviderFault(code, input_tokens=in_tokens, output_tokens=out_tokens)
+            content = choice["message"]["content"]
             if not isinstance(content, str):
-                raise ProviderFault("P3_PROVIDER_RESPONSE")
-            return content, token_count(usage.get("prompt_tokens")), token_count(
-                usage.get("completion_tokens")
-            )
+                raise ProviderFault(
+                    "P3_PROVIDER_RESPONSE", input_tokens=in_tokens, output_tokens=out_tokens,
+                )
+            return content, in_tokens, out_tokens
         except httpx.TimeoutException:
             raise ProviderFault("P3_PROVIDER_TIMEOUT", retryable=True) from None
         except httpx.TransportError:
@@ -369,6 +385,7 @@ class ResearchAgent:
                 outcome = "OK"
             except ProviderFault as error:
                 outcome, retry = error.code, error.retryable
+                in_tokens, out_tokens = error.input_tokens, error.output_tokens
             except InputError as error:
                 outcome = error.code
             except ValidationError:
