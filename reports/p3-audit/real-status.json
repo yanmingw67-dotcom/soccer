@@ -1,0 +1,21 @@
+{
+  "namespace": "REAL",
+  "status": "BLOCKED",
+  "lottery_listings_imported": 0,
+  "lottery_official_denominator": null,
+  "live_fixture_records_imported": 0,
+  "distinct_targets_attempted": 0,
+  "complete": 0,
+  "statistics_only": 0,
+  "failed": 0,
+  "rejected": 0,
+  "provider_calls": 0,
+  "input_tokens": null,
+  "output_tokens": null,
+  "actual_provider_cost": null,
+  "blockers": [
+    "LICENSED_LOTTERY_LIVE_OR_ARCHIVE_SOURCE_REQUIRED",
+    "LICENSED_GLOBAL_FUTURE_FIXTURE_SOURCE_REQUIRED",
+    "PROVIDER_MODEL_CREDENTIALS_AND_SPEND_APPROVAL_REQUIRED"
+  ]
+}

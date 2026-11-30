@@ -1,0 +1,32 @@
+{
+  "before": "0007_p2_r1_snapshot_acl",
+  "after": "0008_p3_workbench",
+  "fingerprints_equal": true,
+  "same_postgres_cluster_identifier": true,
+  "records": {
+    "backtest_results": {
+      "count": 10,
+      "fingerprint_sha256": "d7aae52c8d1ce1e3db1e68dca0ec84653d9f1f5e93144e0c6182107ad6017a6f"
+    },
+    "feature_snapshots": {
+      "count": 596,
+      "fingerprint_sha256": "335f6c29a16f6009951902990bda850437ec2f6e1114c2ce57d27931bf60879e"
+    },
+    "historical_evidence": {
+      "count": 1371,
+      "fingerprint_sha256": "ccfe0dbf8653655be277e1d41dda0eead802c3318870de075fd9f62cbcda84af"
+    },
+    "predictions": {
+      "count": 3576,
+      "fingerprint_sha256": "97c0b40aeb838987ee59111fdfdf373131643bdb7491ca344f6d7715dcf8dae1"
+    },
+    "evaluations": {
+      "count": 3579,
+      "fingerprint_sha256": "620b41d818cf0a38d4583fd914e37b664c12abfea66d08966a0cd330717ed609"
+    },
+    "match_results": {
+      "count": 35084,
+      "fingerprint_sha256": "703fdda5ebbb62bf66ad26215d4e30f3cf82629a10fba56a0cb33409d47a293c"
+    }
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "a64cda353d7da3d3eb4bc6ee84d7e59d06ea82e9",
+  "implementation_prediction_scoring_commit": "93fb6544a635cc76ed792f51f19698e735fe4d13",
+  "branch": "p3-review",
+  "local_observed_at": "2026-11-30T10:14:50+08:00",
+  "migration": "0008_p3_workbench",
+  "overall": "BLOCKED",
+  "formal_model_winner": "BLOCKED",
+  "environment": {
+    "platform": "macOS 26.3.1 arm64 and Docker Linux",
+    "python": "3.12.14",
+    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+    "node": "22.22.1",
+    "npm": "10.9.4",
+    "docker": "29.6.1",
+    "langgraph": "1.2.24",
+    "apscheduler": "3.11.3",
+    "vite": "7.3.8",
+    "playwright": "1.65.1"
+  },
+  "coverage": {
+    "p2_regression_passed": 86,
+    "p3_unit_passed": 22,
+    "p3_pg_passed": 10,
+    "browser_e2e_passed": 1,
+    "audited_test_runs": 3,
+    "distinct_audited_test_targets": 2,
+    "audited_test_calls": 12,
+    "real_live_targets": 0,
+    "real_provider_calls": 0,
+    "real_lottery_listings": 0,
+    "real_lottery_denominator": null
+  },
+  "commands": [
+    {
+      "command": "uv run --offline --locked ruff check .",
+      "exit_code": 0,
+      "observed": "lint"
+    },
+    {
+      "command": "uv run --offline --locked mypy",
+      "exit_code": 0,
+      "observed": "85 source files"
+    },
+    {
+      "command": "uv run --offline --locked pytest tests/unit",
+      "exit_code": 0,
+      "observed": "64 passed = 42 original + 22 P3"
+    },
+    {
+      "command": "npm --prefix frontend run build",
+      "exit_code": 0,
+      "observed": "TypeScript and Vite build"
+    },
+    {
+      "command": "bash scripts/verify-p3.sh",
+      "exit_code": 0,
+      "observed": "10 P3 PG cases, 1 Chromium E2E, DB stop and recovery, container ACL"
+    },
+    {
+      "command": "bash scripts/verify-p1-compose.sh",
+      "exit_code": 0,
+      "observed": "44 original PG cases, lifecycle and P2 predictor network"
+    },
+    {
+      "command": "bash scripts/verify-p0-volume-upgrade.sh",
+      "exit_code": 0,
+      "observed": "P0 physical cluster retained"
+    },
+    {
+      "command": "bash scripts/verify-p2-volume-p3.sh fra-p1-real-final-postgres-1",
+      "exit_code": 0,
+      "observed": "0007 clone to 0008, preserved six fingerprints"
+    },
+    {
+      "command": "cd reports/p2-r1-audit && shasum -a 256 -c SHA256SUMS",
+      "exit_code": 0,
+      "observed": "9 original shards"
+    }
+  ],
+  "checks": [
+    {
+      "id": "P3-01",
+      "status": "BLOCKED",
+      "observed": "FakeProvider 的 TEST 单场、批量、节点检查点和冻结报告已验证。真实门槛 0/10。"
+    },
+    {
+      "id": "P3-02",
+      "status": "PASS",
+      "observed": "验证超时、无时间证据、未来证据、非法结构和伪造引用的拒绝，以及统计降级。"
+    },
+    {
+      "id": "P3-03",
+      "status": "PASS",
+      "observed": "PG 并发幂等、进程 SIGKILL 后从已持久化 checkpoint 恢复、过期 lease 栅栏、实库停止后的 503 与恢复已测。"
+    },
+    {
+      "id": "P3-04",
+      "status": "PASS",
+      "observed": "同一持久化准入输入下，三模型分布哈希和参数哈希一致。浏览器从真实 PG 后端读取冻结值和证据。"
+    },
+    {
+      "id": "P3-05",
+      "status": "PASS",
+      "observed": "PG 验证队列和 cutoff，两个 Agent 数据库连接竞争 TEST 每日调用、Token 与成本额度时只保留一份占用。"
+    },
+    {
+      "id": "P3-06",
+      "status": "PASS",
+      "observed": "默认禁用、无源浏览器显示、TEST 源登记及未授权刷新拒绝均已验证。真实连接单列。"
+    },
+    {
+      "id": "C01",
+      "status": "BLOCKED",
+      "observed": "多源登记与公开入口探测完成。批量使用、存储和模型研究许可待确认。"
+    },
+    {
+      "id": "C02",
+      "status": "BLOCKED",
+      "observed": "真实竞彩数据 0 条，官方总体分母未知，独立逐场对照 0 条。"
+    },
+    {
+      "id": "C03",
+      "status": "PASS",
+      "observed": "Agent 容器网络与真实 PostgreSQL ACL 拒绝已观察。工作台、预测和 Agent 均不能写 LIVE 准入证明。"
+    },
+    {
+      "id": "D01",
+      "status": "PASS",
+      "observed": "无许可源拒绝、默认 Provider 禁用及无成本批准拒绝。"
+    },
+    {
+      "id": "D02",
+      "status": "PASS",
+      "observed": "同编号两个竞彩业务日期独立入库，UTC 晚间样本跨北京时间日期。"
+    },
+    {
+      "id": "D03",
+      "status": "NOT_RUN",
+      "observed": "已测全角名称规范化、缺少联赛和赛季不符、杯赛隔离与开球偏差。已测人工确认、撤销和不存在的目标。实际 PG 同时出现多个精确候选的独立场景尚未执行。"
+    },
+    {
+      "id": "D04",
+      "status": "PASS",
+      "observed": "开售、停售、比赛延期及恢复分开保存，版本追加。"
+    },
+    {
+      "id": "D05",
+      "status": "PASS",
+      "observed": "重复输入、版本追加、恢复开售与市场修订晚到隔离均在 PG 实测。"
+    },
+    {
+      "id": "D06",
+      "status": "PASS",
+      "observed": "缺发布时间的新闻剔除，预计首发标推断，后到的确认首发保持在下一时点。"
+    },
+    {
+      "id": "S01",
+      "status": "PASS",
+      "observed": "原 P2-R1 目标标签隔离回归和实际数据库读取拒绝。"
+    },
+    {
+      "id": "S02",
+      "status": "PASS",
+      "observed": "PG 证据台账的写权限、跨目标、篡改 cutoff、跨命名空间和过期证明均实测拒绝。"
+    },
+    {
+      "id": "S03",
+      "status": "PASS",
+      "observed": "Agent 实际连接禁止访问历史、RAW、评价和完整快照。旧预测容器网络隔离回归通过。"
+    },
+    {
+      "id": "S04",
+      "status": "PASS",
+      "observed": "评价器回读已冻结预测并拒绝伪造 metrics；REAL 评分器从数据库重建并核对候选队列。现有冻结记录已回归。"
+    },
+    {
+      "id": "S05",
+      "status": "PASS",
+      "observed": "无通用工具。非法工具字段、非法枚举、编码和嵌套内容测试拒绝。"
+    },
+    {
+      "id": "S06",
+      "status": "PASS",
+      "observed": "无效与未来引用、缺时证、撤销、跨场输入和未来首次观测均拒绝或剔除。"
+    },
+    {
+      "id": "A01",
+      "status": "PASS",
+      "observed": "真实 PostgreSQL 上 TEST 的 FakeProvider 单场和批量运行已冻结且有节点检查点。"
+    },
+    {
+      "id": "A02",
+      "status": "PASS",
+      "observed": "非法 JSON、额外字段、长度、错误分类与未入选引用被拒绝。"
+    },
+    {
+      "id": "A03",
+      "status": "PASS",
+      "observed": "用 HTTP 桩和测试 Provider 核验响应码、超时、有限重试；PG 核验降级和 8 次未知用量记录。"
+    },
+    {
+      "id": "A04",
+      "status": "PASS",
+      "observed": "相同准入训练包经模型端直接运行，与图完成报告的 B0/B1/B2 参数和分布哈希逐一一致。"
+    },
+    {
+      "id": "A05",
+      "status": "PASS",
+      "observed": "无授权时构造真实 Provider 被拒绝，真实 HTTP 合约只以桩测试。外部调用单列 BLOCKED。"
+    },
+    {
+      "id": "J01",
+      "status": "PASS",
+      "observed": "真实 PG 并发提交同键及冲突拒绝通过；同一北京时间计划的双触发仅生成一份任务。"
+    },
+    {
+      "id": "J02",
+      "status": "PASS",
+      "observed": "TEST 子进程持久化 checkpoint 后 SIGKILL，模拟 lease 到点后重领，复用检查点且无重复发布。"
+    },
+    {
+      "id": "J03",
+      "status": "PASS",
+      "observed": "实际停止 PostgreSQL 时写任务 HTTP 503，重启后 readiness 恢复。"
+    },
+    {
+      "id": "J04",
+      "status": "PASS",
+      "observed": "延期、已越截止及晚到数据在实际 PostgreSQL 测试中拒绝或剔除。"
+    },
+    {
+      "id": "J05",
+      "status": "PASS",
+      "observed": "队列背压、每场调用上限、两连接的 TEST 每日配额争用和失败计数均已测。真实计费单列 BLOCKED。"
+    },
+    {
+      "id": "U01",
+      "status": "PASS",
+      "observed": "默认无真实源时显示不可用和空清单。"
+    },
+    {
+      "id": "U02",
+      "status": "PASS",
+      "observed": "浏览器请求真实测试后端，单场、批量、失败刷新重试、证据查看和预测档案通过。"
+    },
+    {
+      "id": "U03",
+      "status": "PASS",
+      "observed": "浏览器逐模型核对热图、派生值、TopK、完整分布质量和尾部。"
+    },
+    {
+      "id": "U04",
+      "status": "PASS",
+      "observed": "缺认证、错误 Origin 及客户端提交自定义指标均拒绝，TEST 服务隔离原 REAL 读路由。"
+    },
+    {
+      "id": "REG01",
+      "status": "PASS",
+      "observed": "42 个原单元及 44 个原 PG 用例回归。旧卷副本升级和九个冻结审计分片校验完成。"
+    },
+    {
+      "id": "REAL01",
+      "status": "BLOCKED",
+      "observed": "真实研究 0/10，实际 Provider 调用 0，来源、凭据和费用待批准。"
+    }
+  ],
+  "github_actions": {
+    "status_at_local_report": "NOT_RUN",
+    "url": "https://github.com/yanmingw67-dotcom/soccer/actions?query=branch%3Ap3-review"
+  }
+}
