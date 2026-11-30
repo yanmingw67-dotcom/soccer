@@ -8,6 +8,7 @@ from sqlalchemy import Engine
 
 from backend.app.db.history import one, rows
 from backend.app.ingest.contracts import InputError, Namespace, json_hash
+from backend.app.p3.feeds import LOTTERY_FRESH
 
 LOTTERY_LATEST = """
     SELECT DISTINCT ON (o.source,o.external_key) o.*
@@ -15,6 +16,10 @@ LOTTERY_LATEST = """
     WHERE o.namespace=:ns AND o.kind='LOTTERY' AND s.enabled
       AND o.observed_at<=:point AND o.available_at<=:point
     ORDER BY o.source,o.external_key,o.observed_at DESC,o.id DESC
+"""
+LOTTERY_CURRENT = f"""
+    SELECT o.* FROM ({LOTTERY_LATEST}) o
+    JOIN fra.p3_sources s USING(namespace,source) WHERE true {LOTTERY_FRESH}
 """
 LINK = """
     LEFT JOIN LATERAL (
@@ -32,7 +37,14 @@ def lottery(
         point = conn.exec_driver_sql("SELECT clock_timestamp()").scalar_one()
         return [dict(row) for row in rows(conn, f"""
             SELECT o.source,o.external_key,o.observed_at,o.body,l.state,l.match_id,
-              l.actor,l.reason,l.candidates,l.created_at AS linked_at
+              l.actor,l.reason,l.candidates,l.created_at AS linked_at,
+              EXISTS(SELECT 1 FROM ({LOTTERY_CURRENT}) f WHERE f.id=o.id)
+                AND o.body->>'sale'='OPEN'
+                AND o.body->>'status'='SCHEDULED'
+                AND (o.body->>'kickoff')::timestamptz>:point
+                AND COALESCE((o.body->>'sales_start')::timestamptz<=:point,true)
+                AND COALESCE((o.body->>'sales_end')::timestamptz>:point,true)
+                AS current_confirmed
             FROM ({LOTTERY_LATEST}) o {LINK}
             WHERE (CAST(:day AS text) IS NULL OR o.body->>'business_date'=:day)
             ORDER BY o.body->>'business_date' DESC,o.body->>'official_number',o.external_key

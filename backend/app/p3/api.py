@@ -155,7 +155,9 @@ def mount_p3(
         with engine.connect() as conn:
             found = rows(conn, """
                 SELECT s.source,s.kind,s.enabled,s.connected,s.llm_allowed,
-                  s.last_seen AS last_observed
+                  s.last_seen AS last_observed,s.last_error,s.last_failure,s.freshness_seconds,
+                  s.last_seen > clock_timestamp()-s.freshness_seconds*interval '1 second'
+                    AND s.last_error IS NULL AS fresh
                 FROM fra.p3_sources s WHERE s.namespace=:ns ORDER BY s.source LIMIT 200
             """, ns=ns)
             usage = one(conn, """

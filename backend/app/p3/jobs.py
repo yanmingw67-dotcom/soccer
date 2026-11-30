@@ -19,6 +19,7 @@ class JobRequest(Contract):
     kind: Literal["MATCH_RESEARCH", "BATCH_RESEARCH", "SOURCE_REFRESH"]
     match_ids: tuple[UUID, ...] = Field(default=(), max_length=200)
     ai: bool = True
+    source: Key | None = None
 
     @model_validator(mode="after")
     def validate_targets(self) -> "JobRequest":
@@ -27,6 +28,7 @@ class JobRequest(Contract):
             self.kind == "MATCH_RESEARCH" and size != 1
             or self.kind == "BATCH_RESEARCH" and not size
             or self.kind == "SOURCE_REFRESH" and size
+            or self.kind != "SOURCE_REFRESH" and self.source is not None
         ):
             raise ValueError("invalid match list")
         return self
@@ -84,10 +86,10 @@ def create_job(engine: Engine, config: P3Settings, request: JobSubmission) -> UU
             raise InputError("P3_QUEUE_FULL")
         job = uuid4()
         commit = one(conn, """
-            INSERT INTO fra.p3_jobs(id,namespace,idem_key,request_hash,kind,state,ai)
-            VALUES (:id,:ns,:key,:sha,:kind,'QUEUED',:ai) RETURNING created_at
+            INSERT INTO fra.p3_jobs(id,namespace,idem_key,request_hash,kind,state,ai,source)
+            VALUES (:id,:ns,:key,:sha,:kind,'QUEUED',:ai,:source) RETURNING created_at
         """, id=job, ns=config.namespace, key=request.idempotency_key,
-            sha=checksum, kind=request.kind, ai=request.ai)
+            sha=checksum, kind=request.kind, ai=request.ai, source=request.source)
         assert commit is not None
         for match in targets:
             item = uuid4()
@@ -158,6 +160,8 @@ def change_job(engine: Engine, config: P3Settings, job: UUID, retry: bool) -> No
 def claim(engine: Engine, config: P3Settings, *, agent: bool) -> dict[str, Any] | None:
     with engine.begin() as conn:
         settle = "'READY','AGENT'" if agent else "'QUEUED','RUNNING','ANALYZED'"
+        extra = "" if agent else (",i.match_id,i.cutoff,i.snapshot_id,i.kickoff,i.statistics,"
+                                  "j.idem_key,j.source")
         result = one(conn, f"""
             WITH candidate AS (
                 SELECT i.id,i.state AS previous
@@ -172,7 +176,7 @@ def claim(engine: Engine, config: P3Settings, *, agent: bool) -> dict[str, Any] 
                 updated_at=clock_timestamp()
             FROM candidate c,fra.p3_jobs j WHERE i.id=c.id AND j.id=i.job_id
             RETURNING i.id,i.job_id,i.attempt,i.deadline,c.previous,j.kind,j.ai
-            {"" if agent else ",i.match_id,i.cutoff,i.snapshot_id,i.kickoff,i.statistics"}
+            {extra}
         """, next="AGENT" if agent else "RUNNING", ns=config.namespace,
             lease=config.lease_seconds)
         if not result:

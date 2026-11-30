@@ -32,6 +32,10 @@ test('TEST workbench, single and batch jobs, retry, frozen data, references and 
   const frozen = await (await response).json() as Report;
   expect(frozen.namespace).toBe('TEST');
   expect(frozen.body.status).toBe('COMPLETE');
+  await expect(page.getByText('同一球员的缺阵信息与首发信息存在冲突。').first()).toBeVisible();
+  await page.getByRole('button', { name: '查看反证' }).first().click();
+  await expect(page.getByText(/预计首发/).first()).toBeVisible();
+  await page.getByRole('button', { name: '关闭证据' }).click();
   const heat = page.getByRole('table', { name: '比分概率热图' });
   for (const family of ['B1', 'B0', 'B2'] as const) {
     await page.getByRole('button', { name: family, exact: true }).click();

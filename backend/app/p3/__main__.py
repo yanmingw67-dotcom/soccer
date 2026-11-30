@@ -9,25 +9,30 @@ from typing import Any
 
 import httpx
 from apscheduler.schedulers.background import BackgroundScheduler  # type: ignore[import-untyped]
+from pydantic import SecretStr, TypeAdapter
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
 from backend.app.config.settings import SCHEDULE_TIMEZONE, Settings
 from backend.app.db.connection import build_engine
-from backend.app.db.history import one, rows
-from backend.app.ingest.contracts import InputError, Namespace, json_text
+from backend.app.db.history import rows
+from backend.app.ingest.contracts import InputError, Namespace, json_hash, json_text
+from backend.app.ingest.storage import RawStore
 from backend.app.p3.config import P3Settings
+from backend.app.p3.feeds import Feed, FeedRunner, configured, ingest_payload
 from backend.app.p3.jobs import JobSubmission, create_job
-from backend.app.p3.read import LINK, LOTTERY_LATEST
-from backend.app.p3.sources import MAX_BODY, fetch, store
-from backend.app.p3.worker import AgentWorker, TrustedWorker, model_rpc
+from backend.app.p3.live_import import LeagueMap, LiveImporter
+from backend.app.p3.read import LINK, LOTTERY_CURRENT
+from backend.app.p3.sources import MAX_BODY
+from backend.app.p3.worker import AgentWorker, TrustedWorker, lottery_identity, model_rpc
 
 
 def submit_daily(engine: Engine, config: P3Settings) -> str:
     with engine.connect() as conn:
         point = conn.exec_driver_sql("SELECT clock_timestamp()").scalar_one()
         targets = rows(conn, f"""
-            SELECT DISTINCT l.match_id FROM ({LOTTERY_LATEST}) o {LINK}
+            SELECT DISTINCT l.match_id,(o.body->>'kickoff')::timestamptz AS kickoff
+            FROM ({LOTTERY_CURRENT}) o {LINK}
             WHERE l.state='MATCHED' AND o.body->>'sale'='OPEN'
             AND o.body->>'status'='SCHEDULED'
             AND ((o.body->>'sales_start') IS NULL OR (o.body->>'sales_start')::timestamptz<=:point)
@@ -39,6 +44,12 @@ def submit_daily(engine: Engine, config: P3Settings) -> str:
             ORDER BY l.match_id LIMIT :limit
         """, ns=config.namespace, point=point, buffer=config.buffer_minutes,
             window=config.scheduled_hours_ahead, limit=min(config.queue_limit, 200) + 1)
+        targets = [
+            target for target in targets
+            if lottery_identity(
+                conn, config.namespace, target["match_id"], point, target["kickoff"],
+            )
+        ]
     if len(targets) > min(config.queue_limit, 200):
         raise InputError("P3_DAILY_CAPACITY")
     if not targets:
@@ -51,33 +62,38 @@ def submit_daily(engine: Engine, config: P3Settings) -> str:
     )))
 
 
-def enqueue_refresh(engine: Engine, config: P3Settings) -> None:
-    slot = int(datetime.now(UTC).timestamp()) // config.source_min_interval
+def enqueue_refresh(engine: Engine, config: P3Settings, feed: Feed) -> None:
+    slot = int(datetime.now(UTC).timestamp()) // feed.interval
     create_job(engine, config, JobSubmission(
-        kind="SOURCE_REFRESH", idempotency_key=f"refresh-{slot}", ai=False,
+        kind="SOURCE_REFRESH", idempotency_key=f"refresh-{json_hash(feed.key)[:16]}-{slot}",
+        ai=False, source=feed.key,
     ))
 
 
-def run_worker(engine: Engine, config: P3Settings, kind: str) -> None:
+def run_worker(
+    engine: Engine, config: P3Settings, kind: str, live: LiveImporter | None = None,
+) -> None:
     timer = BackgroundScheduler(timezone=SCHEDULE_TIMEZONE)
     with engine.connect() as lock:
         if kind == "trusted":
             if not lock.exec_driver_sql("SELECT pg_try_advisory_lock(801110)").scalar_one():
                 raise InputError("P3_WORKER_ALREADY_RUNNING")
+            feeds = configured(config.feeds_file, config)
             if config.scheduled:
                 timer.add_job(
                     submit_daily, "cron", hour=config.scheduled_hour,
                     minute=config.scheduled_minute, args=[engine, config], max_instances=1,
                     coalesce=True, misfire_grace_time=60,
                 )
-                if config.source_refresh_enabled:
+                for feed in feeds:
                     timer.add_job(
-                        enqueue_refresh, "interval", seconds=config.source_min_interval,
-                        args=[engine, config], max_instances=1, coalesce=True,
+                        enqueue_refresh, "interval", seconds=feed.interval,
+                        args=[engine, config, feed], max_instances=1, coalesce=True,
                     )
                 timer.start()
             worker: TrustedWorker | AgentWorker = TrustedWorker(
                 engine, engine, config, lambda request: model_rpc(config, request),
+                feeds, FeedRunner(engine, config.namespace, live),
             )
         else:
             worker = AgentWorker(engine, config)
@@ -117,13 +133,16 @@ def arguments() -> argparse.Namespace:
             command.add_argument("--llm-allowed", action="store_true")
         if name == "import":
             command.add_argument("file", type=Path)
+            command.add_argument("--mode", choices=["FULL", "DELTA"], default="DELTA")
     return parser.parse_args()
 
 
-def execute(engine: Engine, config: P3Settings, args: argparse.Namespace) -> dict[str, Any]:
+def execute(
+    engine: Engine, config: P3Settings, args: argparse.Namespace, live: LiveImporter | None = None,
+) -> dict[str, Any]:
     ns = config.namespace
     if args.command in {"trusted", "agent"}:
-        run_worker(engine, config, args.command)
+        run_worker(engine, config, args.command, live)
     if args.command == "daily":
         return {"job_id": submit_daily(engine, config)}
     if args.command == "register":
@@ -144,31 +163,38 @@ def execute(engine: Engine, config: P3Settings, args: argparse.Namespace) -> dic
                 WHERE namespace=:ns AND source=:source
             """), dict(ns=ns, source=args.source))
         return {"status": "DISABLED"}
-    with engine.begin() as conn:
-        ready = one(conn, """
-            SELECT source FROM fra.p3_sources WHERE namespace=:ns AND source=:source
-              AND enabled AND permission_ref<>''
-        """, ns=ns, source=args.source)
-        if ready is None:
+    if args.command == "probe":
+        feeds = configured(config.feeds_file, config)
+        feed = next((f for f in feeds if f.key == args.source), None)
+        if feed is None or ns != Namespace.REAL:
             raise InputError("P3_SOURCE_UNAUTHORIZED")
-        if args.command == "probe":
-            if (
-                args.source != config.source_key or not config.source_refresh_enabled
-                or ns != Namespace.REAL or not config.source_url
-            ):
-                raise InputError("P3_SOURCE_UNAUTHORIZED")
-            token = config.source_token
-            payload = fetch(config.source_url, config.source_host,
-                            token.get_secret_value() if token else None)
-        else:
-            with args.file.open("rb") as stream:
-                payload = stream.read(MAX_BODY + 1)
-        count = store(conn, ns, args.source, payload)
-        if args.command == "probe":
-            conn.execute(text("""
-                UPDATE fra.p3_sources SET connected=true WHERE namespace=:ns AND source=:source
-            """), dict(ns=ns, source=args.source))
-        return {"observations": count, "namespace": ns}
+        return FeedRunner(engine, ns, live).refresh(feed, probe=True)
+    with args.file.open("rb") as stream:
+        payload = stream.read(MAX_BODY + 1)
+    return ingest_payload(engine, ns, args.source, payload, args.mode, live=live)
+
+
+def live_importer(settings: Settings, config: P3Settings) -> LiveImporter | None:
+    from os import environ
+
+    password = environ.get("FRA_P3_LIVE_IMPORT_PASSWORD")
+    if not config.live_mappings_file:
+        return None
+    if not password:
+        raise InputError("P3_LIVE_IMPORTER_NOT_CONFIGURED")
+    mappings = TypeAdapter(tuple[LeagueMap, ...]).validate_json(
+        config.live_mappings_file.read_bytes(),
+    )
+    scopes = {(m.manifest.dataset_kind, m.manifest.source_key,
+               m.manifest.provider_competition, m.manifest.provider_season) for m in mappings}
+    if len(scopes) != len(mappings):
+        raise InputError("P3_LIVE_SCOPE_DUPLICATE")
+    login = settings.model_copy(update={
+        "db_user": "fra_import", "db_password": SecretStr(password),
+    })
+    return LiveImporter(
+        build_engine(login), RawStore(settings.raw_root / config.namespace.lower()), mappings,
+    )
 
 
 def main() -> int:
@@ -179,9 +205,13 @@ def main() -> int:
         if settings.db_user != expected:
             raise InputError("P3_WORKER_ROLE_MISMATCH")
         engine = build_engine(settings)
+        config = P3Settings()
+        live = live_importer(settings, config) if expected == "fra_p3_trusted" else None
         try:
-            print(json_text(execute(engine, P3Settings(), args)))
+            print(json_text(execute(engine, config, args, live)))
         finally:
+            if live:
+                live.engine.dispose()
             engine.dispose()
     except InputError as error:
         print(json_text({"error_code": error.code}))

@@ -50,7 +50,7 @@ dc build migrate
 dc run --rm -T migrate alembic upgrade head
 fingerprint > "$scratch/after"
 diff -u "$scratch/before" "$scratch/after"
-test "$(query -c 'SELECT version_num FROM fra.alembic_version')" = "0008_p3_workbench"
+test "$(query -c 'SELECT version_num FROM fra.alembic_version')" = "0009_p3_r1_sources"
 test "$before_system" = "$(query -c 'SELECT system_identifier FROM pg_control_system()')"
 cat "$scratch/after"
 printf 'P2-R1 cloned data, schema and physical PostgreSQL identifier checked after P3 upgrade.\n'

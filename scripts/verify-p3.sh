@@ -53,7 +53,7 @@ dc build migrate
 dc run --rm -T migrate alembic upgrade head
 binding="$(dc port postgres 5432)"
 export FRA_DB_PORT="${binding##*:}"
-uv run --offline --locked pytest -vv tests/integration/test_p3.py
+uv run --offline --locked pytest -vv tests/integration/test_p3.py tests/integration/test_p3_r1.py
 dc --profile p3 up -d p3-agent p3-predictor
 dc exec -T p3-agent python - <<'PY'
 import os

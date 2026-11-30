@@ -84,7 +84,9 @@ class ImportBatch:
         batch_id: UUID,
         source_id: UUID,
         observed_at: datetime,
+        verified_live: bool = False,
     ) -> None:
+        self.verified_live = verified_live
         self.conn = conn
         self.manifest = manifest
         self.namespace = manifest.dataset_kind
@@ -240,7 +242,26 @@ class ImportBatch:
             **scope,
         )
         if existing:
-            raise InputError("MATCH_IDENTITY_NOT_PROVEN", "match_id", "teams")
+            if not self.verified_live or fixture.status != Status.SCHEDULED or not fixture.kickoff:
+                raise InputError("MATCH_IDENTITY_NOT_PROVEN", "match_id", "teams")
+            existing_match = UUID(str(existing["id"]))
+            latest = one(self.conn, """
+                SELECT kickoff_utc,status FROM fra.match_revisions
+                WHERE namespace=:ns AND match_id=:id ORDER BY revision DESC LIMIT 1
+            """, ns=self.namespace, id=existing_match)
+            already_linked = one(self.conn, """
+                SELECT id FROM fra.match_source_links
+                WHERE namespace=:ns AND source_id=:source AND match_id=:id
+            """, ns=self.namespace, source=self.source_id, id=existing_match)
+            if (not latest or latest["kickoff_utc"] != fixture.kickoff
+                    or latest["status"] != Status.SCHEDULED or already_linked):
+                raise InputError("MATCH_IDENTITY_NOT_PROVEN", "match_id", "teams")
+            insert(self.conn, "match_source_links", {
+                "namespace": self.namespace, "source_id": self.source_id,
+                "match_id": existing_match, "source_match_key": key,
+                "strategy": self.manifest.identity, "raw_id": raw_id,
+            })
+            return existing_match, False
         match_id = required_id(
             insert(
                 self.conn,
@@ -310,7 +331,8 @@ class ImportBatch:
         if prior is not None:
             unchanged = all(prior[field] == value for field, value in content.items())
             improves_evidence = (
-                prior["available_at"] is None and at is not None and basis == "PUBLISHED"
+                prior["available_at"] is None and at is not None
+                and (basis == "PUBLISHED" or self.verified_live and basis == "FIRST_OBSERVED")
             )
             if unchanged and not improves_evidence:
                 return False
@@ -527,6 +549,7 @@ def import_csv(
     *,
     fetched_at: datetime | None = None,
     upstream: bytes | None = None,
+    verified_live: bool = False,
 ) -> dict[str, Any]:
     ns = manifest.dataset_kind
     require_p2_admission(manifest)
@@ -669,6 +692,7 @@ def import_csv(
                     batch,
                     source["id"],
                     prior["observed_at"] if prior else observed_at,
+                    verified_live,
                 )
                 records = list(run.adapter.records(content, manifest))
                 if not records:

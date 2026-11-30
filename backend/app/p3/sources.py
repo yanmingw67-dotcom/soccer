@@ -281,7 +281,34 @@ def review_link(
         raise
 
 
-def store(conn: Connection, ns: Namespace, source: str, raw: bytes) -> int:
+def factor_key(record: FactorObservation) -> str:
+    return f"{record.source_event_id}:{record.factor}:{record.team_id}:{record.player_id}"
+
+
+def associate(
+    conn: Connection, history: Connection, ns: Namespace, source: str,
+    record: LotteryFixture, observed: datetime,
+) -> None:
+    reviewed = one(conn, """
+        SELECT actor,state,match_id,candidates FROM fra.p3_links WHERE namespace=:ns
+          AND source=:source AND external_key=:key ORDER BY id DESC LIMIT 1
+    """, ns=ns, source=source, key=record.key)
+    if reviewed and reviewed["actor"] == "operator":
+        return
+    options = candidates(history, ns, source, record, observed)
+    state = "MATCHED" if len(options) == 1 else "AMBIGUOUS" if options else "UNMATCHED"
+    if (reviewed and reviewed["state"] == state
+            and reviewed["candidates"] == list(map(str, options))):
+        return
+    link(conn, ns, source, record.key, options[0] if len(options) == 1 else None,
+         state, "automatic", "EXACT_COMPETITION_SEASON_TEAMS_KICKOFF", options)
+
+
+def store(
+    conn: Connection, ns: Namespace, source: str, raw: bytes,
+    *, mode: Literal["FULL", "DELTA"] = "DELTA", history: Connection | None = None,
+    source_as_of: datetime | None = None, capture_sha: str | None = None,
+) -> int:
     if len(raw) > MAX_BODY:
         raise InputError("P3_RAW_TOO_LARGE")
     conn.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:source, 704))"),
@@ -307,6 +334,18 @@ def store(conn: Connection, ns: Namespace, source: str, raw: bytes) -> int:
             "SELECT clock_timestamp()"
         ).scalar_one()
     )
+    keys = [
+        record.key if isinstance(record, LotteryFixture) else factor_key(record)
+        for record in records if isinstance(record, (LotteryFixture, FactorObservation))
+    ]
+    if source_as_of is not None or ns != Namespace.REAL:
+        conn.execute(text("""
+            INSERT INTO fra.p3_source_receipts
+                (namespace,source,observed_at,mode,sha256,event_keys,source_as_of)
+            VALUES(:ns,:source,:at,:mode,:sha,CAST(:keys AS jsonb),:issued)
+        """), dict(ns=ns, source=source, at=observed, mode=mode, sha=capture_sha or digest,
+                   keys=json_text(keys),
+                   issued=source_as_of))
     conn.execute(text("""
         UPDATE fra.p3_sources SET last_seen=:at WHERE namespace=:ns AND source=:source
     """), dict(at=observed, ns=ns, source=source))
@@ -321,7 +360,7 @@ def store(conn: Connection, ns: Namespace, source: str, raw: bytes) -> int:
         if isinstance(record, LotteryMarket):
             key = f"{key}:{record.play}:{record.handicap}:{record.batch}"
         elif isinstance(record, FactorObservation):
-            key = f"{key}:{record.factor}:{record.team_id}:{record.player_id}"
+            key = factor_key(record)
             if not record.allowed_value:
                 raise InputError("P3_FACTOR_VALUE_INVALID")
         if (record.kind, key) in seen:
@@ -336,6 +375,8 @@ def store(conn: Connection, ns: Namespace, source: str, raw: bytes) -> int:
             ORDER BY observed_at DESC,id DESC LIMIT 1
         """, ns=ns, source=source, key=key, kind=record.kind)
         checksum = json_hash(body)
+        if isinstance(record, LotteryFixture):
+            associate(conn, history or conn, ns, source, record, observed)
         if previous and previous["sha256"] == checksum:
             continue
         record_id = uuid5(
@@ -349,15 +390,4 @@ def store(conn: Connection, ns: Namespace, source: str, raw: bytes) -> int:
         """), dict(id=record_id, ns=ns, source=source, raw=digest, key=key, kind=record.kind,
                    match=match, at=observed, sha=checksum, body=json.dumps(body)))
         inserted += 1
-        if isinstance(record, LotteryFixture):
-            reviewed = one(conn, """
-                SELECT actor FROM fra.p3_links WHERE namespace=:ns AND source=:source
-                AND external_key=:key ORDER BY id DESC LIMIT 1
-            """, ns=ns, source=source, key=key)
-            if reviewed and reviewed["actor"] == "operator":
-                continue
-            options = candidates(conn, ns, source, record, observed)
-            state = "MATCHED" if len(options) == 1 else "AMBIGUOUS" if options else "UNMATCHED"
-            link(conn, ns, source, key, options[0] if len(options) == 1 else None,
-                 state, "automatic", "EXACT_COMPETITION_SEASON_TEAMS_KICKOFF", options)
     return inserted

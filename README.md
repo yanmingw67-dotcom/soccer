@@ -277,3 +277,13 @@ bash scripts/verify-p3.sh
 ```
 
 P3 脚本为浏览器和 PostgreSQL 测试创建独立项目和临时登录。安装依赖和浏览器后可离线运行。设置 FRA_P3_EVIDENCE_DIR 可保留截图和 TEST 审计。
+
+### P3-R1 外部赛程与多源采集
+
+供应商按授权范围输出归一化数据包。全球赛程包使用来源赛事、联赛、赛季和球队 ID，交由可信桥接器追加到 P1 正式赛程与赛果。开售清单和结构化因子按各自来源配置全量或增量接入。部署所需登记、挂载、凭据和命令见 [P3-R1 多源接入方案](docs/sources/p3-r1-integration.md)。
+
+在有 PostgreSQL、已安装依赖和 Chromium 的环境中运行以下命令，可重建 TEST 生命周期、D03 歧义、Agent 分析及浏览器证据。
+
+```bash
+FRA_P3_EVIDENCE_DIR=/tmp/fra-r1-evidence bash scripts/verify-p3.sh
+```

@@ -29,7 +29,7 @@ class P3Settings(BaseSettings):
     model_approval: str = ""
     model_timeout: float = Field(default=12, gt=0, le=30)
     max_input_tokens: int = Field(default=6000, ge=300, le=16000)
-    max_output_tokens: int = Field(default=350, ge=50, le=1000)
+    max_output_tokens: int = Field(default=750, ge=50, le=1000)
     daily_tokens: int = Field(default=0, ge=0)
     daily_calls: int = Field(default=0, ge=0)
     daily_cost_micros: int = Field(default=0, ge=0)
@@ -38,6 +38,8 @@ class P3Settings(BaseSettings):
     scheduled_hour: int = Field(default=20, ge=0, le=23)
     scheduled_minute: int = Field(default=30, ge=0, le=59)
     scheduled_hours_ahead: int = Field(default=24, ge=1, le=48)
+    feeds_file: Path | None = None
+    live_mappings_file: Path | None = None
     source_key: str = ""
     source_url: str = ""
     source_host: str = ""

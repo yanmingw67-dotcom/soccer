@@ -15,6 +15,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from test_p2_research import worker_engine
 from test_p3 import seed
+from test_p3_r1 import cover_conflict
 
 from backend.app.config.settings import Settings
 from backend.app.db.connection import build_engine
@@ -36,10 +37,11 @@ def main() -> None:
     }))
     stop = Event()
     with TemporaryDirectory() as raw, ExitStack() as stack:
-        _, ids, kickoff = seed(importer, Path(raw).resolve())
+        scenario, ids, kickoff = seed(importer, Path(raw).resolve())
         trusted = stack.enter_context(worker_engine(base, "p3_trusted"))
         agent = stack.enter_context(worker_engine(base, "agent"))
         model = stack.enter_context(worker_engine(base, "modeltest"))
+        cover_conflict(trusted, scenario.data("alpha-beta"))
         prepare = TrustedWorker(trusted, importer, config, lambda req: run_models(model, req))
         research = AgentWorker(agent, config)
         evidence_dir = Path(os.environ["FRA_P3_EVIDENCE_DIR"])
@@ -91,6 +93,16 @@ def main() -> None:
                     json_text({"namespace": "TEST", **dict(row)}) + "\n"
                     for row in result.mappings()
                 ))
+                examples = conn.execute(text("""
+                    SELECT body->'claims' AS claims, body->'evidence' AS evidence,
+                           body->>'status' AS status, cutoff, match_id, sha256
+                    FROM fra.p3_reports WHERE match_id=:id AND body->>'status'='COMPLETE'
+                    ORDER BY created_at LIMIT 1
+                """), {"id": ids[0]}).mappings().one_or_none()
+                if examples:
+                    (evidence_dir / "analysis-example.json").write_text(json_text({
+                        "namespace": "TEST", "provider": "FAKE", **examples,
+                    }) + "\n")
                 metrics = conn.exec_driver_sql("""
                     SELECT pg_database_size(current_database()) AS database_bytes,
                         current_setting('server_version') AS postgres

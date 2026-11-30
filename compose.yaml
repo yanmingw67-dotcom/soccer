@@ -170,6 +170,10 @@ services:
       FRA_P3_SCHEDULED_HOUR: ${FRA_P3_SCHEDULED_HOUR:-20}
       FRA_P3_SCHEDULED_MINUTE: ${FRA_P3_SCHEDULED_MINUTE:-30}
       FRA_P3_SCHEDULED_HOURS_AHEAD: ${FRA_P3_SCHEDULED_HOURS_AHEAD:-24}
+      FRA_P3_FEEDS_FILE: ${FRA_P3_FEEDS_FILE-}
+      FRA_P3_LIVE_MAPPINGS_FILE: ${FRA_P3_LIVE_MAPPINGS_FILE-}
+      FRA_P3_LIVE_IMPORT_PASSWORD: ${FRA_P3_LIVE_IMPORT_PASSWORD-}
+      FRA_RAW_ROOT: /var/lib/fra/raw
       FRA_P3_SOURCE_KEY: ${FRA_P3_SOURCE_KEY-}
       FRA_P3_SOURCE_HOST: ${FRA_P3_SOURCE_HOST-}
       FRA_P3_SOURCE_URL: ${FRA_P3_SOURCE_URL-}
@@ -179,6 +183,8 @@ services:
     command: ["python", "-m", "backend.app.p3", "trusted"]
     networks: [default, predictor_private]
     volumes:
+      - raw_data:/var/lib/fra/raw
+      - ${FRA_P3_CONFIG_DIR:-./docs/sources}:/p3-config:ro
       - ./docs/sources/p2-public-push-receipts.json:/app/docs/sources/p2-public-push-receipts.json:ro
     depends_on:
       migrate: {condition: service_completed_successfully}
@@ -221,7 +227,7 @@ services:
       FRA_P3_MODEL_PROXY: http://p3-egress:8890
       FRA_P3_MODEL_TIMEOUT: ${FRA_P3_MODEL_TIMEOUT:-12}
       FRA_P3_MAX_INPUT_TOKENS: ${FRA_P3_MAX_INPUT_TOKENS:-6000}
-      FRA_P3_MAX_OUTPUT_TOKENS: ${FRA_P3_MAX_OUTPUT_TOKENS:-350}
+      FRA_P3_MAX_OUTPUT_TOKENS: ${FRA_P3_MAX_OUTPUT_TOKENS:-750}
       FRA_P3_DAILY_CALLS: ${FRA_P3_DAILY_CALLS:-0}
       FRA_P3_DAILY_TOKENS: ${FRA_P3_DAILY_TOKENS:-0}
       FRA_P3_DAILY_COST_MICROS: ${FRA_P3_DAILY_COST_MICROS:-0}

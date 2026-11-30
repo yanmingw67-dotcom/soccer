@@ -180,7 +180,7 @@ function App() {
                 <small>{row.body.official_number} · {row.body.league} · {row.source}</small></td>
                 <td>{date(row.body.kickoff)}</td><td><Pill value={row.body.sale}/> <Pill value={row.state}/></td>
                 <td>{date(match?.deadline ?? null)}</td>
-                <td>{buttons(row.match_id, !!match?.eligible && row.body.sale === 'OPEN', row.body.home, row.body.away)}
+                <td>{buttons(row.match_id, !!match?.eligible && !!row.current_confirmed, row.body.home, row.body.away)}
                   <button className="text-button" onClick={() => setReview(row)}>关联复核</button></td></tr>;
             })}</tbody></table></div>
           {!listed && <div className="empty"><strong>这个日期暂无{tab === 'lottery' ? '竞彩开售记录' : '普通研究赛事'}</strong>
@@ -251,7 +251,9 @@ function App() {
           {!status?.items.length && <div className="source-note"><span className="dot" />当前命名空间未配置数据源。</div>}
           <div className="records">{status?.items.map(row => <div key={row.source}>
             <span><strong>{row.source}</strong><small>{display(row.kind)} · {date(row.last_observed)}</small></span>
-            <span>{row.enabled ? '已授权' : '停用'} · {row.connected ? '连接已验证' : '未验证连接'}</span>
+            <span>{row.enabled ? '已授权' : '停用'} · {row.connected ? '连接已验证' : '未验证连接'}
+              <small>{row.fresh ? '数据有效' : '数据过期或待核验'}{row.last_error && ` · ${row.last_error}`}</small>
+            </span>
           </div>)}</div>
           <h2>模型与调度</h2>
           <p>{display(status?.provider)} · 每日计划{status?.scheduled ? '已启用' : '未启用'}</p>
@@ -294,11 +296,26 @@ function ReportView({ report, date, close }: { report: Report; date: (v: string 
   const [evidence, setEvidence] = useState<Evidence>();
   const data = report.body;
   function show(item: Claim, index: number) {
+    const refs = item.evidence_refs ?? (item.evidence_id ? [item.evidence_id] : []);
+    const reference = (ref: string, counter: boolean, offset: number) => {
+      const source = data.evidence.find(row => row.id === ref);
+      return source && <button key={ref} className="text-button" onClick={() => setEvidence(source)}>
+        {counter ? '查看反证' : '查看证据'}{offset === 0 ? '' : ` ${offset + 1}`}
+      </button>;
+    };
+    if (item.statement) return <li key={index}>
+      <Pill value={item.kind}/> <strong>{item.statement}</strong>
+      {item.rationale && <p>{item.rationale}</p>}
+      {item.direction && <small>分析方向 {display(item.direction)} · 定性置信 {display(item.confidence)}</small>}
+      {!!item.missing_fields?.length && <small>缺失信息 {item.missing_fields.map(display).join('、')}</small>}
+      <div>{refs.map((ref, i) => reference(ref, false, i))}
+        {item.counter_evidence_refs?.map((ref, i) => reference(ref, true, i))}</div>
+    </li>;
     const source = data.evidence.find(row => row.id === item.evidence_id);
     return <li key={index}><Pill value={item.kind}/> {source ? <>
       {display(item.team)} · {display(item.factor)} · {Object.entries(source.values)
         .map(([key, val]) => `${display(key)} ${display(String(val))}`).join(' · ')}
-      <button className="text-button" onClick={() => setEvidence(source)}>查看证据</button>
+      {reference(source.id, false, 0)}
     </> : '未取得可引用证据'}</li>;
   }
   return <article>
@@ -327,6 +344,8 @@ function ReportView({ report, date, close }: { report: Report; date: (v: string 
     <details><summary>报告完整性</summary><code>{report.sha256}</code></details>
     {evidence && <dialog open className="overlay"><section>
       <h2>证据详情</h2><p>{display(evidence.factor)} · {evidence.source}</p>
+      <p>{Object.entries(evidence.values).map(([key, value]) =>
+        `${display(key)} ${display(String(value))}`).join(' · ')}</p>
       <dl><dt>观察时间</dt><dd>{date(evidence.observed_at)}</dd><dt>可用时间</dt><dd>{date(evidence.available_at)}</dd>
       <dt>发布时间</dt><dd>{date(evidence.published_at)}</dd><dt>引用标识</dt><dd>{evidence.id}</dd>
       {evidence.player && <><dt>球员实体</dt><dd>{evidence.player}</dd></>}</dl>

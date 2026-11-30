@@ -65,7 +65,7 @@ def seed(engine: Engine, root: Path) -> tuple[Scenario, list[UUID], datetime]:
         fixture_row("alpha-beta", "Alpha", "Beta", **future_fields),
         fixture_row("gamma-delta", "Gamma", "Delta", **future_fields),
         score_row("alpha-gamma", "Alpha", "Gamma", Date=past.date().isoformat(),
-                  Time="12:00", FTHG="2", FTAG="1", FTR="H",
+                  Time="12:00", FTHG="3", FTAG="1", FTR="H",
                   ScheduleAvailableAt=(past - timedelta(days=1)).isoformat(),
                   ResultAvailableAt=f"{past.date()}T14:00:00Z",
                   ResultEventAt=f"{past.date()}T13:55:00Z"),
@@ -135,7 +135,7 @@ def test_p3_models_browser_contract_and_all_nodes(
             assert job["state"] == "SUCCEEDED", job
             run_id = UUID(job["items"][0]["id"])
             report = client.get(f"/api/v1/research/runs/{run_id}", headers=headers()).json()
-            assert report["body"]["status"] == "COMPLETE"
+            assert report["body"]["status"] == "EVIDENCE_INSUFFICIENT"
             assert report["namespace"] == "TEST"
             assert {c["node"] for c in report["body"]["claims"]} == {
                 "FORM", "SQUAD", "TACTICS", "SYNTHESIS",
@@ -355,7 +355,7 @@ def test_p3_late_evidence_deadline_and_forged_evaluation(
         item = jobs.detail(trusted, CONFIG, job)["items"][0]
         frozen = read.report(trusted, NS, item["id"])
         claims = frozen["body"]["claims"]
-        assert any(row.get("values", {}).get("value") == "EXPECTED_STARTER" for row in claims)
+        assert any(row["node"] == "SQUAD" and row["kind"] == "UNKNOWN" for row in claims)
         assert not any(row.get("values", {}).get("value") == "CONFIRMED_STARTER" for row in claims)
         assert not any(row.get("factor") == "NEWS" for row in claims)
         assert not any(row.get("factor") == "TACTICS" for row in claims)
@@ -415,7 +415,7 @@ def test_p3_provider_failure_preserves_statistical_report_and_bounds_attempts(
         item = jobs.detail(trusted, CONFIG, job)["items"][0]
         assert item["state"] == "PARTIAL"
         report = read.report(trusted, NS, item["id"])["body"]
-        assert report["status"] == "STATISTICS_ONLY"
+        assert report["status"] == "CALL_FAILED"
         assert report["limitations"] == ["P3_PROVIDER_TRANSIENT"]
         assert set(report["predictions"]) == {"B0", "B1", "B2"}
         assert report["provider_usage"][0]["calls"] == 8

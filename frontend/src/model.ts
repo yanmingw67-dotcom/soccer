@@ -6,6 +6,7 @@ export type Match = {
   status: string; kickoff: string | null; deadline: string | null; eligible: boolean;
 };
 export type Lottery = {
+  current_confirmed?: boolean;
   source: string; external_key: string; state: string | null; match_id: string | null;
   observed_at: string; reason: string | null; candidates: string[];
   body: { official_number: string; business_date: string; league: string; home: string;
@@ -31,10 +32,14 @@ export type Baseline = {
   };
 };
 export type Evidence = {
-  id: string; factor: string; source: string; team: 'HOME' | 'AWAY'; player: string | null;
+  id: string; factor: string; source: string; team: 'HOME' | 'AWAY' | 'MATCH'; player: string | null;
   available_at: string; observed_at: string; published_at: string | null; values: object;
 };
-export type Claim = { node: string; kind: string; factor?: string; team?: string; evidence_id?: string };
+export type Claim = {
+  node: string; kind: string; factor?: string; team?: string; evidence_id?: string;
+  factor_key?: string; direction?: string; confidence?: string; evidence_refs?: string[];
+  counter_evidence_refs?: string[]; missing_fields?: string[]; statement?: string; rationale?: string;
+};
 export type Report = Entry & {
   body: {
     status: string; teams: [string, string]; competition: string; kickoff: string; deadline: string;
@@ -56,7 +61,7 @@ export type SourceStatus = {
   namespace: Namespace; provider: string; scheduled: boolean;
   usage: Record<string, number>;
   items: { source: string; kind: string; enabled: boolean; connected: boolean;
-    llm_allowed: boolean; last_observed: string | null }[];
+    llm_allowed: boolean; last_observed: string | null; fresh?: boolean; last_error?: string }[];
 };
 export type Coverage = { lottery: Record<string, number | null>; global: Record<string, number> };
 
@@ -69,6 +74,12 @@ export const label: Record<string, string> = {
   BLOCKED: '受阻', EXPIRED: '已过期', AGENT: '专项研究中', ANALYZED: '待冻结',
   MATCH_RESEARCH: '单场研究', BATCH_RESEARCH: '批量研究', SOURCE_REFRESH: '刷新数据源',
   STATISTICS_FROZEN: '统计预测已冻结', COMPLETE: '研究完整', STATISTICS_ONLY: '仅统计',
+  EVIDENCE_INSUFFICIENT: '证据不足', PARTIALLY_COMPLETE: '部分完成', CALL_FAILED: '调用失败',
+  LOW: '低', MEDIUM: '中', HIGH: '高', NEUTRAL: '中性', UNCLEAR: '不确定', MATCH: '赛事',
+  opponent_quality: '对手实力', current_lineup: '最新确认阵容', verified_injury: '核实伤停',
+  match_conditions: '比赛条件', confirmed_tactics: '确认的战术', qualification_rules: '晋级规则',
+  market_coverage: '市场覆盖', sample_size: '可比样本量', sample_age_days: '最新样本距截止（天）',
+  opponent_points_per_game: '对手历史场均得分', MODEL: '只读统计结果', MARKET: '市场快照',
   LIVE: '真实时钟前瞻', FORM: '球队实力与近期状态', SQUAD: '阵容与伤停',
   TACTICS: '战术与比赛目标', SYNTHESIS: '综合结论', FACT: '事实', INFERENCE: '推断',
   LINEUP: '阵容', INJURY: '伤停', RANK: '排名', NEWS: '赛前消息', XG: '来源 xG',
