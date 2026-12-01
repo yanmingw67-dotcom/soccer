@@ -1,0 +1,347 @@
+{
+  "base_commit": "7ecc99858d07c7ca1e2f1784cc54e8b779e9a0d1",
+  "agent_code_sha256": "a5638981014d6a55dd69248e94a189292482b3c59d2122d5f9f27ac3db54ef57",
+  "namespace": "REAL",
+  "source_policy": "authorized structured match metadata, form/ranking and model derivatives, club injury category, evidence IDs",
+  "preflight": [
+    {
+      "endpoint": "https://api.deepseek.com/models",
+      "method": "GET",
+      "observed_at": "2026-11-30T14:46:07.080511+00:00",
+      "fresh_container_credential_match": true,
+      "model": "deepseek-flash",
+      "model_listed": false,
+      "http_status": null,
+      "failure_type": "ConnectError",
+      "elapsed_ms": 144
+    },
+    {
+      "endpoint": "https://api.deepseek.com/models",
+      "method": "GET",
+      "observed_at": "2026-11-30T14:48:26.440702+00:00",
+      "fresh_container_credential_match": true,
+      "model": "deepseek-flash",
+      "model_listed": true,
+      "http_status": 200,
+      "elapsed_ms": 1022
+    }
+  ],
+  "prior_report": {
+    "item_id": "1b2eba31-4453-4c9c-a033-5564b8e0f30c",
+    "sha256": "6554efad84bc603084a5e4d06c078c1066175b7707604d5da289dcd0109a82c3",
+    "created_at": "2026-11-30T14:29:42.238771Z",
+    "snapshot_id": "02d9c007-eeac-5cbb-81fd-166846fdeafa",
+    "status": "CALL_FAILED",
+    "historical_calls": 4,
+    "historical_reserved_cny": "0.072"
+  },
+  "report": {
+    "item_id": "64bdd121-39a1-4479-b299-0e7aa8898afd",
+    "match_id": "bccb789f-7f05-4aa2-a27c-bba239d1f777",
+    "cutoff": "2026-11-30T14:49:58.740347Z",
+    "snapshot_id": "2bc80695-8259-5844-9108-816a432426a4",
+    "sha256": "acc1e2a2dd6e277e833dd60590021a4d589eaee5ec268de3e7ac7bac636d98e0",
+    "created_at": "2026-11-30T14:50:51.311074Z",
+    "job_id": "c068dd40-7fb9-4fdd-81bd-eae1fbcf757a",
+    "teams": [
+      "Hull City AFC",
+      "Nottingham Forest FC"
+    ],
+    "competition": "epl",
+    "kickoff": "2026-12-02 19:30:00+00:00",
+    "deadline": "2026-12-02 19:25:00+00:00",
+    "status": "PARTIALLY_COMPLETE",
+    "limitations": [
+      "P3_CLAIM_SCHEMA",
+      "P3_CLAIM_UNSUPPORTED"
+    ],
+    "claims": [
+      {
+        "kind": "UNKNOWN",
+        "node": "FORM",
+        "statement": "该专项未得到可核验结论。"
+      },
+      {
+        "kind": "INFERENCE",
+        "node": "SQUAD",
+        "team": "AWAY",
+        "cutoff": "2026-11-30 14:49:58.740347+00:00",
+        "factor": "INJURY",
+        "values": {
+          "value": "REPORTED_ABSENT"
+        },
+        "match_id": "bccb789f-7f05-4aa2-a27c-bba239d1f777",
+        "direction": "HOME",
+        "mechanism": "AVAILABILITY_RISK",
+        "rationale": "缺阵提示轮换或替代方案的不确定性，现有资料无法量化球员影响。",
+        "statement": "该队阵容连续性可能受影响。",
+        "confidence": "LOW",
+        "factor_key": "INJURY",
+        "evidence_id": "6ad78070-a973-5eb0-88ac-73f80ad2f4a8",
+        "evidence_refs": [
+          "6ad78070-a973-5eb0-88ac-73f80ad2f4a8"
+        ],
+        "model_version": "deepseek-flash",
+        "missing_fields": [
+          "verified_injury",
+          "current_lineup",
+          "opponent_quality"
+        ],
+        "counter_evidence_refs": []
+      },
+      {
+        "kind": "UNKNOWN",
+        "node": "TACTICS",
+        "statement": "该专项未得到可核验结论。"
+      },
+      {
+        "kind": "UNKNOWN",
+        "node": "SYNTHESIS",
+        "statement": "该专项未得到可核验结论。"
+      }
+    ],
+    "prompt_version": "p3-live-deepseek-json-v1",
+    "provider_usage": [
+      {
+        "calls": 4,
+        "model": "deepseek-flash",
+        "provider": "DEEPSEEK",
+        "unknown_usage": 0,
+        "known_input_tokens": 3145,
+        "known_output_tokens": 818,
+        "reserved_cost_micros": "72000"
+      }
+    ]
+  },
+  "predictions": {
+    "B0": {
+      "prediction_id": "347794b1-d9b2-5faa-88ab-b8b50429782e",
+      "distribution_sha256": "cfc2d75e5fc3ecf719e3cb802333499967aa9854fd12462680dbd8b61d595739",
+      "fallback": [],
+      "wdl_home_draw_away": [
+        0.4371095980921966,
+        0.24268444138877326,
+        0.3202059605190302
+      ]
+    },
+    "B1": {
+      "prediction_id": "67d02a51-3f39-59ef-a689-f06733f8c283",
+      "distribution_sha256": "27640489ef326fdf7e87c66ae3a4d473f23731cf4eba7bc764ff1f37f244a1f2",
+      "fallback": [],
+      "wdl_home_draw_away": [
+        0.4788718240360016,
+        0.27734673640224494,
+        0.24378143956175338
+      ]
+    },
+    "B2": {
+      "prediction_id": "07c6b3d2-5406-5b72-8bd1-62e9dcc535b0",
+      "distribution_sha256": "c94a6536c48f0cb76d5698065d0e532b19f6b1d4777d6a95a31ae0a6e5e58522",
+      "fallback": [],
+      "wdl_home_draw_away": [
+        0.4829877876233579,
+        0.2685821567964501,
+        0.2484300555801922
+      ]
+    }
+  },
+  "evidence_index": [
+    {
+      "id": "6ad78070-a973-5eb0-88ac-73f80ad2f4a8",
+      "factor": "INJURY",
+      "source": "forest-press-20261130",
+      "team": "AWAY",
+      "observed_at": "2026-11-30T14:49:44.867111Z",
+      "available_at": "2026-11-30T14:49:44.867111Z",
+      "published_at": null,
+      "classification": "INFERENCE",
+      "club_release_day": "2026-11-30",
+      "observed_source_url": "https://www.premierleague.com/en/news/4777646/when-is-glasners-hull-city-press-conference"
+    },
+    {
+      "id": "33334881-cf70-5fbd-ae4d-bf184d4898ca",
+      "factor": "RANK",
+      "source": "fdo-v4-epl-2026-27-ranks",
+      "team": "AWAY",
+      "observed_at": "2026-11-30T14:33:22.395733Z",
+      "available_at": "2026-11-30T14:33:22.395733Z",
+      "published_at": null,
+      "classification": "FACT"
+    },
+    {
+      "id": "84ce57f2-8d87-511f-b2b2-1dd63cfa558d",
+      "factor": "RANK",
+      "source": "fdo-v4-epl-2026-27-ranks",
+      "team": "HOME",
+      "observed_at": "2026-11-30T14:33:22.395733Z",
+      "available_at": "2026-11-30T14:33:22.395733Z",
+      "published_at": null,
+      "classification": "FACT"
+    },
+    {
+      "id": "ce5a1e0a-5529-5880-9a10-14218748d708",
+      "factor": "FORM",
+      "source": "p2-strict-history",
+      "team": "HOME",
+      "observed_at": "2026-11-30T14:24:18.671310Z",
+      "available_at": "2026-11-30T14:24:18.671310Z",
+      "published_at": null,
+      "classification": "FACT"
+    },
+    {
+      "id": "7a160eaf-e5a2-56df-a005-2bf3636f0cd4",
+      "factor": "FORM",
+      "source": "p2-strict-history",
+      "team": "AWAY",
+      "observed_at": "2026-11-30T14:24:18.671310Z",
+      "available_at": "2026-11-30T14:24:18.671310Z",
+      "published_at": null,
+      "classification": "FACT"
+    },
+    {
+      "id": "433c93f7-1297-5387-ad0f-c84320edc5aa",
+      "factor": "MODEL",
+      "source": "p3-frozen-models",
+      "team": "MATCH",
+      "observed_at": "2026-11-30T14:49:58.740347Z",
+      "available_at": "2026-11-30T14:49:58.740347Z",
+      "published_at": null,
+      "classification": "FACT"
+    }
+  ],
+  "pit": {
+    "training_refs": 1640,
+    "time_violations": 0
+  },
+  "attempts": [
+    {
+      "node": "FORM",
+      "outcome": "P3_CLAIM_SCHEMA",
+      "input_tokens": 867,
+      "output_tokens": 83,
+      "elapsed_ms": 1214,
+      "reserved_micros_cny": 18000,
+      "at": "2026-11-30T14:50:44.351009+00:00",
+      "observed_at": "2026-11-30T14:50:45.563834+00:00",
+      "request_id": "1af7a9bd-5057-4f74-a4a2-6bca43e8b298",
+      "cache_hit": 0,
+      "cache_miss": 867,
+      "total_tokens": 950,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "metered_cost_cny": "0.001199"
+    },
+    {
+      "node": "SQUAD",
+      "outcome": "OK",
+      "input_tokens": 642,
+      "output_tokens": 93,
+      "elapsed_ms": 1172,
+      "reserved_micros_cny": 18000,
+      "at": "2026-11-30T14:50:45.603382+00:00",
+      "observed_at": "2026-11-30T14:50:46.775658+00:00",
+      "request_id": "dd58f905-29a3-4ef3-8637-310de92d7c51",
+      "cache_hit": 256,
+      "cache_miss": 386,
+      "total_tokens": 735,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "metered_cost_cny": "0.00076312"
+    },
+    {
+      "node": "TACTICS",
+      "outcome": "P3_CLAIM_SCHEMA",
+      "input_tokens": 722,
+      "output_tokens": 465,
+      "elapsed_ms": 2317,
+      "reserved_micros_cny": 18000,
+      "at": "2026-11-30T14:50:46.783439+00:00",
+      "observed_at": "2026-11-30T14:50:49.099841+00:00",
+      "request_id": "ae6be8c2-d366-4b9f-8a21-dc9f8c62aa52",
+      "cache_hit": 256,
+      "cache_miss": 466,
+      "total_tokens": 1187,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "metered_cost_cny": "0.00233112"
+    },
+    {
+      "node": "SYNTHESIS",
+      "outcome": "P3_CLAIM_UNSUPPORTED",
+      "input_tokens": 914,
+      "output_tokens": 177,
+      "elapsed_ms": 1847,
+      "reserved_micros_cny": 18000,
+      "at": "2026-11-30T14:50:49.110912+00:00",
+      "observed_at": "2026-11-30T14:50:50.957144+00:00",
+      "request_id": "39c8abb1-4da6-437a-9572-d016c3117bc4",
+      "cache_hit": 384,
+      "cache_miss": 530,
+      "total_tokens": 1091,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "metered_cost_cny": "0.00124568"
+    }
+  ],
+  "billing": {
+    "currency": "CNY",
+    "phase": "OFF_PEAK_ASIA_SHANGHAI",
+    "published_rate_per_million": {
+      "cache_hit": "0.02",
+      "cache_miss": "1",
+      "output": "4"
+    },
+    "rate_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "metered_cost": "0.00553892",
+    "retry_reserved": "0.072",
+    "trial_reserved_total": "0.144",
+    "trial_requests_used": 8,
+    "trial_requests_remaining": 0,
+    "provider_account_ledger_verified": false
+  },
+  "refresh": {
+    "interval_seconds": 21600,
+    "archive_checked_at": "2026-12-01T01:28:07.883581+00:00",
+    "verified_original_reports": 34,
+    "verified_original_distributions": 102,
+    "result_count": 1,
+    "actual_kickoff_proofs": 0,
+    "earliest_planned_kickoff": "2026-11-30T20:00:00+00:00",
+    "first_archived_result": {
+      "match_id": "b16d77fe-7262-405c-9272-2e578b38f744",
+      "frozen_report_id": "7270ddee-d58a-4d1b-aab3-2fbc35741fe7",
+      "frozen_report_sha256": "d6f8a9676e62f1e301a9776b9ffe6cd4bff74b035357fa91801030317a01fc33",
+      "result_id": "532fd090-f700-4fb5-a336-d34431c13865",
+      "result_available_at": "2026-12-01T01:26:44.589471+00:00",
+      "score_home_away": [
+        0,
+        0
+      ],
+      "match_centre_url": "https://www.laliga.com/es-EG/partido/temporada-2026-2027-laliga-ea-sports-rcd-espanyol-de-barcelona-getafe-cf-14",
+      "start_event_confirmed": true,
+      "live_start_update_published_at": "2026-11-30T20:02:14Z",
+      "live_start_update_url": "https://www.mundodeportivo.com/futbol/laliga/20261130/1004255631/espanyol-getafe-directo-sigue-partido-laliga-ea-sports-vivo.html",
+      "actual_kickoff": null
+    },
+    "last_successful_manual_run": {
+      "epl_completed_at": "2026-12-01T01:26:30.704374+00:00",
+      "laliga_completed_at": "2026-12-01T01:27:00.759323+00:00",
+      "launchd_exit_code": 0
+    }
+  },
+  "complete_real_agent_matches": 0,
+  "regression": {
+    "unit": 101,
+    "p1_postgres": 44,
+    "p3_postgres": 16,
+    "chromium": 1,
+    "total": 162,
+    "new_synthetic_http_cases": 4,
+    "ruff": "PASS",
+    "mypy": "PASS",
+    "frontend_build": "PASS",
+    "p0_volume_upgrade": "PASS",
+    "p3_network_isolation": "PASS",
+    "p3_database_outage_recovery": "PASS"
+  }
+}

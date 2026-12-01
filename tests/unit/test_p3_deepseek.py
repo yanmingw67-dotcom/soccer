@@ -6,9 +6,16 @@ from typing import Any
 import httpx
 import pytest
 from pydantic import SecretStr
+from test_p3_contracts import LocalBudget, checkpoint, input_for
 
 from backend.app.ingest.contracts import InputError, Namespace
-from backend.app.p3.agent import DeepSeekFlashProvider, FakeProvider, ProviderFault, provider
+from backend.app.p3.agent import (
+    DeepSeekFlashProvider,
+    FakeProvider,
+    ProviderFault,
+    ResearchAgent,
+    provider,
+)
 from backend.app.p3.config import P3Settings
 
 
@@ -102,3 +109,25 @@ def test_deepseek_approval_worst_case_cost_and_namespace() -> None:
     with pytest.raises(InputError, match="P3_DEEPSEEK_CONFIGURATION_INVALID"):
         provider(flash_config(model_url="https://api.deepseek.com/other"))
     assert isinstance(provider(flash_config(namespace=Namespace.TEST)), FakeProvider)
+
+
+@pytest.mark.parametrize(("status", "expected_calls"), [(401, 1), (403, 1), (402, 1), (422, 4)])
+def test_live_provider_preserves_http_status_and_stops_on_global_failure(
+    monkeypatch: pytest.MonkeyPatch, status: int, expected_calls: int,
+) -> None:
+    requests: list[httpx.Request] = []
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(status, json={"error": {"message": "untrusted echo"}})
+
+    client = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **opts: client(
+        transport=httpx.MockTransport(respond), **opts,
+    ))
+    budget = LocalBudget()
+    state = input_for().model_copy(update={"namespace": Namespace.REAL})
+    nodes = ResearchAgent(provider(flash_config()), budget, checkpoint, 1).run(state)
+    assert len(requests) == expected_calls
+    assert {row.error for row in nodes} == {f"P3_PROVIDER_HTTP_{status}"}
+    assert budget.history == [(f"P3_PROVIDER_HTTP_{status}", None, None)] * expected_calls

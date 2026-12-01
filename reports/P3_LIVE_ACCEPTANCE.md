@@ -1,6 +1,8 @@
 # FRA P3-LIVE 联调验收记录
 
-免费试点在独立 REAL 数据库冻结了 34 份原始统计报告。后续补齐赛季完赛并另冻结 34 份重算报告。首场 DeepSeek 鉴权被拒绝，P3 整体仍为 BLOCKED，完整 Agent 0/10。当前取数、时效、账户和研究审计见[真实 Agent 联调与赛季回补](P3_LIVE_AGENT_CONTINUATION.md)及[免费真实数据试点](P3_LIVE_FREE_PILOT.md)。以下保留独立工程验收基线。
+免费试点在独立 REAL 数据库冻结了 34 份原始统计报告，赛季完赛回补后另冻结 34 份重算报告。首次 DeepSeek 调用以 `CALL_FAILED` 独立保留。重新录入凭据后，官方模型列表和单场真实请求均返回 HTTP 200，赛前报告冻结为 `PARTIALLY_COMPLETE`。P3 整体仍为 BLOCKED，完整 Agent 0／10。[DeepSeek 单场真实赛前复验](P3_LIVE_DEEPSEEK_RETEST.md) · [真实 Agent 联调与赛季回补](P3_LIVE_AGENT_CONTINUATION.md) · [免费真实数据试点](P3_LIVE_FREE_PILOT.md)
+
+## 历史工程验收基线
 
 **P3 整体保持 BLOCKED，真实完整前瞻 0/10。** 后续工程基线是已独立复验的 `d7dc4636881e1cbdcd4827a95e45656a75c79bed`，基线 133 项测试均通过。北京时间 2026-11-30 已用合成响应验证原生源与 DeepSeek Flash 接入。两家数据 API、DeepSeek 和竞彩的真实请求均为 0。实际开售分母、匹配率、Provider 用量、延迟和账单仍无观测。
 

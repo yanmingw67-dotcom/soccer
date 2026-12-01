@@ -73,8 +73,20 @@ DeepSeek 密钥通过本地终端隐藏输入，单独写入 Git 忽略的 `secr
 
 ```bash
 python3 scripts/p3-live-enter-data-keys.py --deepseek
+python3 scripts/p3-live-deepseek-preflight.py
 ```
 
+从仓库根目录运行上述命令。录入脚本使用隐藏输入。预检脚本读取本地试点的 `runtime.env`、`agent-settings.env` 和 `model.env`，移除同名父进程环境变量，重建出口中继并创建一次性 Agent 容器。通过一次性校验确认容器加载本地机密文件中的值后，才发送无请求体的 `GET https://api.deepseek.com/models`。预检记录只含 HTTP 状态、耗时、模型是否列出及凭据是否匹配，结果保存在本地忽略目录。得到 HTTP 200 且 `model_listed=true` 后才提交获批的真实研究。[官方模型列表接口](https://api-docs.deepseek.com/api/list-models/)
+
+| DeepSeek HTTP 状态 | 处理 |
+|---|---|
+| 401 | 凭据被拒绝，停止该报告的其余模型调用，重新录入并预检 |
+| 403 | 请求被拒绝，停止该报告的其余模型调用，核对账号权限和出口 |
+| 402 | 账号余额不足，停止该报告的其余模型调用，交由负责人核对 |
+| 422 | 核对请求参数和服务商接口契约，该节点不重试 |
+| 429、5xx | 受限瞬态重试，每次尝试单独占用预算 |
+
+没有 HTTP 响应时记录网络错误类别。运行审计保留状态码或脱敏错误码，服务商错误响应体仅在传输端丢弃。已有冻结记录继续作为原尝试的独立档案。[DeepSeek 官方错误码](https://api-docs.deepseek.com/quick_start/error_codes/)
 
 | 变量 | 值 |
 | --- | --- |
