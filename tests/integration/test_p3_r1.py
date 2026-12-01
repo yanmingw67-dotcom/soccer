@@ -1,5 +1,6 @@
 """P3-R1 uses the actual PostgreSQL roles and only explicitly TEST records."""
 
+import json
 import os
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -24,7 +25,7 @@ from backend.app.p3.__main__ import submit_daily
 from backend.app.p3.agent import FakeProvider
 from backend.app.p3.feeds import Feed, FeedRunner, ingest_payload
 from backend.app.p3.live_import import LeagueMap, LiveImporter, source_match
-from backend.app.p3.predictor import run_models
+from backend.app.p3.predictor import PredictionRequest, run_models
 from backend.app.p3.sources import store
 from backend.app.p3.worker import AgentWorker, TrustedWorker, lottery_identity
 
@@ -337,3 +338,67 @@ def test_p3_r1_empty_model_replies_cannot_count_as_complete(
         frozen = read.report(trusted, NS, item["id"])["body"]
         assert frozen["status"] == "EVIDENCE_INSUFFICIENT"
         assert all(claim["kind"] == "UNKNOWN" for claim in frozen["claims"])
+
+
+
+def test_p3_quality_freezes_partial_claims_and_keeps_same_snapshot_probabilities(
+    api_settings: Settings, importer_engine: Engine, tmp_path: Path,
+) -> None:
+    pg_enabled()
+    scenario, ids, _ = seed(importer_engine, tmp_path)
+
+    class PartialProvider(FakeProvider):
+        def complete(self, prompt: str) -> tuple[str, int, int]:
+            payload = json.loads(prompt)
+            if payload["task"] != "SYNTHESIS":
+                return '{"analyses":[{"kind":"INFERENCE","mechanism":"bad"}]}', 5, 3
+            options = payload["eligible_combinations"]["STYLE_CONTRAST"]
+            assert options and all(row["quality"] == "STRUCTURE_INVALID"
+                                   for row in payload["specialists"])
+            valid = {
+                "kind": "INFERENCE", "factor_key": "TACTICS", "mechanism": "STYLE_CONTRAST",
+                "evidence_refs": [payload["evidence"][i - 1]["id"]
+                                  for i in options[0]["support_rows"]],
+                "direction": "NEUTRAL", "confidence": "LOW",
+            }
+            return json_text({"analyses": [valid, valid | {"direction": "HOME"}]}), 5, 3
+
+    with (
+        worker_engine(api_settings, "p3_trusted") as trusted,
+        worker_engine(api_settings, "agent") as agent,
+        worker_engine(api_settings, "modeltest") as model,
+    ):
+        with importer_engine.connect() as conn:
+            match = one(conn, "SELECT id,home_id,away_id FROM fra.matches WHERE id=:id", id=ids[0])
+        assert match
+        cover_conflict(trusted, dict(match))
+        job = jobs.create_job(trusted, CONFIG, request(ids[0]))
+        research = TrustedWorker(
+            trusted, importer_engine, CONFIG, lambda req: run_models(model, req),
+        )
+        assert research.process()
+        assert AgentWorker(agent, CONFIG, lambda _: PartialProvider()).process()
+        assert research.process()
+        item = jobs.detail(trusted, CONFIG, job)["items"][0]
+        report = read.report(trusted, NS, item["id"])
+        body = report["body"]
+        assert body["status"] == "PARTIALLY_COMPLETE"
+        assert body["schema_version"] == "p3-agent-claims-v2"
+        assert body["node_audit"]["TACTICS"]["quality"] == "STRUCTURE_INVALID"
+        audit = body["node_audit"]["SYNTHESIS"]
+        assert audit["quality"] == "PARTIALLY_VALIDATED"
+        assert audit["diagnostics"][0]["reason"] == "DIRECTION_MISMATCH"
+        synthesis, = [claim for claim in body["claims"] if claim["node"] == "SYNTHESIS"]
+        assert synthesis["mechanism"] == "STYLE_CONTRAST"
+        assert synthesis["direction"] == "NEUTRAL"
+        snapshot = freeze_training(
+            importer_engine, PitQuery(target_match_id=ids[0], cutoff=report["cutoff"],
+                                      mode="LIVE", namespace=NS),
+            scenario.manifest.competition_key, PublicationCatalog.load(CONFIG.receipts),
+        )
+        baseline = run_models(model, PredictionRequest(code_commit=CONFIG.code_commit,
+                                                        snapshot=snapshot.envelope))
+        for family in ("B0", "B1", "B2"):
+            published = body["predictions"][family]
+            assert published["distribution_sha256"] == baseline[family]["distribution_sha256"]
+            assert published["parameters_sha256"] == baseline[family]["parameters_sha256"]

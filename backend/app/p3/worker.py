@@ -16,14 +16,15 @@ from backend.app.features.training import PublicationCatalog, TrainingSnapshot, 
 from backend.app.ingest.contracts import InputError, Namespace, json_hash, json_text
 from backend.app.modeling.baselines import FAMILIES
 from backend.app.p3.agent import (
-    DEEPSEEK_PROMPT_VERSION,
-    PROMPT_VERSION,
+    LEGACY_DEEPSEEK_PROMPT_VERSION,
+    LEGACY_PROMPT_VERSION,
     AttemptBudget,
+    Diagnostic,
     NodeResult,
     ResearchAgent,
     provider,
 )
-from backend.app.p3.analysis import NODES, resolve, verify
+from backend.app.p3.analysis import NODES, ClaimRejected, resolve, verify
 from backend.app.p3.config import P3Settings
 from backend.app.p3.evidence import AgentInput, Evidence, Node, historical_form
 from backend.app.p3.feeds import LOTTERY_FRESH, Feed, FeedRunner
@@ -449,32 +450,48 @@ class TrustedWorker:
             substantive = set()
             parsed_nodes = [NodeResult.model_validate(row["body"]) for row in checkpoints]
             nodes = {result.node: result for result in parsed_nodes}
-            selected: set[UUID] = set()
+            node_audit = {}
             for key in NODES:
                 node = nodes.get(key)
                 if node is None:
                     continue
                 acceptable = resolve(projected, key)
-                if key == "SYNTHESIS":
-                    acceptable = {ref: evidence for ref, evidence in acceptable.items()
-                                  if ref in selected or evidence.factor in {"MODEL", "MARKET"}}
                 if node.error:
                     failing.append(node.error)
-                for analysis in node.analyses:
+                publication_error = None
+                diagnostics = list(node.diagnostics)
+                for index, analysis in enumerate(node.analyses):
                     refs = (*analysis.evidence_refs, *analysis.counter_evidence_refs)
-                    if invalid and any(ref not in acceptable for ref in refs):
-                        failing.append("P3_SOURCE_EVIDENCE_REVOKED")
+                    try:
+                        if any(ref in invalid for ref in refs):
+                            raise ClaimRejected("SOURCE_REVOKED")
+                        validated = verify(analysis, acceptable, key, projected, node.model)
+                    except ClaimRejected as error:
+                        publication_error = (
+                            "P3_SOURCE_EVIDENCE_REVOKED" if error.reason == "SOURCE_REVOKED"
+                            else error.code
+                        )
+                        failing.append(publication_error)
+                        diagnostics.append(Diagnostic(
+                            category="EVIDENCE", stage="PUBLICATION", index=index,
+                            field=error.field, mechanism=analysis.mechanism, reason=error.reason,
+                        ))
                         continue
-                    validated = verify(analysis, acceptable, key, projected, node.model)
-                    if analysis.kind == "INFERENCE":
+                    if analysis.kind == "INFERENCE" and node.substantive:
                         substantive.add(key)
-                    selected.update((*analysis.evidence_refs, *analysis.counter_evidence_refs))
                     if analysis.evidence_refs:
                         ev = acceptable[analysis.evidence_refs[0]]
                         validated.update(evidence_id=str(ev.id), team=ev.team,
                                          factor=ev.factor, values=ev.values)
                     claims.append(validated)
-                if not node.analyses:
+                node_audit[key] = {
+                    "quality": "EVIDENCE_REJECTED" if publication_error else node.quality,
+                    "error": publication_error or node.error,
+                    "repair": node.repair, "repair_error": node.repair_error,
+                    "prompt_version": node.prompt_version, "schema_version": node.schema_version,
+                    "diagnostics": [issue.model_dump(mode="json") for issue in diagnostics],
+                }
+                if not any(claim["node"] == key for claim in claims):
                     claims.append({"node": key, "kind": "UNKNOWN",
                                    "statement": "该专项未得到可核验结论。"})
             used = rows(conn, """
@@ -491,7 +508,15 @@ class TrustedWorker:
             if not item["ai"] or not used and "P3_PROVIDER_NOT_AUTHORIZED" in failing:
                 research_status = "STATISTICS_ONLY"
             elif failing:
-                research_status = "PARTIALLY_COMPLETE" if substantive else "CALL_FAILED"
+                if any(claim["kind"] != "UNKNOWN" for claim in claims):
+                    research_status = "PARTIALLY_COMPLETE"
+                elif "P3_CLAIM_SCHEMA" in failing:
+                    research_status = "OUTPUT_INVALID"
+                elif {"P3_CLAIM_UNSUPPORTED", "P3_CLAIM_DUPLICATE",
+                      "P3_SOURCE_EVIDENCE_REVOKED"}.intersection(failing):
+                    research_status = "EVIDENCE_REJECTED"
+                else:
+                    research_status = "CALL_FAILED"
             else:
                 research_status = "COMPLETE" if complete else "EVIDENCE_INSUFFICIENT"
             confirmed = lottery_identity(
@@ -524,12 +549,19 @@ class TrustedWorker:
                 ):
                     raise InputError("P3_PREDICTION_LINK_MISMATCH")
                 predictions[family] = {**value, "distribution": payload["distribution"]}
-            prompt_version = (DEEPSEEK_PROMPT_VERSION if any(
+            legacy_prompt = (LEGACY_DEEPSEEK_PROMPT_VERSION if any(
                 row["provider"] == "DEEPSEEK" for row in used
-            ) else PROMPT_VERSION)
+            ) else LEGACY_PROMPT_VERSION)
+            versions = {node.prompt_version or legacy_prompt for node in nodes.values()}
+            prompt_version = next(iter(versions)) if len(versions) == 1 else (
+                "mixed" if versions else legacy_prompt
+            )
+            body_schema = {node.schema_version for node in nodes.values()}
+            schema_version = next(iter(body_schema)) if len(body_schema) == 1 else None
             body = {
                 "status": research_status,
                 "mode": "LIVE", "namespace": ns, "prompt_version": prompt_version,
+                "schema_version": schema_version, "node_audit": node_audit,
                 "data_policy": "p3-pit-v1", "job_id": item["job_id"],
                 "teams": [context["home"], context["away"]],
                 "competition": context["competition_key"], "kickoff": item["kickoff"],

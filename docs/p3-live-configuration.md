@@ -98,6 +98,7 @@ python3 scripts/p3-live-deepseek-preflight.py
 | `FRA_P3_DEEPSEEK_INPUT_MICROS_PER_MILLION`、`FRA_P3_DEEPSEEK_OUTPUT_MICROS_PER_MILLION` | 以同一获批币种的百万分之一单位填写每百万 Token 的保守单价。输入用无缓存高峰价 |
 | `FRA_P3_CALL_COST_MICROS`、`FRA_P3_DAILY_COST_MICROS`、`FRA_P3_DAILY_CALLS`、`FRA_P3_DAILY_TOKENS` | 按审批填写正整数。每次预留不低于 `ceil((最大输入 × 输入费率 + 最大输出 × 输出费率) / 1000000)` |
 | `FRA_P3_MODEL_ENABLED` | 上述参数和审批齐备后设 `true` |
+| `FRA_P3_STRUCTURED_REPAIR_ENABLED` | 默认 `false`。批准结构化修复后才设 `true`，修复与瞬态重试共用每节点的第二次机会 |
 
 以 2026-11-30 官方美元高峰报价为例，无缓存输入 US$0.30、输出 US$1.20／百万 Token，对应 300000、1200000。按默认 Token 上限，每次至少预留 2700 微美元。示例费率用于核算，采购和实际预留额度以获批账号为准。四个研究节点每节点最多两次尝试，重试重新预留费用。先用 1 场预算完成试点，再批准后续样本和补选。超时或没有用量的响应仍占用预留。实际账单按供应商明细窗口、缓存和计价时段核对并记录差额。[模型定价](https://api-docs.deepseek.com/quick_start/pricing/) · [接口契约](https://api-docs.deepseek.com/api/create-chat-completion/) · [JSON 模式](https://api-docs.deepseek.com/guides/json_mode/) · [思考模式](https://api-docs.deepseek.com/guides/thinking_mode/)
 

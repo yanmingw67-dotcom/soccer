@@ -22,6 +22,7 @@ class P3Settings(BaseSettings):
     code_commit: str = Field(default="0" * 40, pattern=r"^[a-f0-9]{40}$")
     predictor_url: str = "http://p3-predictor:8001/predict"
     model_enabled: bool = False
+    structured_repair_enabled: bool = False
     model_protocol: Literal["openai-compatible", "deepseek"] = "openai-compatible"
     deepseek_thinking: bool = False
     deepseek_input_micros_per_million: int = Field(default=0, ge=0)

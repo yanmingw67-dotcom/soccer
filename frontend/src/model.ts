@@ -74,6 +74,7 @@ export const label: Record<string, string> = {
   BLOCKED: '受阻', EXPIRED: '已过期', AGENT: '专项研究中', ANALYZED: '待冻结',
   MATCH_RESEARCH: '单场研究', BATCH_RESEARCH: '批量研究', SOURCE_REFRESH: '刷新数据源',
   STATISTICS_FROZEN: '统计预测已冻结', COMPLETE: '研究完整', STATISTICS_ONLY: '仅统计',
+  OUTPUT_INVALID: '输出结构无效', EVIDENCE_REJECTED: '证据校验失败',
   EVIDENCE_INSUFFICIENT: '证据不足', PARTIALLY_COMPLETE: '部分完成', CALL_FAILED: '调用失败',
   LOW: '低', MEDIUM: '中', HIGH: '高', NEUTRAL: '中性', UNCLEAR: '不确定', MATCH: '赛事',
   opponent_quality: '对手实力', current_lineup: '最新确认阵容', verified_injury: '核实伤停',

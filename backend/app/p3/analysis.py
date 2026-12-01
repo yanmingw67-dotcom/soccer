@@ -9,6 +9,7 @@ from backend.app.ingest.contracts import Contract, InputError
 from backend.app.p3.evidence import AgentInput, Evidence, EvidenceFactor, Node
 
 Direction = Literal["HOME", "AWAY", "NEUTRAL", "UNCLEAR"]
+Confidence = Literal["LOW", "MEDIUM", "HIGH", "UNKNOWN"]
 Mechanism = Literal[
     "OBSERVATION", "FORM_EDGE", "RECOVERY_EDGE", "AVAILABILITY_RISK", "AVAILABILITY_CONFLICT",
     "STYLE_CONTRAST", "RANK_EDGE", "QUALIFICATION_PRESSURE", "MARKET_CONTEXT",
@@ -38,7 +39,7 @@ class Analysis(Contract):
     evidence_refs: tuple[UUID, ...] = Field(default=(), max_length=4)
     counter_evidence_refs: tuple[UUID, ...] = Field(default=(), max_length=4)
     direction: Direction = "UNCLEAR"
-    confidence: Literal["LOW", "MEDIUM", "HIGH", "UNKNOWN"] = "UNKNOWN"
+    confidence: Confidence = "UNKNOWN"
     missing_fields: tuple[Missing, ...] = Field(default=(), max_length=8)
 
 
@@ -52,21 +53,29 @@ def resolve(inputs: AgentInput, node: Node) -> dict[UUID, Evidence]:
     }
 
 
-def require(condition: bool) -> None:
+class ClaimRejected(InputError):
+    def __init__(self, reason: str, field: str = "evidence_refs") -> None:
+        super().__init__("P3_CLAIM_UNSUPPORTED")
+        self.reason = reason
+        self.field = field
+
+
+def require(condition: bool, reason: str, field: str = "evidence_refs") -> None:
     if not condition:
-        raise InputError("P3_CLAIM_UNSUPPORTED")
+        raise ClaimRejected(reason, field)
 
 
 def number(row: Evidence, name: str) -> float:
     value = next((value for key, value in row.values.items() if key == name), None)
     if not isinstance(value, (float, int)):
-        raise InputError("P3_CLAIM_UNSUPPORTED")
+        raise ClaimRejected("REQUIRED_NUMERIC_VALUE")
     return value
 
 
 def observation(row: Evidence) -> str:
     side = {"HOME": "主队", "AWAY": "客队", "MATCH": "赛事"}[row.team]
     if row.factor == "FORM":
+        number(row, "matches")
         return (f"{side}近期合格样本 {row.values['matches']} 场，"
                 f"进球 {row.values.get('goals_for', '未知')}，"
                 f"失球 {row.values.get('goals_against', '未知')}。")
@@ -86,74 +95,90 @@ def interpretation(
     a = support[0]
     tag = claim.mechanism
     if tag in {"FORM_EDGE", "RECOVERY_EDGE", "RANK_EDGE"}:
-        require(len(support) == 2 and {r.team for r in support} == {"HOME", "AWAY"})
+        require(len(support) == 2 and {r.team for r in support} == {"HOME", "AWAY"},
+                "REQUIRES_BOTH_TEAMS")
         b = support[1]
         if tag == "FORM_EDGE":
-            require(a.factor == b.factor == "FORM")
+            require(a.factor == b.factor == "FORM", "REQUIRES_FORM_PAIR")
             values = [(number(r, "goals_for") - number(r, "goals_against"))
                       / max(1, number(r, "matches")) for r in support]
             verdict = "近期表现提供倾向"
             explanation = "使用同范围近期场均净胜球比较；对手质量会改变解读。"
             gaps: tuple[Missing, ...] = ("opponent_quality", "sample_size")
         elif tag == "RECOVERY_EDGE":
-            require(a.factor == b.factor == "FORM")
+            require(a.factor == b.factor == "FORM", "REQUIRES_FORM_PAIR")
             values = [number(r, "rest_days_upper_bound") for r in support]
-            require(abs(values[0] - values[1]) > 1)
+            require(abs(values[0] - values[1]) > 1, "REST_GAP_AT_MOST_ONE_DAY")
             verdict = "可能有更长准备周期"
             explanation = "日级赛程只能估算休息区间，周期与比赛强度并非等价。"
             gaps = ("match_conditions",)
         else:
-            require(a.factor == b.factor == "RANK" and a.source == b.source)
+            require(a.factor == b.factor == "RANK" and a.source == b.source,
+                    "REQUIRES_SAME_SOURCE_RANKS")
             values = [-number(r, "value") for r in support]
             verdict = "赛前排名提供相对位置线索"
             explanation = "同来源更高排名支持相对位置判断，赛程难度可能造成差异。"
             gaps = ("opponent_quality",)
         favored = a.team if values[0] > values[1] else b.team
-        require(values[0] != values[1] and claim.direction == favored)
-        require(all(r.factor in {"FORM", "TACTICS", "RANK", "MODEL"} for r in counter))
+        require(values[0] != values[1], "NO_DIRECTIONAL_DIFFERENCE")
+        require(claim.direction == favored, "DIRECTION_MISMATCH", "direction")
+        require(all(r.factor in {"FORM", "TACTICS", "RANK", "MODEL"} for r in counter),
+                "COUNTER_EVIDENCE_MISMATCH", "counter_evidence_refs")
         if counter:
             explanation += "所列反证提供另一种解释，不能将该倾向直接写入模型。"
         return f"{'主队' if favored == 'HOME' else '客队'}{verdict}。", explanation, gaps
     if tag in {"AVAILABILITY_CONFLICT", "AVAILABILITY_RISK"}:
-        require(len(support) == 1 and a.factor == "INJURY" and a.player is not None)
-        require(a.values["value"] in {"CONFIRMED_ABSENT", "REPORTED_ABSENT"})
+        require(len(support) == 1 and a.factor == "INJURY" and a.player is not None
+                and a.team in {"HOME", "AWAY"}, "REQUIRES_PLAYER_INJURY")
+        require(a.values.get("value") in {"CONFIRMED_ABSENT", "REPORTED_ABSENT"},
+                "REQUIRES_ABSENCE_REPORT")
         require(all(r.factor == "LINEUP" and r.player == a.player and r.team == a.team
-                    and r.values["value"] in {"EXPECTED_STARTER", "CONFIRMED_STARTER"}
-                    for r in counter))
+                    and r.values.get("value") in {"EXPECTED_STARTER", "CONFIRMED_STARTER"}
+                    for r in counter),
+                "COUNTER_EVIDENCE_MISMATCH", "counter_evidence_refs")
         if tag == "AVAILABILITY_CONFLICT":
-            require(bool(counter) and claim.direction == "UNCLEAR")
+            require(bool(counter), "REQUIRES_OPPOSING_LINEUP", "counter_evidence_refs")
+            require(claim.direction == "UNCLEAR", "DIRECTION_MISMATCH", "direction")
             return ("同一球员的缺阵信息与首发信息存在冲突。",
                     "伤停和名单对同一球员给出不同信号；公告更新或不同发布口径均可能解释矛盾。",
                     ("current_lineup", "verified_injury"))
-        require(claim.direction == ("AWAY" if a.team == "HOME" else "HOME"))
+        require(claim.direction == ("AWAY" if a.team == "HOME" else "HOME"),
+                "DIRECTION_MISMATCH", "direction")
         return ("该队阵容连续性可能受影响。",
                 "缺阵提示轮换或替代方案的不确定性，现有资料无法量化球员影响。", ("current_lineup",))
     if tag == "STYLE_CONTRAST":
-        require(len(support) == 2 and claim.direction in {"NEUTRAL", "UNCLEAR"})
+        require(len(support) == 2, "REQUIRES_TACTICS_PAIR")
+        require(claim.direction in {"NEUTRAL", "UNCLEAR"}, "DIRECTION_MISMATCH", "direction")
         require(all(r.factor == "TACTICS" for r in support)
                 and {r.team for r in support} == {"HOME", "AWAY"}
-                and {r.values["value"] for r in support} == {"PRESSING", "LOW_BLOCK"})
-        require(all(r.factor == "TACTICS" and r.values["value"] == "ROTATION" for r in counter))
+                and {r.values.get("value") for r in support} == {"PRESSING", "LOW_BLOCK"},
+                "REQUIRES_OPPOSING_STYLES")
+        require(all(r.factor == "TACTICS" and r.values.get("value") == "ROTATION" for r in counter),
+                "COUNTER_EVIDENCE_MISMATCH", "counter_evidence_refs")
         return ("压迫与低位防守若延续，出球和反击可能成为关键环节。",
                 "两个赛前战术信号支持风格对照；人员轮换或临场部署可改变对位。",
                 ("confirmed_tactics",))
     if tag == "QUALIFICATION_PRESSURE":
         require(len(support) == 1 and a.factor == "NEWS" and not counter
-                and a.values["value"] == "QUALIFICATION_POSSIBLE" and claim.direction == "UNCLEAR")
+                and a.values.get("value") == "QUALIFICATION_POSSIBLE",
+                "REQUIRES_QUALIFICATION_NEWS")
+        require(claim.direction == "UNCLEAR", "DIRECTION_MISMATCH", "direction")
         return ("晋级形势可能影响比赛目标。", "已知线索未覆盖规则和实时积分，无法确认具体目标。",
                 ("qualification_rules",))
     if tag == "MARKET_CONTEXT":
-        require(a.factor == "MARKET" and len(support) == 1 and not counter
-                and claim.direction == "NEUTRAL")
+        require(a.factor == "MARKET" and len(support) == 1 and not counter,
+                "REQUIRES_MARKET_CONTEXT")
+        require(claim.direction == "NEUTRAL", "DIRECTION_MISMATCH", "direction")
         return ("市场快照只提供外部价格背景。", "覆盖和流动性未知，价格不代表可校准胜率。",
                 ("market_coverage",))
     if tag == "MODEL_DISAGREEMENT":
         require(a.factor == "MODEL" and len(support) == 1 and not counter
-                and number(a, "winner_count") > 1 and claim.direction == "UNCLEAR")
+                and number(a, "winner_count") > 1, "REQUIRES_MODEL_DISAGREEMENT")
+        require(claim.direction == "UNCLEAR", "DIRECTION_MISMATCH", "direction")
         return ("不同统计模型的领先方向并不一致。",
                 "只读模型结果给出不同的领先方向；须保留统计模型选择带来的不确定性。",
                 ("sample_size",))
-    raise InputError("P3_CLAIM_UNSUPPORTED")
+    raise ClaimRejected("MECHANISM_NOT_ALLOWED", "mechanism")
 
 
 def verify(
@@ -161,23 +186,28 @@ def verify(
     model: str,
 ) -> dict[str, Any]:
     refs = (*claim.evidence_refs, *claim.counter_evidence_refs)
-    require(len(set(refs)) == len(refs) and all(ref in allowed for ref in refs))
-    require(claim.factor_key in FACTORS[node])
+    require(len(set(refs)) == len(refs), "DUPLICATE_REFERENCE")
+    require(all(ref in allowed for ref in claim.evidence_refs), "REFERENCE_NOT_ADMITTED")
+    require(all(ref in allowed for ref in claim.counter_evidence_refs),
+            "REFERENCE_NOT_ADMITTED", "counter_evidence_refs")
+    require(claim.factor_key in FACTORS[node], "FACTOR_NOT_ALLOWED", "factor_key")
     support = [allowed[ref] for ref in claim.evidence_refs]
     counter = [allowed[ref] for ref in claim.counter_evidence_refs]
     gaps = claim.missing_fields
     if claim.kind == "UNKNOWN":
         require(not refs and claim.mechanism == "MISSING" and claim.direction == "UNCLEAR"
-                and claim.confidence == "UNKNOWN" and bool(gaps))
+                and claim.confidence == "UNKNOWN", "INVALID_UNKNOWN", "kind")
+        require(bool(gaps), "MISSING_FIELDS_REQUIRED", "missing_fields")
         statement, rationale = "当前证据不足，保留未知。", "需补齐所列信息后再检验。"
     elif claim.kind == "FACT":
         require(len(support) == 1 and support[0].classification == "FACT" and not counter
                 and claim.mechanism == "OBSERVATION" and claim.direction == "NEUTRAL"
-                and support[0].factor == claim.factor_key and claim.confidence != "UNKNOWN")
+                and support[0].factor == claim.factor_key and claim.confidence != "UNKNOWN",
+                "INVALID_FACT", "kind")
         statement, rationale = observation(support[0]), "由已核验的来源字段及观测时点直接支持。"
     else:
-        require(bool(support) and support[0].factor == claim.factor_key
-                and claim.confidence == "LOW")
+        require(bool(support) and support[0].factor == claim.factor_key, "PRIMARY_FACTOR_MISMATCH")
+        require(claim.confidence == "LOW", "INFERENCE_REQUIRES_LOW", "confidence")
         statement, rationale, required = interpretation(claim, support, counter)
         gaps = tuple(dict.fromkeys((*gaps, *required)))
     body = claim.model_dump(mode="json")

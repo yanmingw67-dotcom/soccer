@@ -229,7 +229,7 @@ def test_native_factors_freeze_full_global_test_report_without_lottery(
         assert agent_worker.process() and worker.process()
         item = jobs.detail(trusted, config, job_id)["items"][0]
         report = read.report(trusted, NS, item["id"])
-        assert report["body"]["status"] == "COMPLETE"
+        assert report["body"]["status"] == "COMPLETE", report["body"]["node_audit"]
         assert report["body"]["lottery"] == []
         mechanisms = {claim["mechanism"] for claim in report["body"]["claims"]
                       if claim["kind"] == "INFERENCE"}

@@ -1,6 +1,6 @@
 {
-  "base_commit": "0ee452ac56ca90acfc5b94359d0977cd6fa2f69d",
-  "checked_date": "2026-11-30",
+  "base_commit": "35d9c393979b72bb16cea11bb9358ba231102891",
+  "checked_date": "2026-12-01",
   "timezone": "Asia/Shanghai",
   "namespace": "REAL",
   "p3_status": "BLOCKED",
@@ -13,35 +13,193 @@
     "independently_verified_lottery_fixtures": 0,
     "eligible_research_targets_attempted": 1,
     "complete_research": 0,
-    "downgraded_research": 0,
+    "downgraded_research": 1,
     "failed_research": 1,
     "rejected_research": 0,
-    "model_attempts": 4,
+    "model_attempts": 8,
     "authenticated_source_request_attempts": 37,
     "statistical_research_targets_attempted": 34,
     "statistical_reports_frozen": 68,
     "statistical_reruns_attempted": 34,
-    "agent_reports_frozen": 1
+    "agent_reports_frozen": 2
   },
   "official_lottery_open_denominator": null,
   "lottery_match_rate": null,
   "billed_cost": null,
-  "actual_model_usage": null,
+  "actual_model_usage": {
+    "historical_authorization_scope": "ONE_MATCH",
+    "calls_total": 8,
+    "calls_with_usage": 4,
+    "calls_without_usage": 4,
+    "known_input_tokens": 3145,
+    "known_output_tokens": 818,
+    "known_cache_hit_tokens": 896,
+    "known_cache_miss_tokens": 2249,
+    "calls_this_round": 0
+  },
   "model_provider": "DEEPSEEK",
   "run_records": [
-    "1b2eba31-4453-4c9c-a033-5564b8e0f30c"
+    "1b2eba31-4453-4c9c-a033-5564b8e0f30c",
+    "64bdd121-39a1-4479-b299-0e7aa8898afd"
   ],
   "frozen_reports": [
     {
       "run_id": "1b2eba31-4453-4c9c-a033-5564b8e0f30c",
+      "match_id": "bccb789f-7f05-4aa2-a27c-bba239d1f777",
       "status": "CALL_FAILED",
-      "sha256": "6554efad84bc603084a5e4d06c078c1066175b7707604d5da289dcd0109a82c3"
+      "sha256": "6554efad84bc603084a5e4d06c078c1066175b7707604d5da289dcd0109a82c3",
+      "frozen_at": "2026-11-30T14:29:42.238771Z"
+    },
+    {
+      "run_id": "64bdd121-39a1-4479-b299-0e7aa8898afd",
+      "match_id": "bccb789f-7f05-4aa2-a27c-bba239d1f777",
+      "status": "PARTIALLY_COMPLETE",
+      "sha256": "acc1e2a2dd6e277e833dd60590021a4d589eaee5ec268de3e7ac7bac636d98e0",
+      "frozen_at": "2026-11-30T14:50:51.311074Z"
     }
   ],
-  "model_attempts": [],
+  "model_attempts": [
+    {
+      "node": "FORM",
+      "call_no": 1,
+      "outcome": "P3_PROVIDER_AUTHENTICATION",
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_ms": 304,
+      "reserved_micros_cny": 18000,
+      "run_id": "1b2eba31-4453-4c9c-a033-5564b8e0f30c",
+      "provider": "DEEPSEEK",
+      "model": "deepseek-flash"
+    },
+    {
+      "node": "SQUAD",
+      "call_no": 1,
+      "outcome": "P3_PROVIDER_AUTHENTICATION",
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_ms": 393,
+      "reserved_micros_cny": 18000,
+      "run_id": "1b2eba31-4453-4c9c-a033-5564b8e0f30c",
+      "provider": "DEEPSEEK",
+      "model": "deepseek-flash"
+    },
+    {
+      "node": "TACTICS",
+      "call_no": 1,
+      "outcome": "P3_PROVIDER_AUTHENTICATION",
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_ms": 146,
+      "reserved_micros_cny": 18000,
+      "run_id": "1b2eba31-4453-4c9c-a033-5564b8e0f30c",
+      "provider": "DEEPSEEK",
+      "model": "deepseek-flash"
+    },
+    {
+      "node": "SYNTHESIS",
+      "call_no": 1,
+      "outcome": "P3_PROVIDER_AUTHENTICATION",
+      "input_tokens": null,
+      "output_tokens": null,
+      "elapsed_ms": 214,
+      "reserved_micros_cny": 18000,
+      "run_id": "1b2eba31-4453-4c9c-a033-5564b8e0f30c",
+      "provider": "DEEPSEEK",
+      "model": "deepseek-flash"
+    },
+    {
+      "node": "FORM",
+      "outcome": "P3_CLAIM_SCHEMA",
+      "input_tokens": 867,
+      "output_tokens": 83,
+      "elapsed_ms": 1214,
+      "reserved_micros_cny": 18000,
+      "at": "2026-11-30T14:50:44.351009+00:00",
+      "observed_at": "2026-11-30T14:50:45.563834+00:00",
+      "request_id": "1af7a9bd-5057-4f74-a4a2-6bca43e8b298",
+      "cache_hit": 0,
+      "cache_miss": 867,
+      "total_tokens": 950,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "metered_cost_cny": "0.001199",
+      "run_id": "64bdd121-39a1-4479-b299-0e7aa8898afd",
+      "provider": "DEEPSEEK",
+      "model": "deepseek-flash"
+    },
+    {
+      "node": "SQUAD",
+      "outcome": "OK",
+      "input_tokens": 642,
+      "output_tokens": 93,
+      "elapsed_ms": 1172,
+      "reserved_micros_cny": 18000,
+      "at": "2026-11-30T14:50:45.603382+00:00",
+      "observed_at": "2026-11-30T14:50:46.775658+00:00",
+      "request_id": "dd58f905-29a3-4ef3-8637-310de92d7c51",
+      "cache_hit": 256,
+      "cache_miss": 386,
+      "total_tokens": 735,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "metered_cost_cny": "0.00076312",
+      "run_id": "64bdd121-39a1-4479-b299-0e7aa8898afd",
+      "provider": "DEEPSEEK",
+      "model": "deepseek-flash"
+    },
+    {
+      "node": "TACTICS",
+      "outcome": "P3_CLAIM_SCHEMA",
+      "input_tokens": 722,
+      "output_tokens": 465,
+      "elapsed_ms": 2317,
+      "reserved_micros_cny": 18000,
+      "at": "2026-11-30T14:50:46.783439+00:00",
+      "observed_at": "2026-11-30T14:50:49.099841+00:00",
+      "request_id": "ae6be8c2-d366-4b9f-8a21-dc9f8c62aa52",
+      "cache_hit": 256,
+      "cache_miss": 466,
+      "total_tokens": 1187,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "metered_cost_cny": "0.00233112",
+      "run_id": "64bdd121-39a1-4479-b299-0e7aa8898afd",
+      "provider": "DEEPSEEK",
+      "model": "deepseek-flash"
+    },
+    {
+      "node": "SYNTHESIS",
+      "outcome": "P3_CLAIM_UNSUPPORTED",
+      "input_tokens": 914,
+      "output_tokens": 177,
+      "elapsed_ms": 1847,
+      "reserved_micros_cny": 18000,
+      "at": "2026-11-30T14:50:49.110912+00:00",
+      "observed_at": "2026-11-30T14:50:50.957144+00:00",
+      "request_id": "39c8abb1-4da6-437a-9572-d016c3117bc4",
+      "cache_hit": 384,
+      "cache_miss": 530,
+      "total_tokens": 1091,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "metered_cost_cny": "0.00124568",
+      "run_id": "64bdd121-39a1-4479-b299-0e7aa8898afd",
+      "provider": "DEEPSEEK",
+      "model": "deepseek-flash"
+    }
+  ],
   "independent_lottery_comparisons": [],
   "collection_failures": [],
-  "downgrades": [],
+  "downgrades": [
+    {
+      "run_id": "64bdd121-39a1-4479-b299-0e7aa8898afd",
+      "status": "PARTIALLY_COMPLETE",
+      "reasons": [
+        "P3_CLAIM_SCHEMA",
+        "P3_CLAIM_UNSUPPORTED"
+      ]
+    }
+  ],
   "rejections": [],
   "gates": [
     {
@@ -51,8 +209,8 @@
     },
     {
       "id": "L02",
-      "status": "BLOCKED",
-      "reason": "DEEPSEEK_PROVIDER_AUTHENTICATION_REJECTED"
+      "status": "PILOT_PASS",
+      "reason": "OFFICIAL_MODELS_AND_FOUR_REAL_CHAT_CALLS_HTTP_200"
     },
     {
       "id": "L03",
@@ -62,7 +220,7 @@
     {
       "id": "L04",
       "status": "BLOCKED",
-      "reason": "REAL_RUN_CALL_FAILED; ZERO_QUALIFYING_RESEARCH"
+      "reason": "ONE_CALL_FAILED_AND_ONE_PARTIALLY_COMPLETE; ZERO_COMPLETE_MATCHES"
     },
     {
       "id": "L05",
@@ -73,7 +231,7 @@
   "model_candidate": {
     "provider": "DEEPSEEK",
     "model_id": "deepseek-flash",
-    "approval": "APPROVED_SINGLE_MATCH_NO_RECHARGE"
+    "approval": "SINGLE_MATCH_APPROVAL_EXHAUSTED; THREE_MATCH_REQUEST_PENDING"
   },
   "public_document_checks_previous_round": [
     {
@@ -93,12 +251,18 @@
     "C02": "BLOCKED"
   },
   "offline_regression": {
-    "baseline_passed": 158,
-    "new_unit_passed": 0,
-    "new_postgres_passed": 0,
-    "total_passed": 158,
+    "baseline_passed": 162,
+    "new_unit_passed": 14,
+    "new_postgres_passed": 1,
+    "unit_passed": 115,
+    "p1_postgres_passed": 44,
+    "p3_postgres_passed": 17,
+    "chromium_passed": 1,
+    "total_passed": 177,
     "fixture_namespace": "TEST",
-    "provider_http": "MOCK"
+    "provider_http": "MOCK",
+    "prompt_version": "p3-live-node-evidence-v2",
+    "schema_version": "p3-agent-claims-v2"
   },
   "statistical_run_manifest": "free-pilot.json",
   "source_failures": {
@@ -108,5 +272,60 @@
     "laliga_initial_season_day_quarantine_recovered": 2
   },
   "purchase_count": 0,
-  "continuation_run_manifest": "agent-continuation.json"
+  "continuation_run_manifest": "agent-continuation.json",
+  "costs": {
+    "currency": "CNY",
+    "metered_from_actual_usage": "0.00553892",
+    "account_billed": null,
+    "provider_account_ledger_verified": false,
+    "reserved_total": "0.144",
+    "unmetered_prior_attempts": 4,
+    "new_real_requests_in_optimization_round": 0
+  },
+  "failures": [
+    {
+      "run_id": "1b2eba31-4453-4c9c-a033-5564b8e0f30c",
+      "status": "CALL_FAILED",
+      "reasons": [
+        "P3_PROVIDER_AUTHENTICATION"
+      ]
+    }
+  ],
+  "real_retest_manifest": "deepseek-retest.json",
+  "model_list_preflight": [
+    {
+      "endpoint": "https://api.deepseek.com/models",
+      "method": "GET",
+      "observed_at": "2026-11-30T14:46:07.080511+00:00",
+      "fresh_container_credential_match": true,
+      "model": "deepseek-flash",
+      "model_listed": false,
+      "http_status": null,
+      "failure_type": "ConnectError",
+      "elapsed_ms": 144
+    },
+    {
+      "endpoint": "https://api.deepseek.com/models",
+      "method": "GET",
+      "observed_at": "2026-11-30T14:48:26.440702+00:00",
+      "fresh_container_credential_match": true,
+      "model": "deepseek-flash",
+      "model_listed": true,
+      "http_status": 200,
+      "elapsed_ms": 1022
+    }
+  ],
+  "next_real_study": {
+    "status": "PENDING_APPROVAL",
+    "approval_document": "../P3_LIVE_AGENT_QUALITY_APPROVAL.md",
+    "matches_requested": 3,
+    "allowed_calls_before_approval": 0
+  },
+  "current_archive": {
+    "checked_at": "2026-12-01T14:58:06.270215+08:00",
+    "refresh_interval_seconds": 21600,
+    "original_reports": 34,
+    "official_results": 1,
+    "exact_actual_kickoff_proofs": 0
+  }
 }
