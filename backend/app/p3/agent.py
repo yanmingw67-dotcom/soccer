@@ -434,7 +434,8 @@ class AttemptBudget:
         with self.engine.begin() as conn:
             conn.execute(text("SELECT pg_advisory_xact_lock(801108)"))
             gate = one(conn, """
-                SELECT i.id FROM fra.p3_items i JOIN fra.p3_jobs j ON j.id=i.job_id
+                SELECT i.id,j.idem_key FROM fra.p3_items i
+                JOIN fra.p3_jobs j ON j.id=i.job_id
                 WHERE i.id=:id AND i.attempt=:attempt AND i.state='AGENT'
                   AND j.namespace=:ns AND i.lease_until > clock_timestamp()
                   AND i.deadline > clock_timestamp() + (:seconds * interval '1 second')
@@ -443,6 +444,39 @@ class AttemptBudget:
                 seconds=config.model_timeout)
             if not gate:
                 raise InputError("P3_AGENT_FENCE_OR_DEADLINE")
+            batch = config.research_batch
+            if batch is not None:
+                projection = one(conn, """
+                    SELECT body->>'match_id' AS match_id
+                    FROM fra.p3_agent_inputs WHERE item_id=:id AND namespace=:ns
+                """, id=inputs.run_id, ns=inputs.namespace)
+                if (
+                    projection is None or projection["match_id"] != str(inputs.match_id)
+                    or batch.jobs.get(inputs.match_id) != gate["idem_key"]
+                ):
+                    raise InputError("P3_BATCH_JOB_NOT_AUTHORIZED")
+                # Reserve the entire per-call ceiling and keep reservations from every date.
+                tokens = config.max_input_tokens + config.max_output_tokens
+                cumulative = one(conn, """
+                    SELECT count(*) AS calls,
+                        COALESCE(sum(GREATEST(a.reserved_tokens,
+                            COALESCE(a.input_tokens,0)+COALESCE(a.output_tokens,0))),0) AS tokens,
+                        COALESCE(sum(a.reserved_cost_micros),0) AS cost,
+                        min(a.outcome) FILTER (WHERE a.outcome=ANY(:fatal)) AS fatal
+                    FROM fra.p3_attempts a JOIN fra.p3_items i ON i.id=a.item_id
+                    JOIN fra.p3_jobs j ON j.id=i.job_id
+                    WHERE j.namespace=:ns AND j.idem_key=ANY(:keys)
+                """, ns=inputs.namespace, keys=list(batch.jobs.values()),
+                    fatal=sorted(GLOBAL_PROVIDER_FAILURES))
+                assert cumulative is not None
+                if cumulative["fatal"] is not None:
+                    raise InputError(cumulative["fatal"])
+                if (
+                    cumulative["calls"] >= batch.calls
+                    or cumulative["tokens"] + tokens > batch.tokens
+                    or cumulative["cost"] + config.call_cost_micros > batch.cost_micros
+                ):
+                    raise InputError("P3_BATCH_BUDGET_EXHAUSTED")
             if service.name != "FAKE":
                 previous = one(conn, """
                     SELECT outcome FROM fra.p3_attempts WHERE item_id=:id
@@ -458,7 +492,7 @@ class AttemptBudget:
             real = service.name != "FAKE"
             if real != (inputs.namespace == Namespace.REAL):
                 raise InputError("P3_PROVIDER_NAMESPACE")
-            budgeted = real or any((
+            budgeted = real or batch is not None or any((
                 config.daily_calls, config.daily_tokens, config.daily_cost_micros,
             ))
             if budgeted:

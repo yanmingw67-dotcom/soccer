@@ -31,7 +31,7 @@ from backend.app.main import create_app
 from backend.app.p3 import jobs, read
 from backend.app.p3.__main__ import submit_daily
 from backend.app.p3.agent import AttemptBudget, FakeProvider, ProviderFault
-from backend.app.p3.config import P3Settings
+from backend.app.p3.config import P3Settings, ResearchBatch
 from backend.app.p3.evidence import AgentInput, Node
 from backend.app.p3.predictor import PredictionRequest, run_models
 from backend.app.p3.sources import LotteryFixture, candidates, review_link, store
@@ -502,7 +502,7 @@ from sqlalchemy import text
 from backend.app.config.settings import Settings
 from backend.app.db.connection import build_engine
 from backend.app.ingest.contracts import Namespace, json_text
-from backend.app.p3.config import P3Settings
+from backend.app.p3.config import P3Settings, ResearchBatch
 from backend.app.p3.evidence import AgentInput, Node
 from backend.app.p3.jobs import claim
 
@@ -605,3 +605,66 @@ def test_p3_daily_quota_is_atomic_across_agent_connections(
         with trusted.begin() as conn:
             assert jobs.fenced(conn, claimed, "AGENT")
             jobs.transition(conn, claimed, "CANCELLED")
+
+
+@pytest.mark.parametrize("ceiling", ["calls", "tokens", "cost_micros"])
+def test_p3_batch_budget_survives_old_day_and_new_worker(
+    api_settings: Settings, importer_engine: Engine, tmp_path: Path, ceiling: str,
+) -> None:
+    pg_enabled()
+    _, ids, _ = seed(importer_engine, tmp_path)
+    with (
+        worker_engine(api_settings, "p3_trusted") as trusted,
+        worker_engine(api_settings, "agent") as agent,
+        worker_engine(api_settings, "modeltest") as model,
+    ):
+        runner = TrustedWorker(trusted, importer_engine, CONFIG, lambda req: run_models(model, req))
+        accepted = {match: "batch-" + uuid4().hex for match in ids[:2]}
+        config = CONFIG.model_copy(update={
+            "daily_calls": 10000, "daily_tokens": 1000000, "daily_cost_micros": 1000000,
+            "max_input_tokens": 6000, "max_output_tokens": 750, "call_cost_micros": 18000,
+            "research_batch": ResearchBatch.model_validate({
+                "jobs": accepted, **({"calls": 24, "tokens": 162000, "cost_micros": 432000} |
+                    {ceiling: {"calls": 1, "tokens": 6750, "cost_micros": 18000}[ceiling]}),
+            }),
+        })
+
+        def prepare(match: UUID, key: str) -> tuple[dict[str, Any], AgentInput]:
+            jobs.create_job(trusted, CONFIG, request(match, key=key))
+            assert runner.process()
+            claimed = jobs.claim(agent, CONFIG, agent=True)
+            assert claimed is not None
+            with agent.connect() as conn:
+                payload = conn.execute(text("""
+                    SELECT body FROM fra.p3_agent_inputs WHERE item_id=:id
+                """), {"id": claimed["id"]}).scalar_one()
+            return claimed, AgentInput.model_validate(payload)
+
+        def cancel(claimed: dict[str, Any]) -> None:
+            with trusted.begin() as conn:
+                jobs.transition(conn, claimed, "CANCELLED")
+
+        first, inputs = prepare(ids[0], accepted[ids[0]])
+        attempt = AttemptBudget(agent, config).reserve(
+            inputs, first["attempt"], "FORM", FakeProvider(), 300,
+        )
+        with agent.begin() as conn:
+            before = conn.execute(text("""
+                UPDATE fra.p3_attempts SET at=clock_timestamp()-interval '2 days' WHERE id=:id
+                RETURNING reserved_tokens,reserved_cost_micros,outcome
+            """), {"id": attempt}).one()
+        assert tuple(before) == (6750, 18000, "USAGE_UNKNOWN")
+        cancel(first)
+
+        wrong, inputs = prepare(ids[1], "not-approved-" + uuid4().hex)
+        with pytest.raises(InputError, match="P3_BATCH_JOB_NOT_AUTHORIZED"):
+            AttemptBudget(agent, config).reserve(
+                inputs, wrong["attempt"], "FORM", FakeProvider(), 300,
+            )
+        cancel(wrong)
+        other, inputs = prepare(ids[1], accepted[ids[1]])
+        with pytest.raises(InputError, match="P3_BATCH_BUDGET_EXHAUSTED"):
+            AttemptBudget(agent, config).reserve(
+                inputs, other["attempt"], "SQUAD", FakeProvider(), 300,
+            )
+        cancel(other)

@@ -1,10 +1,26 @@
 from pathlib import Path
-from typing import Literal
+from typing import Literal, Self
+from uuid import UUID
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from backend.app.ingest.contracts import Namespace
+from backend.app.ingest.contracts import Contract, Namespace
+
+
+class ResearchBatch(Contract):
+    jobs: dict[UUID, str] = Field(min_length=1, max_length=50)
+    calls: int = Field(gt=0)
+    tokens: int = Field(gt=0)
+    cost_micros: int = Field(gt=0)
+
+    @model_validator(mode="after")
+    def unique_jobs(self) -> Self:
+        if any(not value.strip() for value in self.jobs.values()) or (
+            len(set(self.jobs.values())) != len(self.jobs)
+        ):
+            raise ValueError("Batch requires distinct nonempty job keys")
+        return self
 
 
 class P3Settings(BaseSettings):
@@ -23,6 +39,7 @@ class P3Settings(BaseSettings):
     predictor_url: str = "http://p3-predictor:8001/predict"
     model_enabled: bool = False
     structured_repair_enabled: bool = False
+    research_batch: ResearchBatch | None = None
     model_protocol: Literal["openai-compatible", "deepseek"] = "openai-compatible"
     deepseek_thinking: bool = False
     deepseek_input_micros_per_million: int = Field(default=0, ge=0)

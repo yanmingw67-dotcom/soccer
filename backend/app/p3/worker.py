@@ -477,7 +477,10 @@ class TrustedWorker:
                             field=error.field, mechanism=analysis.mechanism, reason=error.reason,
                         ))
                         continue
-                    if analysis.kind == "INFERENCE" and node.substantive:
+                    if analysis.kind == "INFERENCE" and node.substantive and (
+                        ns != Namespace.REAL or key != "TACTICS"
+                        or analysis.mechanism == "STYLE_CONTRAST"
+                    ):
                         substantive.add(key)
                     if analysis.evidence_refs:
                         ev = acceptable[analysis.evidence_refs[0]]
@@ -491,6 +494,8 @@ class TrustedWorker:
                     "prompt_version": node.prompt_version, "schema_version": node.schema_version,
                     "diagnostics": [issue.model_dump(mode="json") for issue in diagnostics],
                 }
+                if ns == Namespace.REAL and key == "TACTICS" and key not in substantive:
+                    node_audit[key]["tactical_coverage"] = "INSUFFICIENT_CONFIRMED_STYLE_EVIDENCE"
                 if not any(claim["node"] == key for claim in claims):
                     claims.append({"node": key, "kind": "UNKNOWN",
                                    "statement": "该专项未得到可核验结论。"})

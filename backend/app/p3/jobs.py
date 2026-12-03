@@ -162,11 +162,13 @@ def claim(engine: Engine, config: P3Settings, *, agent: bool) -> dict[str, Any] 
         settle = "'READY','AGENT'" if agent else "'QUEUED','RUNNING','ANALYZED'"
         extra = "" if agent else (",i.match_id,i.cutoff,i.snapshot_id,i.kickoff,i.statistics,"
                                   "j.idem_key,j.source")
+        keys = list(config.research_batch.jobs.values()) if agent and config.research_batch else []
         result = one(conn, f"""
             WITH candidate AS (
                 SELECT i.id,i.state AS previous
                 FROM fra.p3_items i JOIN fra.p3_jobs j ON j.id=i.job_id
                 WHERE j.namespace=:ns AND i.state IN ({settle})
+                  AND (NOT :batch_scope OR j.idem_key=ANY(:batch_keys))
                   AND (i.state NOT IN ('AGENT','RUNNING') OR i.lease_until < clock_timestamp())
                 ORDER BY i.updated_at,i.id FOR UPDATE OF i SKIP LOCKED LIMIT 1
             )
@@ -178,7 +180,7 @@ def claim(engine: Engine, config: P3Settings, *, agent: bool) -> dict[str, Any] 
             RETURNING i.id,i.job_id,i.attempt,i.deadline,c.previous,j.kind,j.ai
             {extra}
         """, next="AGENT" if agent else "RUNNING", ns=config.namespace,
-            lease=config.lease_seconds)
+            lease=config.lease_seconds, batch_scope=bool(keys), batch_keys=keys)
         if not result:
             return None
         event(conn, result["id"], result["attempt"], "AGENT" if agent else "RUNNING")

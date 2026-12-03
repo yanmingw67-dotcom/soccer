@@ -138,3 +138,7 @@ curl -fsS "${FRA_API_ROOT}/api/v1/jobs" \
 ```bash
 launchctl print "gui/$(id -u)/com.fra.p3-live.refresh"
 ```
+
+### 三场复验的累计门禁
+
+`FRA_P3_RESEARCH_BATCH` 仅供获批的限定批次使用。JSON 对象包含比赛 UUID 到固定任务键的 `jobs` 映射，以及正整数上限 `calls`、`tokens`、`cost_micros`。运行容器须装载与批准一致的完整映射。跨日累加现有 PostgreSQL 预约，每次按配置的输入输出上界预留，失败和未知用量继续占用额度。试点只在确认正式赛程与供应商许可后运行。[三场执行记录](../reports/P3_LIVE_DECEMBER_BATCH.md)
