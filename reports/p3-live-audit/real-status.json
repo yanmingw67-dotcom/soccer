@@ -1,6 +1,6 @@
 {
   "base_commit": "35d9c393979b72bb16cea11bb9358ba231102891",
-  "checked_date": "2026-12-01",
+  "checked_date": "2026-12-03",
   "timezone": "Asia/Shanghai",
   "namespace": "REAL",
   "p3_status": "BLOCKED",
@@ -231,7 +231,7 @@
   "model_candidate": {
     "provider": "DEEPSEEK",
     "model_id": "deepseek-flash",
-    "approval": "SINGLE_MATCH_APPROVAL_EXHAUSTED; THREE_MATCH_REQUEST_PENDING"
+    "approval": "DECEMBER_THREE_MATCH_BATCH_APPROVED_AND_SCHEDULED"
   },
   "public_document_checks_previous_round": [
     {
@@ -316,16 +316,56 @@
     }
   ],
   "next_real_study": {
-    "status": "PENDING_APPROVAL",
+    "status": "APPROVED_SCHEDULED",
     "approval_document": "../P3_LIVE_AGENT_QUALITY_APPROVAL.md",
-    "matches_requested": 3,
-    "allowed_calls_before_approval": 0
+    "execution_document": "../P3_LIVE_DECEMBER_BATCH.md",
+    "deployment_commit": "0834c0db9a10e164767a38cfa92b9ddbe2df1757",
+    "preflight": {
+      "endpoint": "https://api.deepseek.com/models",
+      "method": "GET",
+      "observed_at": "2026-12-03T14:22:03.412176+00:00",
+      "fresh_container_credential_match": true,
+      "model": "deepseek-flash",
+      "model_listed": true,
+      "http_status": 200,
+      "elapsed_ms": 758
+    },
+    "approval_scope": {
+      "jobs": {
+        "bb31c865-d6fc-41ab-86fc-94a04b27864b": "dec26-quality-chelsea-liverpool",
+        "b6a83d1f-0bdf-419a-93d3-4f1e5093bbed": "dec26-quality-brentford-man-city",
+        "1d4c2a9e-21e2-4b57-b14f-a9e0b1014b54": "dec26-quality-tottenham-arsenal"
+      },
+      "calls": 24,
+      "tokens": 162000,
+      "cost_micros": 432000
+    },
+    "database_ledger": {
+      "calls": 0,
+      "reserved_tokens": 0,
+      "reserved_cost_micros": 0
+    },
+    "documents_frozen": 0,
+    "approved_matches": [
+      "chelsea-liverpool",
+      "brentford-man-city",
+      "tottenham-arsenal"
+    ]
   },
   "current_archive": {
-    "checked_at": "2026-12-01T14:58:06.270215+08:00",
+    "checked_at": "2026-12-03T22:23:27.522450+08:00",
     "refresh_interval_seconds": 21600,
     "original_reports": 34,
-    "official_results": 1,
+    "official_results": 12,
     "exact_actual_kickoff_proofs": 0
+  },
+  "operational_verification": {
+    "unit": 115,
+    "p1_postgres": 44,
+    "p3_postgres": 20,
+    "chromium": 1,
+    "total": 180,
+    "cross_day_restart_authorization_cases": 3,
+    "provider_payload_sends": 0
   }
 }
