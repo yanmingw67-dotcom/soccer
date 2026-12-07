@@ -586,10 +586,10 @@
     "actual_run_manifest": "december-batch-retest.json"
   },
   "current_archive": {
-    "checked_at": "2026-12-07T10:11:26.974085+08:00",
+    "checked_at": "2026-12-07T10:12:42.510753+08:00",
     "refresh_interval_seconds": 21600,
     "original_reports": 34,
-    "official_results": 21,
+    "official_results": 32,
     "exact_actual_kickoff_proofs": 0
   },
   "operational_verification": {
