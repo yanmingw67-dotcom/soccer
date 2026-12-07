@@ -1,0 +1,468 @@
+{
+  "namespace": "REAL",
+  "database_ledger": {
+    "calls": 13,
+    "reserved_tokens": 87750,
+    "reserved_cost_micros": 234000
+  },
+  "before": {
+    "node_completion_responses": 4,
+    "structure_pass": 2,
+    "structure_and_evidence_pass": 1,
+    "valid_facts": 0,
+    "valid_inferences": 1,
+    "complete_distinct_matches": 0,
+    "reports": 1,
+    "metered_cny": "0.00553892"
+  },
+  "after": {
+    "node_completion_responses": 13,
+    "structure_pass": 10,
+    "structure_and_evidence_pass": 4,
+    "repairs": {
+      "FAILED": 1,
+      "BLOCKED": 1
+    },
+    "valid_facts": 10,
+    "valid_inferences": 3,
+    "explicit_unknowns": 12,
+    "complete_distinct_matches": 0,
+    "metered_cny": "0.02324364",
+    "account_billed_cny": null
+  },
+  "reports": [
+    {
+      "run_id": "a17a2f5f-1b6f-4fb4-a9e8-1f80cd887630",
+      "status": "PARTIALLY_COMPLETE",
+      "sha256": "e1c1a72d5c50fee41da931e9c286997f20746519cf903cbfed34f79d054a4e4e",
+      "cutoff": "2026-12-05T11:32:24.220934Z",
+      "frozen_at": "2026-12-05T11:32:48.958659Z",
+      "coverage": {
+        "FORM": 2,
+        "RANK": 2,
+        "MODEL": 1,
+        "LINEUP": 0,
+        "INJURY": 0,
+        "TACTICS": 0,
+        "NEWS": 0
+      },
+      "attempts": [
+        {
+          "at": "2026-12-05T11:32:44.212667+00:00",
+          "node": "FORM",
+          "outcome": "P3_CLAIM_UNSUPPORTED",
+          "elapsed_ms": 929,
+          "input_tokens": 992,
+          "output_tokens": 198,
+          "reserved_micros": 18000,
+          "reserved_tokens": 6750
+        },
+        {
+          "at": "2026-12-05T11:32:45.157791+00:00",
+          "node": "SQUAD",
+          "outcome": "OK",
+          "elapsed_ms": 365,
+          "input_tokens": 692,
+          "output_tokens": 6,
+          "reserved_micros": 18000,
+          "reserved_tokens": 6750
+        },
+        {
+          "at": "2026-12-05T11:32:45.532132+00:00",
+          "node": "TACTICS",
+          "outcome": "P3_CLAIM_UNSUPPORTED",
+          "elapsed_ms": 826,
+          "input_tokens": 862,
+          "output_tokens": 196,
+          "reserved_micros": 18000,
+          "reserved_tokens": 6750
+        },
+        {
+          "at": "2026-12-05T11:32:46.370401+00:00",
+          "node": "SYNTHESIS",
+          "outcome": "P3_CLAIM_SCHEMA",
+          "elapsed_ms": 1274,
+          "input_tokens": 1698,
+          "output_tokens": 412,
+          "reserved_micros": 18000,
+          "reserved_tokens": 6750
+        },
+        {
+          "at": "2026-12-05T11:32:47.651423+00:00",
+          "node": "SYNTHESIS",
+          "outcome": "P3_CLAIM_UNSUPPORTED",
+          "elapsed_ms": 1237,
+          "input_tokens": 1917,
+          "output_tokens": 339,
+          "reserved_micros": 18000,
+          "reserved_tokens": 6750
+        }
+      ],
+      "valid_facts": 2,
+      "valid_inferences": 0,
+      "explicit_unknowns": 4,
+      "account_debit_verified": false,
+      "name": "chelsea-liverpool",
+      "match_id": "bb31c865-d6fc-41ab-86fc-94a04b27864b",
+      "deadline": "2026-12-05T12:25:00Z",
+      "kickoff": "2026-12-05T12:30:00Z",
+      "limitations": [
+        "P3_CLAIM_SCHEMA",
+        "P3_CLAIM_UNSUPPORTED"
+      ],
+      "nodes": {
+        "FORM": {
+          "quality": "PARTIALLY_VALIDATED",
+          "error": "P3_CLAIM_UNSUPPORTED",
+          "repair": null,
+          "repair_error": null,
+          "tactical_coverage": null
+        },
+        "SQUAD": {
+          "quality": "EVIDENCE_INSUFFICIENT",
+          "error": null,
+          "repair": null,
+          "repair_error": null,
+          "tactical_coverage": null
+        },
+        "TACTICS": {
+          "quality": "EVIDENCE_REJECTED",
+          "error": "P3_CLAIM_UNSUPPORTED",
+          "repair": null,
+          "repair_error": null,
+          "tactical_coverage": "INSUFFICIENT_CONFIRMED_STYLE_EVIDENCE"
+        },
+        "SYNTHESIS": {
+          "quality": "STRUCTURE_INVALID",
+          "error": "P3_CLAIM_SCHEMA",
+          "repair": "FAILED",
+          "repair_error": "P3_CLAIM_UNSUPPORTED",
+          "tactical_coverage": null
+        }
+      },
+      "usage": [
+        {
+          "response_at": "2026-12-05T11:32:45.141601+00:00",
+          "input_tokens": 992,
+          "output_tokens": 198,
+          "cache_hit": 0,
+          "cache_miss": 992,
+          "finish_reason": "stop",
+          "metered_cny": "0.001784"
+        },
+        {
+          "response_at": "2026-12-05T11:32:45.522845+00:00",
+          "input_tokens": 692,
+          "output_tokens": 6,
+          "cache_hit": 128,
+          "cache_miss": 564,
+          "finish_reason": "stop",
+          "metered_cny": "0.00059056"
+        },
+        {
+          "response_at": "2026-12-05T11:32:46.356736+00:00",
+          "input_tokens": 862,
+          "output_tokens": 196,
+          "cache_hit": 128,
+          "cache_miss": 734,
+          "finish_reason": "stop",
+          "metered_cny": "0.00152056"
+        },
+        {
+          "response_at": "2026-12-05T11:32:47.642330+00:00",
+          "input_tokens": 1698,
+          "output_tokens": 412,
+          "cache_hit": 128,
+          "cache_miss": 1570,
+          "finish_reason": "stop",
+          "metered_cny": "0.00322056"
+        },
+        {
+          "response_at": "2026-12-05T11:32:48.886572+00:00",
+          "input_tokens": 1917,
+          "output_tokens": 339,
+          "cache_hit": 1280,
+          "cache_miss": 637,
+          "finish_reason": "stop",
+          "metered_cny": "0.0020186"
+        }
+      ]
+    },
+    {
+      "run_id": "24385aba-2538-449a-9666-b14e7f6c9013",
+      "status": "PARTIALLY_COMPLETE",
+      "sha256": "84959071669f7d23ad696ba02c4c025dceb544e8442f254169d7de12b1ea0e1d",
+      "cutoff": "2026-12-05T19:21:57.229213Z",
+      "frozen_at": "2026-12-05T19:22:12.351642Z",
+      "coverage": {
+        "FORM": 2,
+        "RANK": 2,
+        "MODEL": 1,
+        "LINEUP": 0,
+        "INJURY": 0,
+        "TACTICS": 0,
+        "NEWS": 0
+      },
+      "attempts": [
+        {
+          "at": "2026-12-05T19:22:08.375435+00:00",
+          "node": "FORM",
+          "outcome": "P3_CLAIM_UNSUPPORTED",
+          "elapsed_ms": 917,
+          "input_tokens": 987,
+          "output_tokens": 255,
+          "reserved_micros": 18000,
+          "reserved_tokens": 6750
+        },
+        {
+          "at": "2026-12-05T19:22:09.301965+00:00",
+          "node": "SQUAD",
+          "outcome": "OK",
+          "elapsed_ms": 375,
+          "input_tokens": 684,
+          "output_tokens": 6,
+          "reserved_micros": 18000,
+          "reserved_tokens": 6750
+        },
+        {
+          "at": "2026-12-05T19:22:09.683332+00:00",
+          "node": "TACTICS",
+          "outcome": "P3_CLAIM_UNSUPPORTED",
+          "elapsed_ms": 891,
+          "input_tokens": 848,
+          "output_tokens": 248,
+          "reserved_micros": 18000,
+          "reserved_tokens": 6750
+        },
+        {
+          "at": "2026-12-05T19:22:10.587339+00:00",
+          "node": "SYNTHESIS",
+          "outcome": "P3_CLAIM_SCHEMA",
+          "elapsed_ms": 1261,
+          "input_tokens": 1711,
+          "output_tokens": 394,
+          "reserved_micros": 18000,
+          "reserved_tokens": 6750
+        }
+      ],
+      "valid_facts": 5,
+      "valid_inferences": 0,
+      "explicit_unknowns": 5,
+      "account_debit_verified": false,
+      "name": "brentford-man-city",
+      "match_id": "b6a83d1f-0bdf-419a-93d3-4f1e5093bbed",
+      "deadline": "2026-12-05T19:55:00Z",
+      "kickoff": "2026-12-05T20:00:00Z",
+      "limitations": [
+        "P3_CLAIM_SCHEMA",
+        "P3_CLAIM_UNSUPPORTED"
+      ],
+      "nodes": {
+        "FORM": {
+          "quality": "PARTIALLY_VALIDATED",
+          "error": "P3_CLAIM_UNSUPPORTED",
+          "repair": null,
+          "repair_error": null,
+          "tactical_coverage": null
+        },
+        "SQUAD": {
+          "quality": "EVIDENCE_INSUFFICIENT",
+          "error": null,
+          "repair": null,
+          "repair_error": null,
+          "tactical_coverage": null
+        },
+        "TACTICS": {
+          "quality": "PARTIALLY_VALIDATED",
+          "error": "P3_CLAIM_UNSUPPORTED",
+          "repair": null,
+          "repair_error": null,
+          "tactical_coverage": "INSUFFICIENT_CONFIRMED_STYLE_EVIDENCE"
+        },
+        "SYNTHESIS": {
+          "quality": "PARTIALLY_VALIDATED",
+          "error": "P3_CLAIM_SCHEMA",
+          "repair": "BLOCKED",
+          "repair_error": "P3_PROVIDER_INPUT_LIMIT",
+          "tactical_coverage": null
+        }
+      },
+      "usage": [
+        {
+          "response_at": "2026-12-05T19:22:09.290769+00:00",
+          "input_tokens": 987,
+          "output_tokens": 255,
+          "cache_hit": 0,
+          "cache_miss": 987,
+          "finish_reason": "stop",
+          "metered_cny": "0.002007"
+        },
+        {
+          "response_at": "2026-12-05T19:22:09.677047+00:00",
+          "input_tokens": 684,
+          "output_tokens": 6,
+          "cache_hit": 128,
+          "cache_miss": 556,
+          "finish_reason": "stop",
+          "metered_cny": "0.00058256"
+        },
+        {
+          "response_at": "2026-12-05T19:22:10.574297+00:00",
+          "input_tokens": 848,
+          "output_tokens": 248,
+          "cache_hit": 128,
+          "cache_miss": 720,
+          "finish_reason": "stop",
+          "metered_cny": "0.00171456"
+        },
+        {
+          "response_at": "2026-12-05T19:22:11.846210+00:00",
+          "input_tokens": 1711,
+          "output_tokens": 394,
+          "cache_hit": 128,
+          "cache_miss": 1583,
+          "finish_reason": "stop",
+          "metered_cny": "0.00316156"
+        }
+      ]
+    },
+    {
+      "run_id": "d71bda1b-8017-4782-9ea6-d849d343bcb7",
+      "status": "PARTIALLY_COMPLETE",
+      "sha256": "b9f982283879a746b85278c82dff03cde843dc4bca0c430e151e229060023ade",
+      "cutoff": "2026-12-06T15:33:53.588279Z",
+      "frozen_at": "2026-12-06T15:38:22.647383Z",
+      "coverage": {
+        "FORM": 2,
+        "RANK": 2,
+        "MODEL": 1,
+        "LINEUP": 0,
+        "INJURY": 0,
+        "TACTICS": 0,
+        "NEWS": 0
+      },
+      "attempts": [
+        {
+          "at": "2026-12-06T15:38:18.323299+00:00",
+          "node": "FORM",
+          "outcome": "OK",
+          "elapsed_ms": 962,
+          "input_tokens": 985,
+          "output_tokens": 250,
+          "reserved_micros": 18000,
+          "reserved_tokens": 6750
+        },
+        {
+          "at": "2026-12-06T15:38:19.295009+00:00",
+          "node": "SQUAD",
+          "outcome": "OK",
+          "elapsed_ms": 674,
+          "input_tokens": 686,
+          "output_tokens": 6,
+          "reserved_micros": 18000,
+          "reserved_tokens": 6750
+        },
+        {
+          "at": "2026-12-06T15:38:19.996702+00:00",
+          "node": "TACTICS",
+          "outcome": "P3_CLAIM_SCHEMA",
+          "elapsed_ms": 646,
+          "input_tokens": 857,
+          "output_tokens": 55,
+          "reserved_micros": 18000,
+          "reserved_tokens": 6750
+        },
+        {
+          "at": "2026-12-06T15:38:20.653508+00:00",
+          "node": "SYNTHESIS",
+          "outcome": "P3_CLAIM_UNSUPPORTED",
+          "elapsed_ms": 1458,
+          "input_tokens": 1712,
+          "output_tokens": 384,
+          "reserved_micros": 18000,
+          "reserved_tokens": 6750
+        }
+      ],
+      "valid_facts": 3,
+      "valid_inferences": 3,
+      "explicit_unknowns": 3,
+      "account_debit_verified": false,
+      "name": "tottenham-arsenal",
+      "match_id": "1d4c2a9e-21e2-4b57-b14f-a9e0b1014b54",
+      "deadline": "2026-12-06T16:25:00Z",
+      "kickoff": "2026-12-06T16:30:00Z",
+      "limitations": [
+        "P3_CLAIM_SCHEMA",
+        "P3_CLAIM_UNSUPPORTED"
+      ],
+      "nodes": {
+        "FORM": {
+          "quality": "EVIDENCE_INSUFFICIENT",
+          "error": null,
+          "repair": null,
+          "repair_error": null,
+          "tactical_coverage": null
+        },
+        "SQUAD": {
+          "quality": "EVIDENCE_INSUFFICIENT",
+          "error": null,
+          "repair": null,
+          "repair_error": null,
+          "tactical_coverage": null
+        },
+        "TACTICS": {
+          "quality": "STRUCTURE_INVALID",
+          "error": "P3_CLAIM_SCHEMA",
+          "repair": null,
+          "repair_error": null,
+          "tactical_coverage": "INSUFFICIENT_CONFIRMED_STYLE_EVIDENCE"
+        },
+        "SYNTHESIS": {
+          "quality": "PARTIALLY_VALIDATED",
+          "error": "P3_CLAIM_UNSUPPORTED",
+          "repair": null,
+          "repair_error": null,
+          "tactical_coverage": null
+        }
+      },
+      "usage": [
+        {
+          "response_at": "2026-12-06T15:38:19.286356+00:00",
+          "input_tokens": 985,
+          "output_tokens": 250,
+          "cache_hit": 0,
+          "cache_miss": 985,
+          "finish_reason": "stop",
+          "metered_cny": "0.001985"
+        },
+        {
+          "response_at": "2026-12-06T15:38:19.967059+00:00",
+          "input_tokens": 686,
+          "output_tokens": 6,
+          "cache_hit": 128,
+          "cache_miss": 558,
+          "finish_reason": "stop",
+          "metered_cny": "0.00058456"
+        },
+        {
+          "response_at": "2026-12-06T15:38:20.641999+00:00",
+          "input_tokens": 857,
+          "output_tokens": 55,
+          "cache_hit": 128,
+          "cache_miss": 729,
+          "finish_reason": "stop",
+          "metered_cny": "0.00095156"
+        },
+        {
+          "response_at": "2026-12-06T15:38:22.110818+00:00",
+          "input_tokens": 1712,
+          "output_tokens": 384,
+          "cache_hit": 128,
+          "cache_miss": 1584,
+          "finish_reason": "stop",
+          "metered_cny": "0.00312256"
+        }
+      ]
+    }
+  ]
+}
